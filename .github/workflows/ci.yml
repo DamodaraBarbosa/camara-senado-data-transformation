@@ -15,6 +15,8 @@ permissions:
 env:
   DEV_BUCKET: dataplatform-camara-dev-db
   PROD_BUCKET: dataplatform-camara-prod-db
+  DEV_WORKGROUP: dataplatform-dbt-dev
+  PROD_WORKGROUP: dataplatform-dbt-prod
 
 jobs:
   validate:
@@ -31,9 +33,26 @@ jobs:
         env:
           DBT_DEFAULT_TARGET: dev
 
+  manifest:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    env:
+      INGESTION_BRANCH: ${{ github.base_ref == 'main' && 'main' || 'develop' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comparar o manifesto com o do repo de ingestão
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/upstream.json" \
+            "https://raw.githubusercontent.com/${{ github.repository_owner }}/camara-senado-data-ingestion/${INGESTION_BRANCH}/catalog/raw_tables.json"
+          diff "$RUNNER_TEMP/upstream.json" catalog/raw_tables.json
+
   deploy:
     if: github.event_name == 'push' || github.event_name == 'schedule'
     runs-on: ubuntu-latest
+    # Push e cron no mesmo ambiente não podem se sobrepor: create_raw_tables faz DROP/CREATE
+    concurrency:
+      group: dbt-deploy-${{ github.ref_name == 'main' && 'prod' || 'dev' }}
+      cancel-in-progress: false
     env:
       DBT_DEFAULT_TARGET: ${{ github.ref_name == 'main' && 'prod' || 'dev' }}
     steps:
