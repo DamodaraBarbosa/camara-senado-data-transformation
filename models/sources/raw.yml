@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: raw
-    schema: "dataplatform-camara-{{ target.name }}-db-raw"
+    schema: "dataplatform-camara-prod-db-raw"
     tables:
       - name: blocos__blocos
         columns:

@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: partidos
-    schema: "dataplatform-camara-{{ target.name }}-db-raw"
+    schema: "dataplatform-camara-prod-db-raw"
     tables:
       - name: partidos__ids
         description: "Detalhe de cada partido (endpoint /partidos/{id} da API da Câmara): identificação, status mais recente (situação, total de membros, líder), número eleitoral e links oficiais (logo, site, Facebook)."
