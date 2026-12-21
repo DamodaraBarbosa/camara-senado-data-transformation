@@ -46,8 +46,19 @@ jobs:
             "https://raw.githubusercontent.com/${{ github.repository_owner }}/camara-senado-data-ingestion/${INGESTION_BRANCH}/catalog/raw_tables.json"
           diff "$RUNNER_TEMP/upstream.json" catalog/raw_tables.json
 
+  # Gate de aprovação manual para prod. Fica em job separado porque `environment:` no job de
+  # deploy mudaria o `sub` do token OIDC e quebraria a trust policy da role (ref:refs/heads/main).
+  approve-prod:
+    if: (github.event_name == 'push' || github.event_name == 'schedule') && github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - run: echo "Deploy de prod aprovado"
+
   deploy:
-    if: github.event_name == 'push' || github.event_name == 'schedule'
+    needs: [approve-prod]
+    # approve-prod é pulado fora da main (dev); só bloqueia se foi rejeitado ou falhou
+    if: ${{ !cancelled() && needs.approve-prod.result != 'failure' && (github.event_name == 'push' || github.event_name == 'schedule') }}
     runs-on: ubuntu-latest
     # Push e cron no mesmo ambiente não podem se sobrepor: create_raw_tables faz DROP/CREATE
     concurrency:
