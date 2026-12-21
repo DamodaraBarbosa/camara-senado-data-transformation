@@ -1,3 +1,16 @@
+# Author: Damodara Barbosa
+# Date: 2026-12-21
+#
+# Declaration of the raw layer tables (dbt sources).
+#
+# Why columns have data_type:
+# The raw tables are external tables (JSON/NDJSON on S3) and Glue/Athena does
+# not infer the schema on its own. The create_raw_tables macro reads each
+# column's name and data_type to generate the CREATE EXTERNAL TABLE statement;
+# without an explicit type the DDL cannot be built and the macro fails. The
+# types also pin the raw contract for the stg_* models, avoiding silent type
+# changes.
+
 version: 2
 
 sources:
@@ -5,6 +18,7 @@ sources:
     schema: "dataplatform-camara-prod-db-raw"
     tables:
       - name: blocos__blocos
+        description: "Blocos parlamentares da Câmara dos Deputados (id, nome, legislatura e se é federação)."
         columns:
           - name: "id"
             data_type: "string"
@@ -16,7 +30,9 @@ sources:
             data_type: "bigint"
           - name: "federacao"
             data_type: "boolean"
+
       - name: blocos__ids
+        description: "Identificadores e dados básicos dos blocos parlamentares, listagem base para detalhamento."
         columns:
           - name: "id"
             data_type: "string"
@@ -28,7 +44,9 @@ sources:
             data_type: "string"
           - name: "federacao"
             data_type: "boolean"
+
       - name: blocos__partidos
+        description: "Partidos que compõem cada bloco parlamentar."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -40,7 +58,9 @@ sources:
             data_type: "string"
           - name: "idBloco"
             data_type: "string"
+
       - name: deputados__codigo_situacao
+        description: "Tabela de domínio com os códigos de situação do mandato de deputados."
         columns:
           - name: "cod"
             data_type: "string"
@@ -50,7 +70,9 @@ sources:
             data_type: "string"
           - name: "descricao"
             data_type: "string"
+
       - name: deputados__deputados
+        description: "Listagem de deputados com partido, UF, legislatura e foto."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -70,7 +92,9 @@ sources:
             data_type: "string"
           - name: "email"
             data_type: "string"
+
       - name: deputados__despesas
+        description: "Despesas da cota parlamentar (CEAP) por deputado, com documento, fornecedor e valores."
         columns:
           - name: "deputadoId"
             data_type: "bigint"
@@ -132,8 +156,9 @@ sources:
             data_type: "string"
           - name: "valorRestituicao"
             data_type: "double"
+
       - name: deputados__discursos
-        description: "Sem dados na raw na data da migração: colunas definidas pelo endpoint da API (tudo string, exceto ids); revalidar com dados reais."
+        description: "Discursos proferidos por deputados, com sumário, transcrição e evento associado. Sem dados na raw na data da migração: colunas definidas pelo endpoint da API (tudo string, exceto ids); revalidar com dados reais."
         columns:
           - name: "dataHoraInicio"
             data_type: "string"
@@ -159,8 +184,9 @@ sources:
             data_type: "string"
           - name: "deputado_id"
             data_type: "bigint"
+
       - name: deputados__eventos
-        description: "Sem dados na raw na data da migração: colunas definidas pelo endpoint da API (tudo string, exceto ids); revalidar com dados reais."
+        description: "Eventos dos quais cada deputado participou. Sem dados na raw na data da migração: colunas definidas pelo endpoint da API (tudo string, exceto ids); revalidar com dados reais."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -186,7 +212,9 @@ sources:
             data_type: "string"
           - name: "deputado_id"
             data_type: "bigint"
+
       - name: deputados__frentes
+        description: "Frentes parlamentares das quais cada deputado é membro."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -198,8 +226,9 @@ sources:
             data_type: "bigint"
           - name: "deputado_id"
             data_type: "bigint"
+
       - name: deputados__historico
-        description: "Sem dados na raw na data da migração: colunas definidas pelo endpoint da API (tudo string, exceto ids); revalidar com dados reais."
+        description: "Histórico de mudanças de status (partido, UF, situação) de cada deputado. Sem dados na raw na data da migração: colunas definidas pelo endpoint da API (tudo string, exceto ids); revalidar com dados reais."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -229,7 +258,9 @@ sources:
             data_type: "string"
           - name: "deputado_id"
             data_type: "bigint"
+
       - name: deputados__ids
+        description: "Dados detalhados de cada deputado (nome civil, CPF, sexo, redes sociais, último status)."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -257,7 +288,9 @@ sources:
             data_type: "string"
           - name: "escolaridade"
             data_type: "string"
+
       - name: deputados__lideres
+        description: "Deputados que exercem liderança de bancada, partido, bloco ou governo."
         columns:
           - name: "parlamentar"
             data_type: "struct<id:bigint,uri:string,nome:string,siglaPartido:string,uriPartido:string,siglaUf:string,idLegislatura:bigint,email:string,urlFoto:string>"
@@ -269,8 +302,9 @@ sources:
             data_type: "string"
           - name: "dataFim"
             data_type: "string"
+
       - name: deputados__mandatos_externos
-        description: "Sem dados na raw na data da migração: colunas definidas pelo endpoint da API (tudo string, exceto ids); revalidar com dados reais."
+        description: "Mandatos exercidos por deputados fora da Câmara (cargo, UF, município, partido). Sem dados na raw na data da migração: colunas definidas pelo endpoint da API (tudo string, exceto ids); revalidar com dados reais."
         columns:
           - name: "anoInicio"
             data_type: "string"
@@ -286,7 +320,9 @@ sources:
             data_type: "string"
           - name: "deputado_id"
             data_type: "bigint"
+
       - name: deputados__mesa
+        description: "Deputados que integram a Mesa Diretora da Câmara."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -314,7 +350,9 @@ sources:
             data_type: "string"
           - name: "codTitulo"
             data_type: "string"
+
       - name: deputados__ocupacoes
+        description: "Ocupações e atividades profissionais anteriores declaradas pelos deputados."
         columns:
           - name: "titulo"
             data_type: "string"
@@ -330,7 +368,9 @@ sources:
             data_type: "bigint"
           - name: "deputado_id"
             data_type: "bigint"
+
       - name: deputados__orgaos
+        description: "Órgãos (comissões etc.) de que cada deputado participa, com cargo e período."
         columns:
           - name: "idOrgao"
             data_type: "bigint"
@@ -352,7 +392,9 @@ sources:
             data_type: "string"
           - name: "deputado_id"
             data_type: "bigint"
+
       - name: deputados__profissoes
+        description: "Profissões declaradas por cada deputado."
         columns:
           - name: "dataHora"
             data_type: "string"
@@ -362,7 +404,9 @@ sources:
             data_type: "string"
           - name: "deputado_id"
             data_type: "bigint"
+
       - name: eventos__deputados
+        description: "Deputados participantes de cada evento."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -384,7 +428,9 @@ sources:
             data_type: "string"
           - name: "idEvento"
             data_type: "bigint"
+
       - name: eventos__eventos
+        description: "Eventos da Câmara (reuniões, sessões, audiências) com datas, situação e local."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -410,7 +456,9 @@ sources:
             data_type: "string"
           - name: "idLegislatura"
             data_type: "bigint"
+
       - name: eventos__ids
+        description: "Detalhamento de cada evento, incluindo fases, convidados e deputados participantes."
         columns:
           - name: "uriDeputados"
             data_type: "string"
@@ -444,7 +492,9 @@ sources:
             data_type: "string"
           - name: "urlRegistro"
             data_type: "string"
+
       - name: eventos__orgaos
+        description: "Órgãos responsáveis por cada evento."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -466,7 +516,9 @@ sources:
             data_type: "string"
           - name: "idEvento"
             data_type: "bigint"
+
       - name: eventos__pauta
+        description: "Itens de pauta de cada evento, com proposição, relator e parecer."
         columns:
           - name: "ordem"
             data_type: "bigint"
@@ -492,7 +544,9 @@ sources:
             data_type: "string"
           - name: "idEvento"
             data_type: "bigint"
+
       - name: eventos__votacoes
+        description: "Votações realizadas em cada evento."
         columns:
           - name: "id"
             data_type: "string"
@@ -518,7 +572,9 @@ sources:
             data_type: "bigint"
           - name: "idEvento"
             data_type: "bigint"
+
       - name: frentes__frentes
+        description: "Frentes parlamentares (id, título e legislatura)."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -528,7 +584,9 @@ sources:
             data_type: "string"
           - name: "idLegislatura"
             data_type: "bigint"
+
       - name: frentes__ids
+        description: "Detalhes de cada frente parlamentar (contato, palavras-chave, situação)."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -554,7 +612,9 @@ sources:
             data_type: "string"
           - name: "coordenador"
             data_type: "struct<id:bigint,uri:string,nome:string,siglaPartido:string,uriPartido:string,siglaUf:string,idLegislatura:bigint,urlFoto:string,email:string>"
+
       - name: frentes__membros
+        description: "Deputados membros de cada frente parlamentar."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -584,7 +644,9 @@ sources:
             data_type: "bigint"
           - name: "tituloFrente"
             data_type: "string"
+
       - name: grupos__grupos
+        description: "Grupos de trabalho e parlamentares da Câmara (criação, resolução, subvenção)."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -610,7 +672,9 @@ sources:
             data_type: "struct<idLegislatura:string,dataStatus:string,presidenteNome:string,presidenteUri:string,oficioTitulo:string,oficioUri:string>"
           - name: "idLegislatura"
             data_type: "bigint"
+
       - name: grupos__historico
+        description: "Histórico de status e ofícios de cada grupo."
         columns:
           - name: "idLegislatura"
             data_type: "string"
@@ -638,7 +702,9 @@ sources:
             data_type: "string"
           - name: "idGrupo"
             data_type: "bigint"
+
       - name: grupos__ids
+        description: "Detalhes de cada grupo parlamentar."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -668,7 +734,9 @@ sources:
             data_type: "string"
           - name: "ultimoStatusID"
             data_type: "struct<idLegislatura:string,dataStatus:string,presidenteNome:string,presidenteUri:string,oficioTitulo:string,oficioUri:string,documento:string,oficioAutorTipo:string,oficioAutorNome:string,oficioAutorUri:string,oficioDataApresentacao:string,oficioDataPublicacao:string>"
+
       - name: grupos__membros
+        description: "Membros de cada grupo parlamentar."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -678,7 +746,9 @@ sources:
             data_type: "string"
           - name: "idGrupo"
             data_type: "bigint"
+
       - name: legislaturas__ids
+        description: "Detalhes de cada legislatura (id, início e fim)."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -688,7 +758,9 @@ sources:
             data_type: "string"
           - name: "dataFim"
             data_type: "string"
+
       - name: legislaturas__legislaturas
+        description: "Listagem das legislaturas da Câmara com período de vigência."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -698,7 +770,9 @@ sources:
             data_type: "string"
           - name: "dataFim"
             data_type: "string"
+
       - name: legislaturas__lideres
+        description: "Líderes parlamentares em cada legislatura."
         columns:
           - name: "parlamentar"
             data_type: "struct<id:bigint,uri:string,nome:string,siglaPartido:string,uriPartido:string,siglaUf:string,idLegislatura:bigint,email:string,urlFoto:string>"
@@ -712,7 +786,9 @@ sources:
             data_type: "string"
           - name: "idLegislatura"
             data_type: "bigint"
+
       - name: legislaturas__mesa
+        description: "Membros da Mesa Diretora em cada legislatura."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -740,14 +816,17 @@ sources:
             data_type: "string"
           - name: "codTitulo"
             data_type: "string"
+
       - name: orgaos__codigo_situacao
-        description: "Cada arquivo contém um único array JSON (não NDJSON): a linha inteira é lida em payload (texto); faça json_parse(payload) no staging."
+        description: "Tabela de domínio com códigos de situação de órgãos. Cada arquivo contém um único array JSON (não NDJSON): a linha inteira é lida em payload (texto); faça json_parse(payload) no staging."
         meta:
           format: text
         columns:
           - name: "payload"
             data_type: "string"
+
       - name: orgaos__eventos
+        description: "Eventos realizados por cada órgão."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -777,7 +856,9 @@ sources:
             data_type: "string"
           - name: "idLegislatura"
             data_type: "bigint"
+
       - name: orgaos__ids
+        description: "Detalhes de cada órgão da Câmara (sigla, nome, tipo, nome de publicação)."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -811,7 +892,9 @@ sources:
             data_type: "string"
           - name: "urlWebsite"
             data_type: "string"
+
       - name: orgaos__membros
+        description: "Membros de cada órgão, com partido, UF, cargo e período."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -847,7 +930,9 @@ sources:
             data_type: "string"
           - name: "urlFoto"
             data_type: "string"
+
       - name: orgaos__orgaos
+        description: "Listagem de órgãos da Câmara (comissões, plenário etc.)."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -869,14 +954,17 @@ sources:
             data_type: "string"
           - name: "idLegislatura"
             data_type: "bigint"
+
       - name: orgaos__situacoes_orgao
-        description: "Cada arquivo contém um único array JSON (não NDJSON): a linha inteira é lida em payload (texto); faça json_parse(payload) no staging."
+        description: "Tabela de domínio com as situações possíveis de um órgão. Cada arquivo contém um único array JSON (não NDJSON): a linha inteira é lida em payload (texto); faça json_parse(payload) no staging."
         meta:
           format: text
         columns:
           - name: "payload"
             data_type: "string"
+
       - name: orgaos__votacoes
+        description: "Votações realizadas em cada órgão."
         columns:
           - name: "id"
             data_type: "string"
@@ -914,7 +1002,9 @@ sources:
             data_type: "struct<dataHoraRegistro:string,descricao:string,uriProposicaoCitada:string>"
           - name: "idLegislatura"
             data_type: "bigint"
+
       - name: proposicoes__codigo_situacao
+        description: "Tabela de domínio com códigos de situação de proposições."
         columns:
           - name: "cod"
             data_type: "string"
@@ -924,7 +1014,9 @@ sources:
             data_type: "string"
           - name: "descricao"
             data_type: "string"
+
       - name: proposicoes__codigo_tema
+        description: "Tabela de domínio com códigos de temas de proposições."
         columns:
           - name: "cod"
             data_type: "string"
@@ -934,7 +1026,9 @@ sources:
             data_type: "string"
           - name: "descricao"
             data_type: "string"
+
       - name: proposicoes__codigo_tipo_autor
+        description: "Tabela de domínio com códigos de tipos de autor."
         columns:
           - name: "cod"
             data_type: "string"
@@ -944,7 +1038,9 @@ sources:
             data_type: "string"
           - name: "descricao"
             data_type: "string"
+
       - name: proposicoes__codigo_tipo_tramitacao
+        description: "Tabela de domínio com códigos de tipos de tramitação."
         columns:
           - name: "cod"
             data_type: "string"
@@ -954,7 +1050,9 @@ sources:
             data_type: "string"
           - name: "descricao"
             data_type: "string"
+
       - name: proposicoes__ids
+        description: "Detalhes de cada proposição (tipo, número, ano, ementa, situação)."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -998,7 +1096,9 @@ sources:
             data_type: "string"
           - name: "texto"
             data_type: "string"
+
       - name: proposicoes__proposicoes
+        description: "Listagem de proposições legislativas (projetos, PECs, requerimentos etc.)."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -1016,7 +1116,9 @@ sources:
             data_type: "string"
           - name: "dataApresentacao"
             data_type: "string"
+
       - name: proposicoes__sigla_tipo
+        description: "Tabela de domínio com siglas de tipos de proposição."
         columns:
           - name: "cod"
             data_type: "string"
@@ -1026,7 +1128,9 @@ sources:
             data_type: "string"
           - name: "descricao"
             data_type: "string"
+
       - name: proposicoes__situacoes_proposicao
+        description: "Tabela de domínio com situações possíveis de uma proposição."
         columns:
           - name: "cod"
             data_type: "string"
@@ -1036,7 +1140,9 @@ sources:
             data_type: "string"
           - name: "descricao"
             data_type: "string"
+
       - name: proposicoes__tipos_autor
+        description: "Tabela de domínio com tipos de autor de proposições."
         columns:
           - name: "cod"
             data_type: "string"
@@ -1046,7 +1152,9 @@ sources:
             data_type: "string"
           - name: "descricao"
             data_type: "string"
+
       - name: proposicoes__tipos_proposicao
+        description: "Tabela de domínio com tipos de proposição."
         columns:
           - name: "cod"
             data_type: "string"
@@ -1056,7 +1164,9 @@ sources:
             data_type: "string"
           - name: "descricao"
             data_type: "string"
+
       - name: proposicoes__tipos_tramitacao
+        description: "Tabela de domínio com tipos de tramitação."
         columns:
           - name: "cod"
             data_type: "string"
@@ -1066,7 +1176,9 @@ sources:
             data_type: "string"
           - name: "descricao"
             data_type: "string"
+
       - name: votacoes__ids
+        description: "Detalhes de cada votação (data, órgão, evento, aprovação)."
         columns:
           - name: "id"
             data_type: "string"
@@ -1110,7 +1222,9 @@ sources:
             data_type: "string"
           - name: "efeitosRegistrados"
             data_type: "string"
+
       - name: votacoes__orientacoes
+        description: "Orientações de voto das bancadas em cada votação."
         columns:
           - name: "votacao_id"
             data_type: "string"
@@ -1130,7 +1244,9 @@ sources:
             data_type: "string"
           - name: "uriPartido"
             data_type: "string"
+
       - name: votacoes__votacoes
+        description: "Listagem de votações nominais e simbólicas da Câmara."
         columns:
           - name: "id"
             data_type: "string"
@@ -1168,7 +1284,9 @@ sources:
             data_type: "struct<dataHoraRegistro:string,descricao:string,uriProposicaoCitada:string>"
           - name: "idLegislatura"
             data_type: "bigint"
+
       - name: votacoes__votos
+        description: "Voto individual de cada deputado em cada votação."
         columns:
           - name: "votacao_id"
             data_type: "string"
