@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: stg_camara__partidos_ids
+    description: "Staging dos partidos da Câmara (raw partidos__ids), deduplicado por id (mantém o registro com menor ingestion_date), com o struct status e o líder (status.lider) achatados em colunas."
+    columns:
+      - name: id
+        description: "Identificador do partido na API da Câmara."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: sigla
+        description: "Sigla do partido."
+
+      - name: nome
+        description: "Nome do partido."
+
+      - name: uri
+        description: "URI do partido na API da Câmara."
+
+      - name: numero_eleitoral
+        description: "Número eleitoral do partido."
+
+      - name: url_logo
+        description: "URL do logotipo do partido."
+
+      - name: url_website
+        description: "URL do site do partido."
+
+      - name: url_facebook
+        description: "URL da página do partido no Facebook."
+
+      - name: status_data
+        description: "Data e hora do último status do partido (status.data). Nulo quando ausente ou inválida."
+
+      - name: status_id_legislatura
+        description: "Legislatura a que o status se refere (status.idLegislatura)."
+
+      - name: status_situacao
+        description: "Situação do partido no status, por exemplo Ativo ou Extinto (status.situacao)."
+
+      - name: status_total_posse
+        description: "Total de parlamentares que tomaram posse pelo partido (status.totalPosse)."
+
+      - name: status_total_membros
+        description: "Total de membros do partido no status (status.totalMembros)."
+
+      - name: status_uri_membros
+        description: "URI da lista de membros do partido (status.uriMembros)."
+
+      - name: lider_uri
+        description: "URI do parlamentar líder do partido (status.lider.uri)."
+
+      - name: lider_nome
+        description: "Nome do líder do partido (status.lider.nome)."
+
+      - name: lider_sigla_partido
+        description: "Sigla do partido do líder (status.lider.siglaPartido)."
+
+      - name: lider_uri_partido
+        description: "URI do partido do líder (status.lider.uriPartido)."
+
+      - name: lider_uf
+        description: "UF do líder (status.lider.uf)."
+
+      - name: lider_id_legislatura
+        description: "Legislatura do líder (status.lider.idLegislatura)."
+
+      - name: lider_url_foto
+        description: "URL da foto do líder (status.lider.urlFoto)."
+
+      - name: ingestion_date
+        description: "Data de ingestão do registro na camada raw."
