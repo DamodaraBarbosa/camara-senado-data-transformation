@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: stg_camara__partidos_partidos
+    description: "Staging da listagem de partidos da Câmara (raw partidos__partidos), deduplicado por id (mantém o registro com menor ingestion_date)."
+    columns:
+      - name: id
+        description: "Identificador do partido na API da Câmara."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: sigla
+        description: "Sigla do partido."
+
+      - name: nome
+        description: "Nome do partido."
+
+      - name: uri
+        description: "URI do partido na API da Câmara."
+
+      - name: id_legislatura
+        description: "Legislatura de consulta da listagem. Hoje vem nula na raw."
+
+      - name: ingestion_date
+        description: "Data de ingestão do registro na camada raw."
