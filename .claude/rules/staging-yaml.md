@@ -4,12 +4,12 @@ paths:
   - "models/**/staging/**/*.yaml"
 ---
 
-# Padrão de YAML para modelos staging (dbt)
+# YAML standard for staging models (dbt)
 
-O arquivo termina com uma única quebra de linha.
+The file ends with a single newline.
 
-## YAML de modelo
-Um arquivo por modelo, com o mesmo nome do `.sql`.
+## Model YAML
+One file per model, with the same name as the `.sql`.
 
 ```yaml
 version: 2
@@ -32,15 +32,15 @@ models:
         description: "Data de ingestão do registro na camada raw."
 ```
 
-- Descrições em português, entre aspas, em todas as colunas. A do modelo começa com "Staging", cita a tabela raw e a chave de dedup.
-- As colunas são as mesmas do SQL, na mesma ordem, com uma linha em branco entre elas.
-- A descrição acompanha o tipo: "Data e hora" só para `timestamp`, "Data" para `date`.
+- Descriptions are written in Portuguese, quoted, on every column. The model description starts with "Staging" and names the raw table and the dedup key.
+- Columns are the same as in the SQL, in the same order, with a blank line between them.
+- The description matches the type: "Data e hora" only for `timestamp`, "Data" for `date`.
 
-## Testes
-- Colunas da chave: `not_null`, exceto quando a raw traz a chave vazia (explique na descrição).
-- Chave simples: `unique` na coluna.
-- Chave composta: `unique_combination` no modelo. Se o projeto não tiver esse teste genérico, crie-o em `tests/generic/`.
-- Modelo sem chave estável: sem teste de unicidade, com o motivo na descrição.
+## Tests
+- Key columns: `not_null`, unless raw delivers the key empty (explain it in the description).
+- Single-column key: `unique` on the column.
+- Composite key: `unique_combination` on the model. If the project lacks this generic test, create it in `tests/generic/`.
+- Model with no stable key: no uniqueness test, with the reason in the description.
 
-## YAML de sources
-Um por assunto (`<assunto>.yml`), com `name`, `schema` e `tables`. Cada tabela tem `description`; cada coluna, `name` e `data_type` entre aspas.
+## Source YAML
+One per subject (`<subject>.yml`), with `name`, `schema` and `tables`. Each table has a `description`; each column has `name` and `data_type`, both quoted.
