@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: stg_camara__legislaturas_lideres
+    description: "Staging dos líderes parlamentares por legislatura (raw legislaturas__lideres), deduplicado por parlamentar, legislatura, bancada, título e data de início (mantém o registro com ingestion_date mais recente), com os structs parlamentar e bancada achatados em colunas."
+    columns:
+      - name: parlamentar_id
+        description: "Identificador do parlamentar (parlamentar.id)."
+        data_tests:
+          - not_null
+
+      - name: parlamentar_uri
+        description: "URI do parlamentar na API da Câmara (parlamentar.uri)."
+
+      - name: parlamentar_nome
+        description: "Nome do parlamentar (parlamentar.nome)."
+
+      - name: parlamentar_sigla_partido
+        description: "Sigla do partido do parlamentar (parlamentar.siglaPartido)."
+
+      - name: parlamentar_uri_partido
+        description: "URI do partido do parlamentar (parlamentar.uriPartido)."
+
+      - name: parlamentar_sigla_uf
+        description: "UF do parlamentar (parlamentar.siglaUf)."
+
+      - name: parlamentar_id_legislatura
+        description: "Legislatura do parlamentar (parlamentar.idLegislatura)."
+
+      - name: parlamentar_email
+        description: "E-mail do parlamentar (parlamentar.email)."
+
+      - name: parlamentar_url_foto
+        description: "URL da foto do parlamentar (parlamentar.urlFoto)."
+
+      - name: titulo
+        description: "Título do cargo na liderança, por exemplo Líder ou Vice-Líder."
+        data_tests:
+          - not_null
+
+      - name: bancada_tipo
+        description: "Tipo da bancada (bancada.tipo)."
+
+      - name: bancada_nome
+        description: "Nome da bancada (bancada.nome)."
+
+      - name: bancada_uri
+        description: "URI da bancada na API da Câmara (bancada.uri)."
+
+      - name: data_inicio
+        description: "Data de início na liderança. Nula quando ausente ou inválida."
+
+      - name: data_fim
+        description: "Data de fim na liderança. Nula quando em exercício."
+
+      - name: id_legislatura
+        description: "Legislatura a que o registro se refere."
+        data_tests:
+          - not_null
+
+      - name: ingestion_date
+        description: "Data de ingestão do registro na camada raw."
+

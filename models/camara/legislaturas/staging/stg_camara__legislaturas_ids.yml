@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: stg_camara__legislaturas_ids
+    description: "Staging do detalhe das legislaturas da Câmara (raw legislaturas__ids), deduplicado por id (mantém o registro com ingestion_date mais recente)."
+    columns:
+      - name: id
+        description: "Identificador da legislatura na API da Câmara."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: uri
+        description: "URI da legislatura na API da Câmara."
+
+      - name: data_inicio
+        description: "Data de início. Nula quando ausente ou inválida."
+
+      - name: data_fim
+        description: "Data de fim. Nula quando em aberto."
+
+      - name: ingestion_date
+        description: "Data de ingestão do registro na camada raw."
+
