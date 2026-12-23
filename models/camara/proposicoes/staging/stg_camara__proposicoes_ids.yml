@@ -1,0 +1,117 @@
+version: 2
+
+models:
+  - name: stg_camara__proposicoes_ids
+    description: "Staging do detalhe das proposições legislativas (raw proposicoes__ids), deduplicado por id (mantém o registro com ingestion_date mais recente), com o struct statusProposicao achatado em colunas."
+    columns:
+      - name: id
+        description: "Identificador da proposição na API da Câmara."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: uri
+        description: "URI da proposição na API da Câmara."
+
+      - name: sigla_tipo
+        description: "Sigla do tipo da proposição, por exemplo PL ou PEC."
+
+      - name: cod_tipo
+        description: "Código do tipo da proposição."
+
+      - name: numero
+        description: "Número da proposição."
+
+      - name: ano
+        description: "Ano da proposição."
+
+      - name: descricao_tipo
+        description: "Descrição do tipo da proposição."
+
+      - name: ementa
+        description: "Ementa da proposição."
+
+      - name: ementa_detalhada
+        description: "Ementa detalhada da proposição."
+
+      - name: keywords
+        description: "Palavras-chave da proposição."
+
+      - name: data_apresentacao
+        description: "Data e hora de apresentação da proposição."
+
+      - name: uri_orgao_numerador
+        description: "URI do órgão numerador."
+
+      - name: uri_prop_anterior
+        description: "URI da proposição anterior. Hoje vem nula na raw."
+
+      - name: uri_prop_principal
+        description: "URI da proposição principal, quando apensada."
+
+      - name: uri_prop_posterior
+        description: "URI da proposição posterior."
+
+      - name: url_inteiro_teor
+        description: "URL do inteiro teor."
+
+      - name: urn_final
+        description: "URN final da proposição. Hoje vem nula na raw."
+
+      - name: uri_autores
+        description: "URI da lista de autores."
+
+      - name: status_proposicao_data_hora
+        description: "Data e hora da última tramitação (statusProposicao.dataHora)."
+
+      - name: status_proposicao_sequencia
+        description: "Sequência da tramitação (statusProposicao.sequencia)."
+
+      - name: status_proposicao_sigla_orgao
+        description: "Sigla do órgão da tramitação (statusProposicao.siglaOrgao)."
+
+      - name: status_proposicao_uri_orgao
+        description: "URI do órgão da tramitação (statusProposicao.uriOrgao)."
+
+      - name: status_proposicao_id_orgao
+        description: "Identificador do órgão da tramitação (statusProposicao.idOrgao)."
+
+      - name: status_proposicao_uri_relator
+        description: "URI do relator (statusProposicao.uriRelator)."
+
+      - name: status_proposicao_regime
+        description: "Regime de tramitação (statusProposicao.regime)."
+
+      - name: status_proposicao_descricao_tramitacao
+        description: "Descrição da tramitação (statusProposicao.descricaoTramitacao)."
+
+      - name: status_proposicao_cod_tipo_tramitacao
+        description: "Código do tipo de tramitação (statusProposicao.codTipoTramitacao)."
+
+      - name: status_proposicao_descricao_situacao
+        description: "Descrição da situação da proposição (statusProposicao.descricaoSituacao)."
+
+      - name: status_proposicao_cod_situacao
+        description: "Código da situação da proposição (statusProposicao.codSituacao)."
+
+      - name: status_proposicao_despacho
+        description: "Texto do despacho (statusProposicao.despacho)."
+
+      - name: status_proposicao_apreciacao
+        description: "Forma de apreciação (statusProposicao.apreciacao)."
+
+      - name: status_proposicao_url
+        description: "URL do documento da tramitação (statusProposicao.url)."
+
+      - name: status_proposicao_ambito
+        description: "Âmbito da tramitação (statusProposicao.ambito). Hoje vem nula na raw."
+
+      - name: justificativa
+        description: "Justificativa da proposição. Hoje vem nula na raw."
+
+      - name: texto
+        description: "Texto da proposição. Hoje vem nula na raw."
+
+      - name: ingestion_date
+        description: "Data de ingestão do registro na camada raw."
+
