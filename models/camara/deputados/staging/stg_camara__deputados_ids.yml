@@ -1,0 +1,107 @@
+version: 2
+
+models:
+  - name: stg_camara__deputados_ids
+    description: "Staging do detalhe dos deputados (raw deputados__ids), deduplicado por id (mantém o registro com ingestion_date mais recente), com os structs ultimoStatus e gabinete achatados em colunas."
+    columns:
+      - name: id
+        description: "Identificador do parlamentar na API da Câmara."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: uri
+        description: "URI do parlamentar na API da Câmara."
+
+      - name: nome_civil
+        description: "Nome civil do parlamentar."
+
+      - name: ultimo_status_id
+        description: "Identificador do parlamentar no último status (ultimoStatus.id)."
+
+      - name: ultimo_status_uri
+        description: "URI do parlamentar no último status na API da Câmara (ultimoStatus.uri)."
+
+      - name: ultimo_status_nome
+        description: "Nome do parlamentar no último status (ultimoStatus.nome)."
+
+      - name: ultimo_status_sigla_partido
+        description: "Sigla do partido do parlamentar no último status (ultimoStatus.siglaPartido)."
+
+      - name: ultimo_status_uri_partido
+        description: "URI do partido do parlamentar no último status (ultimoStatus.uriPartido). Hoje vem nula na raw."
+
+      - name: ultimo_status_sigla_uf
+        description: "UF do parlamentar no último status (ultimoStatus.siglaUf)."
+
+      - name: ultimo_status_id_legislatura
+        description: "Legislatura do parlamentar no último status (ultimoStatus.idLegislatura)."
+
+      - name: ultimo_status_url_foto
+        description: "URL da foto do parlamentar no último status (ultimoStatus.urlFoto)."
+
+      - name: ultimo_status_email
+        description: "E-mail do parlamentar no último status (ultimoStatus.email). Hoje vem nula na raw."
+
+      - name: ultimo_status_data
+        description: "Data do último status (ultimoStatus.data)."
+
+      - name: ultimo_status_nome_eleitoral
+        description: "Nome eleitoral do parlamentar (ultimoStatus.nomeEleitoral)."
+
+      - name: gabinete_nome
+        description: "Nome do gabinete (ultimoStatus.gabinete.nome)."
+
+      - name: gabinete_predio
+        description: "Prédio do gabinete (ultimoStatus.gabinete.predio)."
+
+      - name: gabinete_sala
+        description: "Sala do gabinete (ultimoStatus.gabinete.sala)."
+
+      - name: gabinete_andar
+        description: "Andar do gabinete (ultimoStatus.gabinete.andar)."
+
+      - name: gabinete_telefone
+        description: "Telefone do gabinete (ultimoStatus.gabinete.telefone)."
+
+      - name: gabinete_email
+        description: "E-mail do gabinete (ultimoStatus.gabinete.email)."
+
+      - name: ultimo_status_situacao
+        description: "Situação do mandato, por exemplo Exercício ou Licença (ultimoStatus.situacao)."
+
+      - name: ultimo_status_condicao_eleitoral
+        description: "Condição eleitoral, por exemplo Titular ou Suplente (ultimoStatus.condicaoEleitoral)."
+
+      - name: ultimo_status_descricao_status
+        description: "Descrição do último status (ultimoStatus.descricaoStatus)."
+
+      - name: cpf
+        description: "CPF do parlamentar."
+
+      - name: sexo
+        description: "Sexo do parlamentar."
+
+      - name: url_website
+        description: "URL do site do parlamentar."
+
+      - name: rede_social
+        description: "Redes sociais do parlamentar, em JSON texto."
+
+      - name: data_nascimento
+        description: "Data de nascimento."
+
+      - name: data_falecimento
+        description: "Data de falecimento. Nula quando não se aplica."
+
+      - name: uf_nascimento
+        description: "UF de nascimento."
+
+      - name: municipio_nascimento
+        description: "Município de nascimento."
+
+      - name: escolaridade
+        description: "Escolaridade do parlamentar."
+
+      - name: ingestion_date
+        description: "Data de ingestão do registro na camada raw."

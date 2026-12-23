@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: stg_camara__deputados_mandatos_externos
+    description: "Staging dos mandatos exercidos fora da Câmara (raw deputados__mandatos_externos), deduplicado por deputado, cargo, UF, município e ano de início (mantém o registro com ingestion_date mais recente). Raw ainda sem dados: chave e tipos seguem a documentação da API e precisam ser revalidados."
+    columns:
+      - name: ano_inicio
+        description: "Ano de início do mandato."
+
+      - name: ano_fim
+        description: "Ano de fim do mandato."
+
+      - name: cargo
+        description: "Cargo exercido."
+
+      - name: sigla_uf
+        description: "UF do mandato."
+
+      - name: municipio
+        description: "Município do mandato."
+
+      - name: sigla_partido_eleicao
+        description: "Sigla do partido pelo qual foi eleito."
+
+      - name: deputado_id
+        description: "Identificador do deputado consultado, para ligação com stg_camara__deputados_ids."
+        data_tests:
+          - not_null
+
+      - name: ingestion_date
+        description: "Data de ingestão do registro na camada raw."

@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: stg_camara__deputados_discursos
+    description: "Staging dos discursos dos deputados (raw deputados__discursos), deduplicado por deputado, início e tipo do discurso (mantém o registro com ingestion_date mais recente). Raw ainda sem dados: chave e tipos seguem a documentação da API e precisam ser revalidados."
+    columns:
+      - name: data_hora_inicio
+        description: "Data e hora de início do discurso."
+
+      - name: data_hora_fim
+        description: "Data e hora de fim do discurso. Nula quando ausente."
+
+      - name: fase_evento
+        description: "Fase do evento em que o discurso ocorreu."
+
+      - name: keywords
+        description: "Palavras-chave do discurso."
+
+      - name: sumario
+        description: "Sumário do discurso."
+
+      - name: tipo_discurso
+        description: "Tipo do discurso."
+
+      - name: transcricao
+        description: "Transcrição do discurso."
+
+      - name: uri_evento
+        description: "URI do evento na API da Câmara."
+
+      - name: url_audio
+        description: "URL do áudio."
+
+      - name: url_texto
+        description: "URL do texto."
+
+      - name: url_video
+        description: "URL do vídeo."
+
+      - name: deputado_id
+        description: "Identificador do deputado consultado, para ligação com stg_camara__deputados_ids."
+        data_tests:
+          - not_null
+
+      - name: ingestion_date
+        description: "Data de ingestão do registro na camada raw."
