@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: stg_camara__proposicoes_codigo_tema
+    description: "Staging dos códigos de temas de proposições (raw proposicoes__codigo_tema), deduplicado por cod (mantém o registro com ingestion_date mais recente)."
+    columns:
+      - name: cod
+        description: "Código do tema."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: sigla
+        description: "Sigla. Hoje vem vazia na raw."
+
+      - name: nome
+        description: "Nome do tema."
+
+      - name: descricao
+        description: "Descrição. Hoje vem vazia na raw."
+
+      - name: ingestion_date
+        description: "Data de ingestão do registro na camada raw."

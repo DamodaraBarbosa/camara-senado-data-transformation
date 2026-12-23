@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: stg_camara__proposicoes_tipos_autor
+    description: "Staging dos tipos de autor de proposições (raw proposicoes__tipos_autor), deduplicado por cod (mantém o registro com ingestion_date mais recente)."
+    columns:
+      - name: cod
+        description: "Código do tipo de autor."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: sigla
+        description: "Sigla. Hoje vem vazia na raw."
+
+      - name: nome
+        description: "Nome do tipo de autor."
+
+      - name: descricao
+        description: "Descrição. Hoje vem vazia na raw."
+
+      - name: ingestion_date
+        description: "Data de ingestão do registro na camada raw."
