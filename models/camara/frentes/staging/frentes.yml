@@ -75,3 +75,4 @@ sources:
             data_type: "bigint"
           - name: "tituloFrente"
             data_type: "string"
+

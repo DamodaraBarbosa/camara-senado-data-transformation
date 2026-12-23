@@ -32,3 +32,4 @@ with
 
 select *
 from stg_camara__frentes_frentes
+
