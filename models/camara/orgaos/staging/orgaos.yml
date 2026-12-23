@@ -189,3 +189,4 @@ sources:
             data_type: "struct<dataHoraRegistro:string,descricao:string,uriProposicaoCitada:string>"
           - name: "idLegislatura"
             data_type: "bigint"
+
