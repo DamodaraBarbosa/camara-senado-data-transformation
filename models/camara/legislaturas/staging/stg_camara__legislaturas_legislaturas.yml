@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: stg_camara__legislaturas_legislaturas
-    description: "Staging da listagem de legislaturas da Câmara (raw legislaturas__legislaturas), deduplicado por id (mantém o registro com ingestion_date mais recente)."
+    description: "Staging da listagem de legislaturas da Câmara (raw legislaturas__legislaturas), deduplicado por id_legislatura (mantém o registro com ingestion_date mais recente)."
     columns:
-      - name: id
+      - name: id_legislatura
         description: "Identificador da legislatura na API da Câmara."
         data_tests:
           - unique

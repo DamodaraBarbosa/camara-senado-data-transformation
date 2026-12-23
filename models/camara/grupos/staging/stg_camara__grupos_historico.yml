@@ -3,12 +3,18 @@ version: 2
 models:
   - name: stg_camara__grupos_historico
     description: "Staging do histórico de status dos grupos parlamentares (raw grupos__historico), deduplicado por grupo, legislatura e data do status (mantém o registro com ingestion_date mais recente)."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_grupo"
+            - "id_legislatura"
+            - "data_status"
     columns:
       - name: id_legislatura
         description: "Legislatura a que o registro se refere."
 
       - name: data_status
-        description: "Data e hora do status do grupo."
+        description: "Data do status do grupo."
 
       - name: documento_sgm
         description: "Documento da Secretaria-Geral da Mesa."
@@ -26,10 +32,10 @@ models:
         description: "URI do autor do ofício."
 
       - name: oficio_data_apresentacao
-        description: "Data e hora de apresentação do ofício."
+        description: "Data de apresentação do ofício."
 
       - name: oficio_data_publicacao
-        description: "Data e hora de publicação do ofício."
+        description: "Data de publicação do ofício."
 
       - name: presidente
         description: "Nome do presidente do grupo."

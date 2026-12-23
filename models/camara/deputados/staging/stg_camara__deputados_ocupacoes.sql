@@ -45,7 +45,7 @@ with
             , cast(entidadepais as varchar) as entidade_pais
             , cast(anoinicio as bigint) as ano_inicio
             , cast(anofim as bigint) as ano_fim
-            , cast(deputado_id as bigint) as deputado_id
+            , cast(deputado_id as bigint) as id_deputado
             , ingestion_date
         from dedup_source
     )

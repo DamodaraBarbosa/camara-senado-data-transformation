@@ -25,7 +25,7 @@ with
             try(cast(from_iso8601_timestamp(datahora) as timestamp)) as data_hora
             , cast(codtipoprofissao as bigint) as cod_tipo_profissao
             , cast(titulo as varchar) as titulo
-            , cast(deputado_id as bigint) as deputado_id
+            , cast(deputado_id as bigint) as id_deputado
             , ingestion_date
         from dedup_source
     )

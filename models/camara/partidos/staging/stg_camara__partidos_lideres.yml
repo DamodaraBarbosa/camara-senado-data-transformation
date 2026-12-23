@@ -3,8 +3,15 @@ version: 2
 models:
   - name: stg_camara__partidos_lideres
     description: "Staging dos líderes dos partidos da Câmara (raw partidos__lideres), deduplicado por parlamentar, partido, código do título e data de início (mantém o registro com ingestion_date mais recente)."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_deputado"
+            - "id_partido"
+            - "cod_titulo"
+            - "data_inicio"
     columns:
-      - name: id
+      - name: id_deputado
         description: "Identificador do parlamentar que ocupa a liderança."
         data_tests:
           - not_null

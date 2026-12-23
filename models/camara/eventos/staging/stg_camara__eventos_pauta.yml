@@ -3,6 +3,13 @@ version: 2
 models:
   - name: stg_camara__eventos_pauta
     description: "Staging dos itens de pauta dos eventos (raw eventos__pauta). Mantém a pauta da ingestion_date mais recente de cada evento, deduplicada por ordem, votação e proposição relacionada, com os structs de proposição e relator achatados em colunas. Um item com várias votações gera várias linhas."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_evento"
+            - "ordem"
+            - "uri_votacao"
+            - "id_proposicao_relacionada"
     columns:
       - name: ordem
         description: "Ordem do item na pauta."
@@ -21,7 +28,7 @@ models:
       - name: titulo
         description: "Título do item de pauta."
 
-      - name: proposicao_id
+      - name: id_proposicao
         description: "Identificador da proposição (proposicao_.id)."
 
       - name: proposicao_uri
@@ -42,10 +49,10 @@ models:
       - name: proposicao_ementa
         description: "Ementa da proposição (proposicao_.ementa)."
 
-      - name: proposicao_data_apresentacao
+      - name: proposicao_data_hora_apresentacao
         description: "Data e hora de apresentação da proposição (proposicao_.dataApresentacao)."
 
-      - name: relator_id
+      - name: id_relator
         description: "Identificador do relator (relator.id)."
 
       - name: relator_uri
@@ -63,7 +70,7 @@ models:
       - name: relator_sigla_uf
         description: "UF do relator (relator.siglaUf)."
 
-      - name: relator_id_legislatura
+      - name: id_legislatura_relator
         description: "Legislatura do relator (relator.idLegislatura)."
 
       - name: relator_url_foto
@@ -75,7 +82,7 @@ models:
       - name: texto_parecer
         description: "Texto do parecer."
 
-      - name: proposicao_relacionada_id
+      - name: id_proposicao_relacionada
         description: "Identificador da proposição relacionada (proposicaoRelacionada_.id)."
 
       - name: proposicao_relacionada_uri
@@ -96,7 +103,7 @@ models:
       - name: proposicao_relacionada_ementa
         description: "Ementa da proposição relacionada (proposicaoRelacionada_.ementa)."
 
-      - name: proposicao_relacionada_data_apresentacao
+      - name: proposicao_relacionada_data_hora_apresentacao
         description: "Data e hora de apresentação da proposição relacionada (proposicaoRelacionada_.dataApresentacao). Hoje vem nula na raw."
 
       - name: uri_votacao

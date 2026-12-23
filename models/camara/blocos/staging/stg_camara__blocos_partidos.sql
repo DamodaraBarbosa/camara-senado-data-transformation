@@ -22,7 +22,7 @@ with
 
     , stg_camara__blocos_partidos as (
         select
-            cast(id as bigint) as id
+            cast(id as bigint) as id_federacao_ou_bloco
             , cast(sigla as varchar) as sigla
             , cast(nome as varchar) as nome
             , cast(uri as varchar) as uri

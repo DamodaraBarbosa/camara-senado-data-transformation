@@ -22,11 +22,11 @@ with
 
     , stg_camara__deputados_frentes as (
         select
-            cast(id as bigint) as id
+            cast(id as bigint) as id_frente
             , cast(uri as varchar) as uri
             , cast(titulo as varchar) as titulo
             , cast(idlegislatura as bigint) as id_legislatura
-            , cast(deputado_id as bigint) as deputado_id
+            , cast(deputado_id as bigint) as id_deputado
             , ingestion_date
         from dedup_source
     )

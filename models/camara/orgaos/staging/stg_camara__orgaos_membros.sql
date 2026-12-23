@@ -24,7 +24,7 @@ with
 
     , stg_camara__orgaos_membros as (
         select
-            cast(id as bigint) as id
+            cast(id as bigint) as id_deputado
             , cast(uri as varchar) as uri
             , cast(nome as varchar) as nome
             , cast(siglapartido as varchar) as sigla_partido

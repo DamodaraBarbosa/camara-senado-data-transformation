@@ -22,7 +22,7 @@ with
 
     , stg_camara__eventos_votacoes as (
         select
-            cast(id as varchar) as id
+            cast(id as varchar) as id_votacao
             , cast(uri as varchar) as uri
             , try(cast(data as date)) as data
             , try(cast(from_iso8601_timestamp(datahoraregistro) as timestamp)) as data_hora_registro

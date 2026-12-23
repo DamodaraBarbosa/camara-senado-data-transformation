@@ -22,7 +22,7 @@ with
 
     , stg_camara__partidos_lideres as (
         select
-            cast(id as bigint) as id
+            cast(id as bigint) as id_deputado
             , cast(uri as varchar) as uri
             , cast(idlegislatura as bigint) as id_legislatura
             , cast(nome as varchar) as nome

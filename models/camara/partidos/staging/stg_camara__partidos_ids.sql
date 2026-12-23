@@ -22,16 +22,12 @@ with
 
     , stg_camara__partidos_ids as (
         select
-            cast(id as bigint) as id
+            cast(id as bigint) as id_partido
             , cast(sigla as varchar) as sigla
             , cast(nome as varchar) as nome
             , cast(uri as varchar) as uri
-            , cast(numeroeleitoral as varchar) as numero_eleitoral
-            , cast(urllogo as varchar) as url_logo
-            , cast(urlwebsite as varchar) as url_website
-            , cast(urlfacebook as varchar) as url_facebook
-            , try(cast(from_iso8601_timestamp(status.data) as timestamp)) as status_data
-            , try_cast(status.idlegislatura as bigint) as status_id_legislatura
+            , try(cast(from_iso8601_timestamp(status.data) as timestamp)) as status_data_hora
+            , try_cast(status.idlegislatura as bigint) as id_legislatura_status
             , cast(status.situacao as varchar) as status_situacao
             , try_cast(status.totalposse as bigint) as status_total_posse
             , try_cast(status.totalmembros as bigint) as status_total_membros
@@ -41,8 +37,12 @@ with
             , cast(status.lider.siglapartido as varchar) as lider_sigla_partido
             , cast(status.lider.uripartido as varchar) as lider_uri_partido
             , cast(status.lider.uf as varchar) as lider_uf
-            , cast(status.lider.idlegislatura as bigint) as lider_id_legislatura
+            , cast(status.lider.idlegislatura as bigint) as id_legislatura_lider
             , cast(status.lider.urlfoto as varchar) as lider_url_foto
+            , cast(numeroeleitoral as varchar) as numero_eleitoral
+            , cast(urllogo as varchar) as url_logo
+            , cast(urlwebsite as varchar) as url_website
+            , cast(urlfacebook as varchar) as url_facebook
             , ingestion_date
         from dedup_source
     )

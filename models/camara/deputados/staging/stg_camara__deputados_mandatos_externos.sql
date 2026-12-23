@@ -28,7 +28,7 @@ with
             , cast(siglauf as varchar) as sigla_uf
             , cast(municipio as varchar) as municipio
             , cast(siglapartidoeleicao as varchar) as sigla_partido_eleicao
-            , cast(deputado_id as bigint) as deputado_id
+            , cast(deputado_id as bigint) as id_deputado
             , ingestion_date
         from dedup_source
     )

@@ -33,7 +33,7 @@ with
             , cast(urlaudio as varchar) as url_audio
             , cast(urltexto as varchar) as url_texto
             , cast(urlvideo as varchar) as url_video
-            , cast(deputado_id as bigint) as deputado_id
+            , cast(deputado_id as bigint) as id_deputado
             , ingestion_date
         from dedup_source
     )

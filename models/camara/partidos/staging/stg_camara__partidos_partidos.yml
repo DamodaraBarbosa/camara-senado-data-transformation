@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: stg_camara__partidos_partidos
-    description: "Staging da listagem de partidos da Câmara (raw partidos__partidos), deduplicado por id (mantém o registro com ingestion_date mais recente)."
+    description: "Staging da listagem de partidos da Câmara (raw partidos__partidos), deduplicado por id_partido (mantém o registro com ingestion_date mais recente)."
     columns:
-      - name: id
+      - name: id_partido
         description: "Identificador do partido na API da Câmara."
         data_tests:
           - unique

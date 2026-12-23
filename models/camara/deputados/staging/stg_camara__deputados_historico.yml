@@ -3,9 +3,14 @@ version: 2
 models:
   - name: stg_camara__deputados_historico
     description: "Staging do histórico de status dos deputados (raw deputados__historico), deduplicado por deputado e data do status (mantém o registro com ingestion_date mais recente). Raw ainda sem dados: chave e tipos seguem a documentação da API e precisam ser revalidados."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_deputado"
+            - "data_hora"
     columns:
-      - name: id
-        description: "Identificador do parlamentar na API da Câmara."
+      - name: id_deputado_registro
+        description: "Identificador do parlamentar informado no próprio registro (campo id da raw). A chave usa id_deputado."
 
       - name: uri
         description: "URI do parlamentar na API da Câmara."
@@ -43,7 +48,7 @@ models:
       - name: descricao_status
         description: "Descrição do status."
 
-      - name: deputado_id
+      - name: id_deputado
         description: "Identificador do deputado consultado, para ligação com stg_camara__deputados_ids."
         data_tests:
           - not_null

@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: stg_camara__frentes_ids
-    description: "Staging do detalhe das frentes parlamentares (raw frentes__ids), deduplicado por id (mantém o registro com ingestion_date mais recente), com o struct coordenador achatado em colunas."
+    description: "Staging do detalhe das frentes parlamentares (raw frentes__ids), deduplicado por id_frente (mantém o registro com ingestion_date mais recente), com o struct coordenador achatado em colunas."
     columns:
-      - name: id
+      - name: id_frente
         description: "Identificador da frente na API da Câmara."
         data_tests:
           - unique
@@ -40,7 +40,7 @@ models:
       - name: url_documento
         description: "URL do documento de registro da frente."
 
-      - name: coordenador_id
+      - name: id_coordenador
         description: "Identificador do coordenador da frente (coordenador.id)."
 
       - name: coordenador_uri
@@ -58,7 +58,7 @@ models:
       - name: coordenador_sigla_uf
         description: "UF do coordenador da frente (coordenador.siglaUf)."
 
-      - name: coordenador_id_legislatura
+      - name: id_legislatura_coordenador
         description: "Legislatura do coordenador da frente (coordenador.idLegislatura)."
 
       - name: coordenador_url_foto

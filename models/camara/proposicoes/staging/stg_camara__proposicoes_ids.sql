@@ -22,7 +22,7 @@ with
 
     , stg_camara__proposicoes_ids as (
         select
-            cast(id as bigint) as id
+            cast(id as bigint) as id_proposicao
             , cast(uri as varchar) as uri
             , cast(siglatipo as varchar) as sigla_tipo
             , cast(codtipo as bigint) as cod_tipo
@@ -32,7 +32,7 @@ with
             , cast(ementa as varchar) as ementa
             , cast(ementadetalhada as varchar) as ementa_detalhada
             , cast(keywords as varchar) as keywords
-            , try(cast(from_iso8601_timestamp(dataapresentacao) as timestamp)) as data_apresentacao
+            , try(cast(from_iso8601_timestamp(dataapresentacao) as timestamp)) as data_hora_apresentacao
             , cast(uriorgaonumerador as varchar) as uri_orgao_numerador
             , cast(uripropanterior as varchar) as uri_prop_anterior
             , cast(uripropprincipal as varchar) as uri_prop_principal
@@ -44,7 +44,7 @@ with
             , cast(statusproposicao.sequencia as bigint) as status_proposicao_sequencia
             , cast(statusproposicao.siglaorgao as varchar) as status_proposicao_sigla_orgao
             , cast(statusproposicao.uriorgao as varchar) as status_proposicao_uri_orgao
-            , cast(statusproposicao.idorgao as bigint) as status_proposicao_id_orgao
+            , cast(statusproposicao.idorgao as bigint) as id_orgao_status_proposicao
             , cast(statusproposicao.urirelator as varchar) as status_proposicao_uri_relator
             , cast(statusproposicao.regime as varchar) as status_proposicao_regime
             , cast(statusproposicao.descricaotramitacao as varchar) as status_proposicao_descricao_tramitacao

@@ -22,7 +22,7 @@ with
 
     , stg_camara__orgaos_orgaos as (
         select
-            cast(id as bigint) as id
+            cast(id as bigint) as id_orgao
             , cast(uri as varchar) as uri
             , cast(sigla as varchar) as sigla
             , cast(nome as varchar) as nome

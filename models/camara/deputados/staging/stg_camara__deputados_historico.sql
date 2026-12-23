@@ -22,7 +22,7 @@ with
 
     , stg_camara__deputados_historico as (
         select
-            cast(id as bigint) as id
+            cast(id as bigint) as id_deputado_registro
             , cast(uri as varchar) as uri
             , cast(nome as varchar) as nome
             , cast(nomeeleitoral as varchar) as nome_eleitoral
@@ -35,7 +35,7 @@ with
             , cast(situacao as varchar) as situacao
             , cast(condicaoeleitoral as varchar) as condicao_eleitoral
             , cast(descricaostatus as varchar) as descricao_status
-            , cast(deputado_id as bigint) as deputado_id
+            , cast(deputado_id as bigint) as id_deputado
             , ingestion_date
         from dedup_source
     )

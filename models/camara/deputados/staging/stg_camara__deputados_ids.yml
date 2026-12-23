@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: stg_camara__deputados_ids
-    description: "Staging do detalhe dos deputados (raw deputados__ids), deduplicado por id (mantém o registro com ingestion_date mais recente), com os structs ultimoStatus e gabinete achatados em colunas."
+    description: "Staging do detalhe dos deputados (raw deputados__ids), deduplicado por id_deputado (mantém o registro com ingestion_date mais recente), com os structs ultimoStatus e gabinete achatados em colunas."
     columns:
-      - name: id
+      - name: id_deputado
         description: "Identificador do parlamentar na API da Câmara."
         data_tests:
           - unique
@@ -16,7 +16,7 @@ models:
       - name: nome_civil
         description: "Nome civil do parlamentar."
 
-      - name: ultimo_status_id
+      - name: id_deputado_ultimo_status
         description: "Identificador do parlamentar no último status (ultimoStatus.id)."
 
       - name: ultimo_status_uri
@@ -34,7 +34,7 @@ models:
       - name: ultimo_status_sigla_uf
         description: "UF do parlamentar no último status (ultimoStatus.siglaUf)."
 
-      - name: ultimo_status_id_legislatura
+      - name: id_legislatura_ultimo_status
         description: "Legislatura do parlamentar no último status (ultimoStatus.idLegislatura)."
 
       - name: ultimo_status_url_foto

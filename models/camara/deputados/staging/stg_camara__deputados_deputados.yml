@@ -3,8 +3,14 @@ version: 2
 models:
   - name: stg_camara__deputados_deputados
     description: "Staging da listagem de deputados (raw deputados__deputados), deduplicado por parlamentar, legislatura e partido (mantém o registro com ingestion_date mais recente). Quem trocou de partido na legislatura tem uma linha por partido."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_deputado"
+            - "id_legislatura"
+            - "sigla_partido"
     columns:
-      - name: id
+      - name: id_deputado
         description: "Identificador do parlamentar na API da Câmara."
         data_tests:
           - not_null

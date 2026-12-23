@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: stg_camara__partidos_ids
-    description: "Staging dos partidos da Câmara (raw partidos__ids), deduplicado por id (mantém o registro com ingestion_date mais recente), com o struct status e o líder (status.lider) achatados em colunas."
+    description: "Staging dos partidos da Câmara (raw partidos__ids), deduplicado por id_partido (mantém o registro com ingestion_date mais recente), com o struct status e o líder (status.lider) achatados em colunas."
     columns:
-      - name: id
+      - name: id_partido
         description: "Identificador do partido na API da Câmara."
         data_tests:
           - unique
@@ -19,22 +19,10 @@ models:
       - name: uri
         description: "URI do partido na API da Câmara."
 
-      - name: numero_eleitoral
-        description: "Número eleitoral do partido."
-
-      - name: url_logo
-        description: "URL do logotipo do partido."
-
-      - name: url_website
-        description: "URL do site do partido."
-
-      - name: url_facebook
-        description: "URL da página do partido no Facebook."
-
-      - name: status_data
+      - name: status_data_hora
         description: "Data e hora do último status do partido (status.data). Nulo quando ausente ou inválida."
 
-      - name: status_id_legislatura
+      - name: id_legislatura_status
         description: "Legislatura a que o status se refere (status.idLegislatura)."
 
       - name: status_situacao
@@ -64,11 +52,23 @@ models:
       - name: lider_uf
         description: "UF do líder (status.lider.uf)."
 
-      - name: lider_id_legislatura
+      - name: id_legislatura_lider
         description: "Legislatura do líder (status.lider.idLegislatura)."
 
       - name: lider_url_foto
         description: "URL da foto do líder (status.lider.urlFoto)."
+
+      - name: numero_eleitoral
+        description: "Número eleitoral do partido."
+
+      - name: url_logo
+        description: "URL do logotipo do partido."
+
+      - name: url_website
+        description: "URL do site do partido."
+
+      - name: url_facebook
+        description: "URL da página do partido no Facebook."
 
       - name: ingestion_date
         description: "Data de ingestão do registro na camada raw."

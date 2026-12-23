@@ -22,7 +22,7 @@ with
 
     , stg_camara__legislaturas_ids as (
         select
-            cast(id as bigint) as id
+            cast(id as bigint) as id_legislatura
             , cast(uri as varchar) as uri
             , try(cast(datainicio as date)) as data_inicio
             , try(cast(datafim as date)) as data_fim

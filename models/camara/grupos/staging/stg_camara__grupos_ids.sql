@@ -22,7 +22,7 @@ with
 
     , stg_camara__grupos_ids as (
         select
-            cast(id as bigint) as id
+            cast(id as bigint) as id_grupo
             , cast(uri as varchar) as uri
             , cast(nome as varchar) as nome
             , try_cast(anocriacao as bigint) as ano_criacao
@@ -35,8 +35,8 @@ with
             , cast(ultimostatus as varchar) as ultimo_status
             , cast(projetotitulo as varchar) as projeto_titulo
             , cast(projetouri as varchar) as projeto_uri
-            , try_cast(ultimostatusid.idlegislatura as bigint) as ultimo_status_id_legislatura
-            , try(cast(from_iso8601_timestamp(ultimostatusid.datastatus) as timestamp)) as ultimo_status_data_status
+            , try_cast(ultimostatusid.idlegislatura as bigint) as id_legislatura_ultimo_status
+            , try(cast(from_iso8601_timestamp(ultimostatusid.datastatus) as date)) as ultimo_status_data_status
             , cast(ultimostatusid.presidentenome as varchar) as ultimo_status_presidente_nome
             , cast(ultimostatusid.presidenteuri as varchar) as ultimo_status_presidente_uri
             , cast(ultimostatusid.oficiotitulo as varchar) as ultimo_status_oficio_titulo
@@ -45,8 +45,8 @@ with
             , cast(ultimostatusid.oficioautortipo as varchar) as ultimo_status_oficio_autor_tipo
             , cast(ultimostatusid.oficioautornome as varchar) as ultimo_status_oficio_autor_nome
             , cast(ultimostatusid.oficioautoruri as varchar) as ultimo_status_oficio_autor_uri
-            , try(cast(from_iso8601_timestamp(ultimostatusid.oficiodataapresentacao) as timestamp)) as ultimo_status_oficio_data_apresentacao
-            , try(cast(from_iso8601_timestamp(ultimostatusid.oficiodatapublicacao) as timestamp)) as ultimo_status_oficio_data_publicacao
+            , try(cast(from_iso8601_timestamp(ultimostatusid.oficiodataapresentacao) as date)) as ultimo_status_oficio_data_apresentacao
+            , try(cast(from_iso8601_timestamp(ultimostatusid.oficiodatapublicacao) as date)) as ultimo_status_oficio_data_publicacao
             , ingestion_date
         from dedup_source
     )

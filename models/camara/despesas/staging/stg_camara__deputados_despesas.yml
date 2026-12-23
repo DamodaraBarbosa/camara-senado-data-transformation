@@ -4,7 +4,7 @@ models:
   - name: stg_camara__deputados_despesas
     description: "Staging das despesas da cota parlamentar (raw deputados__despesas). Não há chave estável (estornos repetem o documento), então cada ano de competência e legislatura vem do arquivo mais recente que o contém; o histórico é preservado quando a ingestão passa à legislatura seguinte."
     columns:
-      - name: deputado_id
+      - name: id_deputado
         description: "Identificador do deputado, para ligação com stg_camara__deputados_ids. Nulo nas despesas de lideranças."
 
       - name: nome_parlamentar
@@ -33,7 +33,7 @@ models:
         description: "Código do tipo do documento fiscal."
 
       - name: data_documento
-        description: "Data e hora de emissão do documento. Nula quando ausente ou inválida."
+        description: "Data de emissão do documento. Nula quando ausente ou inválida."
 
       - name: num_documento
         description: "Número do documento."
@@ -79,11 +79,11 @@ models:
       - name: sigla_partido
         description: "Sigla do partido do parlamentar."
 
-      - name: id_legislatura
-        description: "Apesar do nome, é o ano de início da legislatura (ex.: 2019, 2023). O número da legislatura está em cod_legislatura."
+      - name: ano_inicio_legislatura
+        description: "Ano de início da legislatura (ex.: 2019, 2023). Vem do campo idLegislatura da raw, que apesar do nome não é o identificador."
 
-      - name: cod_legislatura
-        description: "Número da legislatura (ex.: 56, 57)."
+      - name: id_legislatura
+        description: "Identificador (número) da legislatura (ex.: 56, 57), para ligação com stg_camara__legislaturas_ids. Vem de codLegislatura na raw."
 
       - name: passageiro
         description: "Nome do passageiro, em despesas de passagem."
@@ -95,7 +95,7 @@ models:
         description: "Número do ressarcimento."
 
       - name: data_pagamento_restituicao
-        description: "Data e hora do pagamento da restituição."
+        description: "Data do pagamento da restituição."
 
       - name: valor_restituicao
         description: "Valor restituído."

@@ -22,7 +22,7 @@ with
 
     , stg_camara__frentes_frentes as (
         select
-            cast(id as bigint) as id
+            cast(id as bigint) as id_frente
             , cast(uri as varchar) as uri
             , cast(titulo as varchar) as titulo
             , cast(idlegislatura as bigint) as id_legislatura

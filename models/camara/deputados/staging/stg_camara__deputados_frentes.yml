@@ -3,8 +3,13 @@ version: 2
 models:
   - name: stg_camara__deputados_frentes
     description: "Staging das frentes parlamentares de cada deputado (raw deputados__frentes), deduplicado por frente e deputado (mantém o registro com ingestion_date mais recente)."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_frente"
+            - "id_deputado"
     columns:
-      - name: id
+      - name: id_frente
         description: "Identificador da frente na API da Câmara."
         data_tests:
           - not_null
@@ -18,7 +23,7 @@ models:
       - name: id_legislatura
         description: "Legislatura a que o registro se refere."
 
-      - name: deputado_id
+      - name: id_deputado
         description: "Identificador do deputado consultado, para ligação com stg_camara__deputados_ids."
         data_tests:
           - not_null

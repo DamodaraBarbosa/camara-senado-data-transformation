@@ -3,8 +3,13 @@ version: 2
 models:
   - name: stg_camara__votacoes_orientacoes
     description: "Staging das orientações de voto das bancadas (raw votacoes__orientacoes), deduplicado por votação e bancada (mantém o registro com ingestion_date mais recente)."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_votacao"
+            - "sigla_bancada"
     columns:
-      - name: votacao_id
+      - name: id_votacao
         description: "Identificador da votação, para ligação com stg_camara__votacoes_ids."
         data_tests:
           - not_null

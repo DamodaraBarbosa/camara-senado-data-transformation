@@ -22,7 +22,7 @@ with
 
     , stg_camara__grupos_grupos as (
         select
-            cast(id as bigint) as id
+            cast(id as bigint) as id_grupo
             , cast(uri as varchar) as uri
             , cast(nome as varchar) as nome
             , try_cast(anocriacao as bigint) as ano_criacao
@@ -32,8 +32,8 @@ with
             , cast(grupomisto as varchar) as grupo_misto
             , cast(ativo as varchar) as ativo
             , cast(observacoes as varchar) as observacoes
-            , try_cast(ultimostatus.idlegislatura as bigint) as ultimo_status_id_legislatura
-            , try(cast(from_iso8601_timestamp(ultimostatus.datastatus) as timestamp)) as ultimo_status_data_status
+            , try_cast(ultimostatus.idlegislatura as bigint) as id_legislatura_ultimo_status
+            , try(cast(from_iso8601_timestamp(ultimostatus.datastatus) as date)) as ultimo_status_data_status
             , cast(ultimostatus.presidentenome as varchar) as ultimo_status_presidente_nome
             , cast(ultimostatus.presidenteuri as varchar) as ultimo_status_presidente_uri
             , cast(ultimostatus.oficiotitulo as varchar) as ultimo_status_oficio_titulo

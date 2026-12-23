@@ -3,8 +3,13 @@ version: 2
 models:
   - name: stg_camara__votacoes_votos
     description: "Staging dos votos individuais dos deputados (raw votacoes__votos), deduplicado por votação e deputado (mantém o registro com ingestion_date mais recente), com o struct deputado_ achatado em colunas."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_votacao"
+            - "id_deputado"
     columns:
-      - name: votacao_id
+      - name: id_votacao
         description: "Identificador da votação, para ligação com stg_camara__votacoes_ids."
         data_tests:
           - not_null
@@ -15,10 +20,10 @@ models:
       - name: tipo_voto
         description: "Voto do deputado, por exemplo Sim."
 
-      - name: data_registro_voto
+      - name: data_hora_registro_voto
         description: "Data e hora de registro do voto."
 
-      - name: deputado_id
+      - name: id_deputado
         description: "Identificador do deputado (deputado_.id)."
         data_tests:
           - not_null
@@ -38,7 +43,7 @@ models:
       - name: deputado_sigla_uf
         description: "UF do deputado (deputado_.siglaUf)."
 
-      - name: deputado_id_legislatura
+      - name: id_legislatura_deputado
         description: "Legislatura do deputado (deputado_.idLegislatura)."
 
       - name: deputado_url_foto
