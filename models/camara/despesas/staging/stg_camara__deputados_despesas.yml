@@ -1,0 +1,104 @@
+version: 2
+
+models:
+  - name: stg_camara__deputados_despesas
+    description: "Staging das despesas da cota parlamentar (raw deputados__despesas). Não há chave estável (estornos repetem o documento), então mantém o arquivo mais recente, que é um snapshot completo da legislatura."
+    columns:
+      - name: deputado_id
+        description: "Identificador do deputado, para ligação com stg_camara__deputados_ids. Nulo nas despesas de lideranças."
+
+      - name: nome_parlamentar
+        description: "Nome do parlamentar ou da liderança que fez a despesa."
+
+      - name: ano
+        description: "Ano de competência da despesa."
+        data_tests:
+          - not_null
+
+      - name: mes
+        description: "Mês de competência da despesa."
+        data_tests:
+          - not_null
+
+      - name: tipo_despesa
+        description: "Tipo da despesa."
+
+      - name: cod_documento
+        description: "Código do documento. Não é único: estornos repetem o código e parte vem zerada."
+
+      - name: tipo_documento
+        description: "Tipo do documento fiscal."
+
+      - name: cod_tipo_documento
+        description: "Código do tipo do documento fiscal."
+
+      - name: data_documento
+        description: "Data e hora de emissão do documento. Nula quando ausente ou inválida."
+
+      - name: num_documento
+        description: "Número do documento."
+
+      - name: valor_documento
+        description: "Valor do documento. Negativo em estornos."
+
+      - name: valor_glosa
+        description: "Valor glosado."
+
+      - name: valor_liquido
+        description: "Valor líquido da despesa. Negativo em estornos."
+        data_tests:
+          - not_null
+
+      - name: nome_fornecedor
+        description: "Nome do fornecedor."
+
+      - name: cnpj_cpf_fornecedor
+        description: "CNPJ ou CPF do fornecedor, só dígitos."
+
+      - name: cnpj_cpf_fornecedor_formatado
+        description: "CNPJ ou CPF do fornecedor como formatado na origem."
+
+      - name: cod_lote
+        description: "Código do lote."
+
+      - name: parcela
+        description: "Número da parcela."
+
+      - name: url_documento
+        description: "URL do documento digitalizado."
+
+      - name: cod_sub_cota
+        description: "Código da subcota."
+
+      - name: cod_especificacao_sub_cota
+        description: "Código da especificação da subcota."
+
+      - name: sigla_uf
+        description: "UF do parlamentar."
+
+      - name: sigla_partido
+        description: "Sigla do partido do parlamentar."
+
+      - name: id_legislatura
+        description: "Legislatura a que o registro se refere."
+
+      - name: cod_legislatura
+        description: "Código da legislatura na origem."
+
+      - name: passageiro
+        description: "Nome do passageiro, em despesas de passagem."
+
+      - name: trecho
+        description: "Trecho da viagem, em despesas de passagem."
+
+      - name: num_ressarcimento
+        description: "Número do ressarcimento."
+
+      - name: data_pagamento_restituicao
+        description: "Data e hora do pagamento da restituição."
+
+      - name: valor_restituicao
+        description: "Valor restituído."
+
+      - name: ingestion_date
+        description: "Data de ingestão do registro na camada raw."
