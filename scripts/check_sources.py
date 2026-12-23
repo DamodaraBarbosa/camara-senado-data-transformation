@@ -15,6 +15,6 @@ for path in glob.glob("models/**/*.yml", recursive=True):
 
 unknown = declared - expected
 missing = expected - declared
-print("fora do manifesto:", sorted(unknown))
-print("sem source:", sorted(missing))
+print("not in the manifest:", sorted(unknown))
+print("without a source:", sorted(missing))
 sys.exit(1 if unknown or (missing and "--allow-missing" not in sys.argv) else 0)

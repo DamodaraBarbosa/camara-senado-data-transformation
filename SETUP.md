@@ -36,7 +36,7 @@ The table has not been created in Glue yet:
 dbt run-operation create_raw_tables --target prod --args '{select: votacoes__votacoes}'
 ```
 
-### "Source sem colunas" / "sem data_type"
+### "Source without columns" / "has no data_type"
 Every table in `models/camara/<subject>/staging/<subject>.yml` needs `columns` with `data_type`. Generate a draft with `python scripts/infer_columns.py sample.json`.
 
 ### Freshness test failing

@@ -18,13 +18,13 @@ prod tables and recreate them over the wrong bucket.
 {% macro create_raw_tables(select=none, recreate=true) %}
   {% if execute %}
     {% if target.name != 'prod' %}
-      {{ exceptions.raise_compiler_error('create_raw_tables só pode rodar com target prod (target atual: ' ~ target.name ~ ')') }}
+      {{ exceptions.raise_compiler_error('create_raw_tables only runs on the prod target (current target: ' ~ target.name ~ ')') }}
     {% endif %}
     {% set ns = namespace(count=0) %}
     {% for src in graph.sources.values() if src.schema.endswith('-db-raw') %}
       {% if select is none or src.name == select %}
         {% if not src.columns %}
-          {{ exceptions.raise_compiler_error('Source sem colunas: ' ~ src.name) }}
+          {{ exceptions.raise_compiler_error('Source without columns: ' ~ src.name) }}
         {% endif %}
 
         {% set parts = src.name.split('__') %}
@@ -34,7 +34,7 @@ prod tables and recreate them over the wrong bucket.
         {% set cols = [] %}
         {% for col in src.columns.values() %}
           {% if not col.data_type %}
-            {{ exceptions.raise_compiler_error(src.name ~ '.' ~ col.name ~ ' sem data_type') }}
+            {{ exceptions.raise_compiler_error(src.name ~ '.' ~ col.name ~ ' has no data_type') }}
           {% endif %}
           {% do cols.append('`' ~ col.name ~ '` ' ~ col.data_type) %}
         {% endfor %}
@@ -61,12 +61,12 @@ TBLPROPERTIES (
         {% endset %}
 
         {% do run_query(ddl) %}
-        {% do log('tabela raw aplicada: ' ~ src.name, info=true) %}
+        {% do log('raw table applied: ' ~ src.name, info=true) %}
         {% set ns.count = ns.count + 1 %}
       {% endif %}
     {% endfor %}
     {% if ns.count == 0 %}
-      {{ exceptions.raise_compiler_error('Nenhuma source raw selecionada') }}
+      {{ exceptions.raise_compiler_error('No raw source selected') }}
     {% endif %}
   {% endif %}
 {% endmacro %}
