@@ -1,108 +1,108 @@
 # Câmara & Senado - Data Transformation (dbt)
 
-Projeto de transformação de dados usando **dbt** com **AWS Athena** como data warehouse.
+Data transformation project using **dbt** with **AWS Athena** as the data warehouse.
 
-## 📋 Pré-requisitos
+## 📋 Prerequisites
 
 - Python 3.8+
-- AWS CLI configurado (`aws configure`)
-- Acesso às bases de dados no AWS Athena
+- Configured AWS CLI (`aws configure`)
+- Access to the databases in AWS Athena
 
-## 🚀 Setup Local
+## 🚀 Local Setup
 
-### 1. Ativar Virtual Environment
+### 1. Activate the virtual environment
 
 ```bash
 source .venv/bin/activate
 ```
 
-### 2. Instalar Dependências
+### 2. Install the dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Carregar Variáveis de Ambiente
+### 3. Load the environment variables
 
 ```bash
 source .env
 ```
 
-### 4. Verificar Configuração
+### 4. Check the configuration
 
 ```bash
 dbt debug
 ```
 
-Você deve ver uma mensagem de sucesso indicando que a conexão com Athena está funcionando.
+You should see a success message showing that the connection to Athena works.
 
 ---
 
-## 📁 Estrutura do Projeto
+## 📁 Project Structure
 
 ```
 ├── models/
-│   └── camara/                          → Modelos por assunto
+│   └── camara/                          → Models by subject
 │       ├── votacoes/
-│       │   ├── staging/                 → Sources raw (<assunto>.yml) e modelos stg_*
-│       │   ├── intermediate/            → Tables de transformação
-│       │   └── marts/                   → Tables finais (fatos/dimensões)
+│       │   ├── staging/                 → Raw sources (<subject>.yml) and stg_* models
+│       │   ├── intermediate/            → Transformation tables
+│       │   └── marts/                   → Final tables (facts/dimensions)
 │       ├── frentes/
 │       │   ├── staging/
 │       │   ├── intermediate/
 │       │   └── marts/
-│       └── deputados/ ... (11 assuntos, mesma estrutura)
-├── catalog/raw_tables.json              → Manifesto das tabelas raw (cópia do repo de ingestão)
+│       └── deputados/ ... (11 subjects, same structure)
+├── catalog/raw_tables.json              → Manifest of the raw tables (copy from the ingestion repo)
 ├── scripts/                             → check_sources.py, infer_columns.py
-├── tests/                               → Testes de qualidade de dados
-├── seeds/                               → Dados estáticos (CSVs)
-├── macros/                              → Macros e funções reutilizáveis
-├── snapshots/                           → Histórico de mudanças
-├── analyses/                            → Análises ad-hoc
-├── dbt_project.yml                      → Configurações do projeto
-├── profiles.yml                         → Conexão com Athena (⚠️ gitignored)
-└── .env                                 → Variáveis de ambiente (⚠️ gitignored)
+├── tests/                               → Data quality tests
+├── seeds/                               → Static data (CSVs)
+├── macros/                              → Reusable macros and functions
+├── snapshots/                           → Change history
+├── analyses/                            → Ad-hoc analyses
+├── dbt_project.yml                      → Project configuration
+├── profiles.yml                         → Athena connection (⚠️ gitignored)
+└── .env                                 → Environment variables (⚠️ gitignored)
 ```
 
-**Lógica de organização:**
-- **Por Assunto (Subject)**: 11 temas (blocos, deputados, despesas, eventos, frentes, grupos, legislaturas, orgaos, partidos, proposicoes, votacoes)
-- **Por Layer**: staging → intermediate → marts (todas materializadas como table)
+**How it is organized:**
+- **By subject**: 11 themes (blocos, deputados, despesas, eventos, frentes, grupos, legislaturas, orgaos, partidos, proposicoes, votacoes)
+- **By layer**: staging → intermediate → marts (all materialized as tables)
 
 ---
 
-## 🧊 Catálogo Glue da camada raw
+## 🧊 Glue catalog of the raw layer
 
-O repositório dbt cria e versiona as tabelas Glue de `raw/` (tabelas externas JSON com *partition projection* por `ingestion_date`). A ingestão não tem etapa de catálogo.
+The dbt repository creates and versions the Glue tables of `raw/` (external JSON tables with *partition projection* on `ingestion_date`). The ingestion has no catalog step.
 
 ```bash
-# Cria/recria as tabelas raw declaradas em models/camara/<assunto>/staging/<assunto>.yml (DROP + CREATE; só metadado)
-# Só roda com target prod: as sources raw apontam para o database raw de prod
-dbt run-operation create_raw_tables                                 # todas
-dbt run-operation create_raw_tables --args '{select: votacoes__votacoes}'   # uma
+# Creates/recreates the raw tables declared in models/camara/<subject>/staging/<subject>.yml (DROP + CREATE; metadata only)
+# Runs only on the prod target: the raw sources point at the prod raw database
+dbt run-operation create_raw_tables                                 # all
+dbt run-operation create_raw_tables --args '{select: votacoes__votacoes}'   # one
 ```
 
-| Evento | Ação |
+| Event | Action |
 |---|---|
-| Nova ingestão semanal (partição nova) | Nenhuma (partition projection) |
-| Extractor novo/removido | Atualizar `catalog/raw_tables.json` e o `<assunto>.yml` |
-| Coluna nova/removida/tipo alterado | Atualizar o `<assunto>.yml` e rodar `create_raw_tables` em prod |
+| New weekly ingestion (new partition) | None (partition projection) |
+| Extractor added/removed | Update `catalog/raw_tables.json` and `<subject>.yml` |
+| Column added/removed/type changed | Update `<subject>.yml` and run `create_raw_tables` on prod |
 
-- Nome da tabela: `{bundle}__{name}`; dados em `raw/{bundle}/{name}/ingestion_date=YYYY-MM-DD/*.json` (NDJSON).
-- O bucket é derivado do target (macro `raw_bucket()` → `dataplatform-camara-<target>-db`).
-- `python scripts/infer_columns.py amostra.json` gera um rascunho de colunas; revise antes de commitar.
-- `python scripts/check_sources.py` valida as sources contra o manifesto (`--allow-missing` durante a migração por bundle).
-- Todas as 60 tabelas do manifesto estão declaradas nos `<assunto>.yml`; o CI exige correspondência total.
-- Colunas que são array na API ficam como `string` (JSON texto): use `json_parse`/`try_cast` no staging. O SerDe devolve as chaves internas em minúsculas.
-- `orgaos__codigo_situacao` e `orgaos__situacoes_orgao` usam `meta: {format: text}` e uma coluna `payload` com a linha inteira: até 2026-12-13 cada arquivo é um único array JSON, depois NDJSON. O staging abre os dois formatos.
-- `deputados__discursos`, `__eventos`, `__historico` e `__mandatos_externos` não tinham dados na migração: as colunas vêm da documentação da API (tudo `string`, exceto ids) e devem ser revalidadas com `infer_columns.py` quando houver dados.
+- Table name: `{bundle}__{name}`; data in `raw/{bundle}/{name}/ingestion_date=YYYY-MM-DD/*.json` (NDJSON).
+- The bucket derives from the target (macro `raw_bucket()` → `dataplatform-camara-<target>-db`).
+- `python scripts/infer_columns.py sample.json` generates a draft of the columns; review it before committing.
+- `python scripts/check_sources.py` validates the sources against the manifest (`--allow-missing` during the bundle-by-bundle migration).
+- All 60 tables of the manifest are declared in the `<subject>.yml` files; CI requires an exact match.
+- Columns that are arrays in the API stay as `string` (JSON text): use `json_parse`/`try_cast` in staging. The SerDe returns the inner keys in lowercase.
+- `orgaos__codigo_situacao` and `orgaos__situacoes_orgao` use `meta: {format: text}` and a `payload` column with the whole line: up to 2026-12-13 each file is a single JSON array, afterwards NDJSON. Staging parses both formats.
+- `deputados__discursos`, `__eventos`, `__historico` and `__mandatos_externos` had no data at migration time: the columns come from the API documentation (all `string`, except ids) and must be revalidated with `infer_columns.py` once there is data.
 
 ---
 
-## ⚙️ Configuração de Ambientes
+## ⚙️ Environment Configuration
 
-Variáveis em `.env` (gitignored): `DBT_DEFAULT_TARGET`, `DEV_BUCKET`, `PROD_BUCKET` (e opcionalmente `*_REGION`, `*_WORKGROUP`).
+Variables in `.env` (gitignored): `DBT_DEFAULT_TARGET`, `DEV_BUCKET`, `PROD_BUCKET` (and optionally `*_REGION`, `*_WORKGROUP`).
 
-### DEV (padrão)
+### DEV (default)
 - Bucket: `dataplatform-camara-dev-db`
 - Databases: `dataplatform-camara-dev-db-{raw,staging,intermediate,marts}`
 
@@ -110,57 +110,57 @@ Variáveis em `.env` (gitignored): `DBT_DEFAULT_TARGET`, `DEV_BUCKET`, `PROD_BUC
 - Bucket: `dataplatform-camara-prod-db`
 - Databases: `dataplatform-camara-prod-db-{raw,staging,intermediate,marts}`
 
-O schema padrão do target é o database `-staging`. As sources raw apontam para prod nos dois targets, então dev precisa de leitura no database raw e no bucket de prod. `create_raw_tables` faz `DROP`/`CREATE` de tabelas e aborta se o target não for prod.
+The default schema of the target is the `-staging` database. The raw sources point at prod on both targets, so dev needs read access to the prod raw database and bucket. `create_raw_tables` runs `DROP`/`CREATE` on tables and aborts if the target is not prod.
 
-**Para alternar ambiente:**
+**To switch environments:**
 ```bash
-# Trocar para PROD
+# Switch to PROD
 export DBT_DEFAULT_TARGET=prod
 
-# Executar dbt
+# Run dbt
 dbt run
 ```
 
 ---
 
-## 🔧 Comandos Úteis
+## 🔧 Useful Commands
 
-### Validar Conexão
+### Check the connection
 ```bash
 dbt debug
 ```
 
-### Executar Todas as Models
+### Run all models
 ```bash
 dbt run
 ```
 
-### Executar Model Específica
+### Run a specific model
 ```bash
 dbt run --select model_name
 ```
 
-### Executar com Tag
+### Run by tag
 ```bash
 dbt run --select tag:votacoes
 ```
 
-### Executar Tests
+### Run tests
 ```bash
 dbt test
 ```
 
-### Compilar SQL (sem executar)
+### Compile SQL (without running)
 ```bash
 dbt compile
 ```
 
-### Limpar Arquivos Temporários
+### Clean temporary files
 ```bash
 dbt clean
 ```
 
-### Gerar Documentação
+### Generate documentation
 ```bash
 dbt docs generate
 dbt docs serve
@@ -168,34 +168,34 @@ dbt docs serve
 
 ---
 
-## 📝 Convenções de Nomenclatura
+## 📝 Naming Conventions
 
-| Tipo | Padrão | Exemplo | Localização |
-|------|--------|---------|-------------|
+| Type | Pattern | Example | Location |
+|------|---------|---------|----------|
 | Staging Models | `stg_camara__<bundle>_<name>` | `stg_camara__partidos_ids` | `models/camara/partidos/staging/` |
-| Intermediate | `int_<transformação>` | `int_votos_agregados` | `models/camara/votacoes/intermediate/` |
-| Marts | `fato_<entidade>` / `dim_<entidade>` | `fato_votos`, `dim_deputados` | `models/camara/votacoes/marts/` |
-| Tests | Descritivo em snake_case | `test_id_nunca_null` | `tests/` |
-| Seeds | `seed_<nome>` | `seed_municipios.csv` | `seeds/` |
+| Intermediate | `int_<transformation>` | `int_votos_agregados` | `models/camara/votacoes/intermediate/` |
+| Marts | `fato_<entity>` / `dim_<entity>` | `fato_votos`, `dim_deputados` | `models/camara/votacoes/marts/` |
+| Tests | Descriptive snake_case | `test_id_nunca_null` | `tests/` |
+| Seeds | `seed_<name>` | `seed_municipios.csv` | `seeds/` |
 
-**Organização de Assuntos (Subjects):**
-- `models/camara/blocos/` - Blocos parlamentares
-- `models/camara/deputados/` - Dados dos deputados
-- `models/camara/despesas/` - Despesas da cota parlamentar
-- `models/camara/eventos/` - Eventos parlamentares
-- `models/camara/frentes/` - Frentes parlamentares
-- `models/camara/grupos/` - Grupos parlamentares
-- `models/camara/legislaturas/` - Legislaturas
-- `models/camara/orgaos/` - Órgãos parlamentares
-- `models/camara/partidos/` - Partidos políticos
-- `models/camara/proposicoes/` - Proposições legislativas
-- `models/camara/votacoes/` - Votações parlamentares
+**Subjects:**
+- `models/camara/blocos/` - Parliamentary blocs
+- `models/camara/deputados/` - Deputy data
+- `models/camara/despesas/` - Parliamentary quota expenses
+- `models/camara/eventos/` - Parliamentary events
+- `models/camara/frentes/` - Parliamentary fronts
+- `models/camara/grupos/` - Parliamentary groups
+- `models/camara/legislaturas/` - Legislatures
+- `models/camara/orgaos/` - Parliamentary bodies
+- `models/camara/partidos/` - Political parties
+- `models/camara/proposicoes/` - Legislative propositions
+- `models/camara/votacoes/` - Parliamentary votes
 
 ---
 
-## 🗄️ Configuração de Database/Schema
+## 🗄️ Database/Schema Configuration
 
-Cada modelo pode ser materializado em um database diferente usando:
+Each model can be materialized in a different database with:
 
 ```sql
 {{ config(
@@ -208,16 +208,16 @@ SELECT * FROM ...
 
 ---
 
-## ⚠️ Notas Importantes
+## ⚠️ Important Notes
 
-1. **ANSI Mode Desativado**: Athena tem suporte limitado a ANSI SQL - já está desativado em `profiles.yml`
-2. **Custos**: Athena cobra por bytes escaneados - otimize suas queries
-3. **S3 Staging Dir**: Certificar que a pasta `s3://<bucket>/athena-results/` existe
-4. **Credentials**: Nunca fazer commit de `profiles.yml` ou `.env` - já estão em `.gitignore`
+1. **ANSI mode disabled**: Athena has limited ANSI SQL support - it is already disabled in `profiles.yml`
+2. **Costs**: Athena charges per byte scanned - optimize your queries
+3. **S3 Staging Dir**: make sure the `s3://<bucket>/athena-results/` folder exists
+4. **Credentials**: never commit `profiles.yml` or `.env` - they are already in `.gitignore`
 
 ---
 
-## 📚 Documentação de Referência
+## 📚 Reference Documentation
 
 - [dbt Documentation](https://docs.getdbt.com)
 - [dbt Athena Adapter](https://github.com/dbt-labs/dbt-athena)
@@ -226,11 +226,11 @@ SELECT * FROM ...
 
 ---
 
-## 🤝 Próximos Passos
+## 🤝 Next Steps
 
-1. Criar os `stg_*` dos demais assuntos (um PR por assunto)
-2. Configurar `+schema` de intermediate e marts quando houver modelos
+1. Create the `stg_*` models for the remaining subjects (one PR per subject)
+2. Configure `+schema` for intermediate and marts once there are models
 
 ---
 
-**Última atualização**: 2026-11-27
+**Last updated**: 2026-12-23

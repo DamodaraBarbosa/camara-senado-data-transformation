@@ -5,7 +5,7 @@ on:
   push:
     branches: [develop, main]
   schedule:
-    # Semanal, com folga após a ingestão de prod (domingo 06:00 UTC); sem create_raw_tables
+    # Weekly, with slack after the prod ingestion (Sunday 06:00 UTC); no create_raw_tables
     - cron: "0 14 * * 0"
 
 permissions:
@@ -49,7 +49,7 @@ jobs:
   deploy:
     if: github.event_name == 'push' || github.event_name == 'schedule'
     runs-on: ubuntu-latest
-    # Push e cron no mesmo ambiente não podem se sobrepor: create_raw_tables faz DROP/CREATE
+    # Push and cron on the same environment must not overlap: create_raw_tables runs DROP/CREATE
     concurrency:
       group: dbt-deploy-${{ github.ref_name == 'main' && 'prod' || 'dev' }}
       cancel-in-progress: false
@@ -66,7 +66,7 @@ jobs:
           aws-region: us-east-1
           role-to-assume: ${{ github.ref_name == 'main' && vars.AWS_ROLE_ARN_PROD || vars.AWS_ROLE_ARN_DEV }}
       - run: cp profiles.yml.example profiles.yml
-      # As sources raw apontam para prod: só o deploy de main recria o catálogo
+      # Raw sources point at prod: only the main deploy recreates the catalog
       - name: Criar tabelas raw (apenas em merge na main)
         if: github.event_name == 'push' && github.ref_name == 'main'
         run: dbt run-operation create_raw_tables

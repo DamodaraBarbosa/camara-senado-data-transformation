@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: stg_camara__eventos_orgaos
-    description: "Staging dos órgãos responsáveis por cada evento (raw eventos__orgaos), deduplicado por órgão e evento (mantém o registro com ingestion_date mais recente)."
+    description: "Staging model for the bodies responsible for each event (raw eventos__orgaos), deduplicated by body and event (keeps the record with the latest ingestion_date)."
     data_tests:
       - unique_combination:
           columns:
@@ -10,38 +10,38 @@ models:
             - "id_evento"
     columns:
       - name: id_orgao
-        description: "Identificador do órgão na API da Câmara."
+        description: "Body identifier in the Chamber API."
         data_tests:
           - not_null
 
       - name: uri
-        description: "URI do órgão na API da Câmara."
+        description: "Body URI in the Chamber API."
 
       - name: sigla
-        description: "Sigla do órgão."
+        description: "Body acronym."
 
       - name: nome
-        description: "Nome do órgão."
+        description: "Body name."
 
       - name: apelido
-        description: "Apelido do órgão."
+        description: "Body nickname."
 
       - name: cod_tipo_orgao
-        description: "Código do tipo do órgão."
+        description: "Body type code."
 
       - name: tipo_orgao
-        description: "Tipo do órgão, por exemplo Comissão Permanente."
+        description: "Body type, for example Comissão Permanente."
 
       - name: nome_publicacao
-        description: "Nome do órgão para publicação."
+        description: "Body publication name."
 
       - name: nome_resumido
-        description: "Nome resumido do órgão."
+        description: "Short body name."
 
       - name: id_evento
-        description: "Identificador do evento."
+        description: "Event identifier."
         data_tests:
           - not_null
 
       - name: ingestion_date
-        description: "Data de ingestão do registro na camada raw."
+        description: "Date the record was ingested into the raw layer."

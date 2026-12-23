@@ -2,72 +2,72 @@ version: 2
 
 models:
   - name: stg_camara__orgaos_votacoes
-    description: "Staging das votações realizadas em cada órgão (raw orgaos__votacoes), deduplicado por id_votacao (mantém o registro com ingestion_date mais recente), com o struct ultimaApresentacaoProposicao achatado em colunas."
+    description: "Staging model for the votes held in each body (raw orgaos__votacoes), deduplicated by id_votacao (keeps the record with the latest ingestion_date), with the ultimaApresentacaoProposicao struct flattened into columns."
     columns:
       - name: id_votacao
-        description: "Identificador da votação na API da Câmara."
+        description: "Vote identifier in the Chamber API."
         data_tests:
           - unique
           - not_null
 
       - name: uri
-        description: "URI da votação na API da Câmara."
+        description: "Vote URI in the Chamber API."
 
       - name: data
-        description: "Data da votação."
+        description: "Vote date."
 
       - name: data_hora_registro
-        description: "Data e hora de registro da votação."
+        description: "Date and time the vote was registered."
 
       - name: id_orgao
-        description: "Identificador do órgão."
+        description: "Body identifier."
         data_tests:
           - not_null
 
       - name: uri_orgao
-        description: "URI do órgão na API da Câmara."
+        description: "Body URI in the Chamber API."
 
       - name: sigla_orgao
-        description: "Sigla do órgão."
+        description: "Body acronym."
 
       - name: id_evento
-        description: "Identificador do evento."
+        description: "Event identifier."
 
       - name: uri_evento
-        description: "URI do evento na API da Câmara."
+        description: "Event URI in the Chamber API."
 
       - name: aprovacao
-        description: "Indicador de aprovação informado pela API (1 para aprovada, 0 para rejeitada). Nulo quando não informado."
+        description: "Approval flag reported by the API (1 for approved, 0 for rejected). Null when not reported."
 
       - name: descricao
-        description: "Descrição da votação."
+        description: "Vote description."
 
       - name: votos_sim
-        description: "Total de votos sim."
+        description: "Total yes votes."
 
       - name: votos_nao
-        description: "Total de votos não."
+        description: "Total no votes."
 
       - name: votos_outros
-        description: "Total de outros votos."
+        description: "Total of other votes."
 
       - name: data_hora_ultima_abertura_votacao
-        description: "Data e hora da última abertura de votação."
+        description: "Date and time voting was last opened."
 
       - name: desc_ultima_abertura_votacao
-        description: "Descrição da última abertura de votação."
+        description: "Description of the last voting opening."
 
       - name: ultima_apresentacao_proposicao_data_hora_registro
-        description: "Data e hora de registro da última apresentação de proposição (ultimaApresentacaoProposicao.dataHoraRegistro)."
+        description: "Date and time the last proposition submission was registered (ultimaApresentacaoProposicao.dataHoraRegistro)."
 
       - name: ultima_apresentacao_proposicao_descricao
-        description: "Descrição da última apresentação de proposição (ultimaApresentacaoProposicao.descricao)."
+        description: "Description of the last proposition submission (ultimaApresentacaoProposicao.descricao)."
 
       - name: ultima_apresentacao_proposicao_uri_proposicao_citada
-        description: "URI da proposição citada na última apresentação (ultimaApresentacaoProposicao.uriProposicaoCitada)."
+        description: "URI of the proposition cited in the last submission (ultimaApresentacaoProposicao.uriProposicaoCitada)."
 
       - name: id_legislatura
-        description: "Legislatura a que o registro se refere."
+        description: "Legislature the record refers to."
 
       - name: ingestion_date
-        description: "Data de ingestão do registro na camada raw."
+        description: "Date the record was ingested into the raw layer."

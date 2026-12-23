@@ -2,115 +2,115 @@ version: 2
 
 models:
   - name: stg_camara__proposicoes_ids
-    description: "Staging do detalhe das proposições legislativas (raw proposicoes__ids), deduplicado por id_proposicao (mantém o registro com ingestion_date mais recente), com o struct statusProposicao achatado em colunas."
+    description: "Staging model for the legislative proposition details (raw proposicoes__ids), deduplicated by id_proposicao (keeps the record with the latest ingestion_date), with the statusProposicao struct flattened into columns."
     columns:
       - name: id_proposicao
-        description: "Identificador da proposição na API da Câmara."
+        description: "Proposition identifier in the Chamber API."
         data_tests:
           - unique
           - not_null
 
       - name: uri
-        description: "URI da proposição na API da Câmara."
+        description: "Proposition URI in the Chamber API."
 
       - name: sigla_tipo
-        description: "Sigla do tipo da proposição, por exemplo PL ou PEC."
+        description: "Proposition type acronym, for example PL or PEC."
 
       - name: cod_tipo
-        description: "Código do tipo da proposição."
+        description: "Proposition type code."
 
       - name: numero
-        description: "Número da proposição."
+        description: "Proposition number."
 
       - name: ano
-        description: "Ano da proposição."
+        description: "Proposition year."
 
       - name: descricao_tipo
-        description: "Descrição do tipo da proposição."
+        description: "Proposition type description."
 
       - name: ementa
-        description: "Ementa da proposição."
+        description: "Proposition summary."
 
       - name: ementa_detalhada
-        description: "Ementa detalhada da proposição."
+        description: "Detailed proposition summary."
 
       - name: keywords
-        description: "Palavras-chave da proposição."
+        description: "Proposition keywords."
 
       - name: data_hora_apresentacao
-        description: "Data e hora de apresentação da proposição."
+        description: "Date and time the proposition was submitted."
 
       - name: uri_orgao_numerador
-        description: "URI do órgão numerador."
+        description: "URI of the numbering body."
 
       - name: uri_prop_anterior
-        description: "URI da proposição anterior. Hoje vem nula na raw."
+        description: "URI of the previous proposition. Currently null in raw."
 
       - name: uri_prop_principal
-        description: "URI da proposição principal, quando apensada."
+        description: "URI of the main proposition, when attached to another."
 
       - name: uri_prop_posterior
-        description: "URI da proposição posterior."
+        description: "URI of the later proposition."
 
       - name: url_inteiro_teor
-        description: "URL do inteiro teor."
+        description: "URL of the full text."
 
       - name: urn_final
-        description: "URN final da proposição. Hoje vem nula na raw."
+        description: "Final URN of the proposition. Currently null in raw."
 
       - name: uri_autores
-        description: "URI da lista de autores."
+        description: "URI of the author list."
 
       - name: status_proposicao_data_hora
-        description: "Data e hora da última tramitação (statusProposicao.dataHora)."
+        description: "Date and time of the latest processing step (statusProposicao.dataHora)."
 
       - name: status_proposicao_sequencia
-        description: "Sequência da tramitação (statusProposicao.sequencia)."
+        description: "Processing sequence (statusProposicao.sequencia)."
 
       - name: status_proposicao_sigla_orgao
-        description: "Sigla do órgão da tramitação (statusProposicao.siglaOrgao)."
+        description: "Acronym of the processing body (statusProposicao.siglaOrgao)."
 
       - name: status_proposicao_uri_orgao
-        description: "URI do órgão da tramitação (statusProposicao.uriOrgao)."
+        description: "URI of the processing body (statusProposicao.uriOrgao)."
 
       - name: id_orgao_status_proposicao
-        description: "Identificador do órgão da tramitação (statusProposicao.idOrgao)."
+        description: "Identifier of the processing body (statusProposicao.idOrgao)."
 
       - name: status_proposicao_uri_relator
-        description: "URI do relator (statusProposicao.uriRelator)."
+        description: "Rapporteur URI (statusProposicao.uriRelator)."
 
       - name: status_proposicao_regime
-        description: "Regime de tramitação (statusProposicao.regime)."
+        description: "Processing regime (statusProposicao.regime)."
 
       - name: status_proposicao_descricao_tramitacao
-        description: "Descrição da tramitação (statusProposicao.descricaoTramitacao)."
+        description: "Processing description (statusProposicao.descricaoTramitacao)."
 
       - name: status_proposicao_cod_tipo_tramitacao
-        description: "Código do tipo de tramitação (statusProposicao.codTipoTramitacao)."
+        description: "Processing type code (statusProposicao.codTipoTramitacao)."
 
       - name: status_proposicao_descricao_situacao
-        description: "Descrição da situação da proposição (statusProposicao.descricaoSituacao)."
+        description: "Description of the proposition status (statusProposicao.descricaoSituacao)."
 
       - name: status_proposicao_cod_situacao
-        description: "Código da situação da proposição (statusProposicao.codSituacao)."
+        description: "Proposition status code (statusProposicao.codSituacao)."
 
       - name: status_proposicao_despacho
-        description: "Texto do despacho (statusProposicao.despacho)."
+        description: "Order text (statusProposicao.despacho)."
 
       - name: status_proposicao_apreciacao
-        description: "Forma de apreciação (statusProposicao.apreciacao)."
+        description: "Form of review (statusProposicao.apreciacao)."
 
       - name: status_proposicao_url
-        description: "URL do documento da tramitação (statusProposicao.url)."
+        description: "URL of the processing document (statusProposicao.url)."
 
       - name: status_proposicao_ambito
-        description: "Âmbito da tramitação (statusProposicao.ambito). Hoje vem nula na raw."
+        description: "Processing scope (statusProposicao.ambito). Currently null in raw."
 
       - name: justificativa
-        description: "Justificativa da proposição. Hoje vem nula na raw."
+        description: "Proposition justification. Currently null in raw."
 
       - name: texto
-        description: "Texto da proposição. Hoje vem nula na raw."
+        description: "Proposition text. Currently null in raw."
 
       - name: ingestion_date
-        description: "Data de ingestão do registro na camada raw."
+        description: "Date the record was ingested into the raw layer."

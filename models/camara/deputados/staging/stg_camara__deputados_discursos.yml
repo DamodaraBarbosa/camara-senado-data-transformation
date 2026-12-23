@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: stg_camara__deputados_discursos
-    description: "Staging dos discursos dos deputados (raw deputados__discursos), deduplicado por deputado, início e tipo do discurso (mantém o registro com ingestion_date mais recente). Raw ainda sem dados: chave e tipos seguem a documentação da API e precisam ser revalidados."
+    description: "Staging model for the deputies' speeches (raw deputados__discursos), deduplicated by deputy, start and speech type (keeps the record with the latest ingestion_date). Raw has no data yet: key and types follow the API documentation and must be revalidated."
     data_tests:
       - unique_combination:
           columns:
@@ -11,42 +11,42 @@ models:
             - "tipo_discurso"
     columns:
       - name: data_hora_inicio
-        description: "Data e hora de início do discurso."
+        description: "Date and time the speech started."
 
       - name: data_hora_fim
-        description: "Data e hora de fim do discurso. Nula quando ausente."
+        description: "Date and time the speech ended. Null when missing."
 
       - name: fase_evento
-        description: "Fase do evento em que o discurso ocorreu."
+        description: "Event phase in which the speech took place."
 
       - name: keywords
-        description: "Palavras-chave do discurso."
+        description: "Speech keywords."
 
       - name: sumario
-        description: "Sumário do discurso."
+        description: "Speech summary."
 
       - name: tipo_discurso
-        description: "Tipo do discurso."
+        description: "Speech type."
 
       - name: transcricao
-        description: "Transcrição do discurso."
+        description: "Speech transcript."
 
       - name: uri_evento
-        description: "URI do evento na API da Câmara."
+        description: "Event URI in the Chamber API."
 
       - name: url_audio
-        description: "URL do áudio."
+        description: "Audio URL."
 
       - name: url_texto
-        description: "URL do texto."
+        description: "Text URL."
 
       - name: url_video
-        description: "URL do vídeo."
+        description: "Video URL."
 
       - name: id_deputado
-        description: "Identificador do deputado consultado, para ligação com stg_camara__deputados_ids."
+        description: "Identifier of the queried deputy, to join with stg_camara__deputados_ids."
         data_tests:
           - not_null
 
       - name: ingestion_date
-        description: "Data de ingestão do registro na camada raw."
+        description: "Date the record was ingested into the raw layer."

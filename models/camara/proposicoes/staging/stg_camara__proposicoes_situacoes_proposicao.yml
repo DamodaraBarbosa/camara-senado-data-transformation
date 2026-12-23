@@ -2,22 +2,22 @@ version: 2
 
 models:
   - name: stg_camara__proposicoes_situacoes_proposicao
-    description: "Staging das situações possíveis de uma proposição (raw proposicoes__situacoes_proposicao), deduplicado por cod (mantém o registro com ingestion_date mais recente)."
+    description: "Staging model for the possible statuses of a proposition (raw proposicoes__situacoes_proposicao), deduplicated by cod (keeps the record with the latest ingestion_date)."
     columns:
       - name: cod
-        description: "Código da situação."
+        description: "Status code."
         data_tests:
           - unique
           - not_null
 
       - name: sigla
-        description: "Sigla. Hoje vem vazia na raw."
+        description: "Acronym. Currently empty in raw."
 
       - name: nome
-        description: "Nome da situação."
+        description: "Status name."
 
       - name: descricao
-        description: "Descrição. Hoje vem vazia na raw."
+        description: "Description. Currently empty in raw."
 
       - name: ingestion_date
-        description: "Data de ingestão do registro na camada raw."
+        description: "Date the record was ingested into the raw layer."

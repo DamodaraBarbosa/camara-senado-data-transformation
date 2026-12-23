@@ -2,22 +2,22 @@ version: 2
 
 models:
   - name: stg_camara__proposicoes_codigo_tema
-    description: "Staging dos códigos de temas de proposições (raw proposicoes__codigo_tema), deduplicado por cod (mantém o registro com ingestion_date mais recente)."
+    description: "Staging model for proposition topic codes (raw proposicoes__codigo_tema), deduplicated by cod (keeps the record with the latest ingestion_date)."
     columns:
       - name: cod
-        description: "Código do tema."
+        description: "Topic code."
         data_tests:
           - unique
           - not_null
 
       - name: sigla
-        description: "Sigla. Hoje vem vazia na raw."
+        description: "Acronym. Currently empty in raw."
 
       - name: nome
-        description: "Nome do tema."
+        description: "Topic name."
 
       - name: descricao
-        description: "Descrição. Hoje vem vazia na raw."
+        description: "Description. Currently empty in raw."
 
       - name: ingestion_date
-        description: "Data de ingestão do registro na camada raw."
+        description: "Date the record was ingested into the raw layer."

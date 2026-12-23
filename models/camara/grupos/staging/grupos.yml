@@ -5,7 +5,7 @@ sources:
     schema: "dataplatform-camara-prod-db-raw"
     tables:
       - name: grupos__grupos
-        description: "Grupos de trabalho e parlamentares da Câmara (criação, resolução, subvenção)."
+        description: "Working groups and parliamentary groups of the Chamber (creation, resolution, subsidy)."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -33,7 +33,7 @@ sources:
             data_type: "bigint"
 
       - name: grupos__historico
-        description: "Histórico de status e ofícios de cada grupo."
+        description: "Status history and official letters of each group."
         columns:
           - name: "idLegislatura"
             data_type: "string"
@@ -63,7 +63,7 @@ sources:
             data_type: "bigint"
 
       - name: grupos__ids
-        description: "Detalhes de cada grupo parlamentar."
+        description: "Details of each parliamentary group."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -95,7 +95,7 @@ sources:
             data_type: "struct<idLegislatura:string,dataStatus:string,presidenteNome:string,presidenteUri:string,oficioTitulo:string,oficioUri:string,documento:string,oficioAutorTipo:string,oficioAutorNome:string,oficioAutorUri:string,oficioDataApresentacao:string,oficioDataPublicacao:string>"
 
       - name: grupos__membros
-        description: "Membros de cada grupo parlamentar."
+        description: "Members of each parliamentary group."
         columns:
           - name: "id"
             data_type: "bigint"

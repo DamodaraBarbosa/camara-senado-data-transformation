@@ -1,13 +1,13 @@
 # Athena + dbt Configuration
 
-## Infraestrutura
+## Infrastructure
 
-- Região: `us-east-1`; workgroup: `primary`
-- Buckets: `dataplatform-camara-{dev,prod}-db` (dados em `raw/`, resultados do Athena em `athena-results/`, saídas do dbt em `dbt/`)
-- Databases Glue por ambiente: `dataplatform-camara-{dev,prod}-db-{raw,staging,intermediate,marts}`
-- Existem também os equivalentes `dataplatform-senado-*`, ainda sem dados raw e fora do escopo atual do projeto.
+- Region: `us-east-1`; workgroup: `primary`
+- Buckets: `dataplatform-camara-{dev,prod}-db` (data in `raw/`, Athena results in `athena-results/`, dbt outputs in `dbt/`)
+- Glue databases per environment: `dataplatform-camara-{dev,prod}-db-{raw,staging,intermediate,marts}`
+- The equivalent `dataplatform-senado-*` ones also exist, still without raw data and currently out of the project scope.
 
-## Configuração local
+## Local configuration
 
 ### `.env` (gitignored)
 
@@ -23,18 +23,18 @@ export PROD_WORKGROUP=primary
 
 ### `profiles.yml` (gitignored)
 
-Copie de `profiles.yml.example`. Cada target usa `database: awsdatacatalog` e `schema: <BUCKET>-staging`; `s3_staging_dir` e `s3_data_dir` derivam do bucket.
+Copy it from `profiles.yml.example`. Each target uses `database: awsdatacatalog` and `schema: <BUCKET>-staging`; `s3_staging_dir` and `s3_data_dir` derive from the bucket.
 
-### Autenticação AWS
+### AWS authentication
 
-`aws configure` (credenciais em `~/.aws/credentials`) ou as variáveis `AWS_ACCESS_KEY_ID`/`AWS_SECRET_ACCESS_KEY`. No CI, role OIDC por ambiente.
+`aws configure` (credentials in `~/.aws/credentials`) or the `AWS_ACCESS_KEY_ID`/`AWS_SECRET_ACCESS_KEY` variables. In CI, one OIDC role per environment.
 
-## Camada raw
+## Raw layer
 
-As tabelas Glue de `raw/` são criadas pelo dbt (`dbt run-operation create_raw_tables`) a partir de `models/camara/<assunto>/staging/<assunto>.yml`. Veja a seção "Catálogo Glue da camada raw" no `README.md`.
+The Glue tables of `raw/` are created by dbt (`dbt run-operation create_raw_tables`) from `models/camara/<subject>/staging/<subject>.yml`. See the "Glue catalog of the raw layer" section in `README.md`.
 
-## Notas
+## Notes
 
-1. Athena cobra por bytes escaneados.
-2. `create_raw_tables` faz `DROP`/`CREATE` de metadado: só roda com target prod.
-3. Views não aceitam `"$file_modified_time"` no Athena; use `table` nos modelos que dependem dele.
+1. Athena charges per byte scanned.
+2. `create_raw_tables` runs a metadata `DROP`/`CREATE`: it only runs on the prod target.
+3. Views do not accept `"$file_modified_time"` in Athena; use `table` for models that depend on it.

@@ -5,7 +5,7 @@ sources:
     schema: "dataplatform-camara-prod-db-raw"
     tables:
       - name: partidos__ids
-        description: "Detalhe de cada partido (endpoint /partidos/{id} da API da Câmara): identificação, status mais recente (situação, total de membros, líder), número eleitoral e links oficiais (logo, site, Facebook)."
+        description: "Details of each party (Chamber API endpoint /partidos/{id}): identification, latest status (situation, total members, leader), electoral number and official links (logo, website, Facebook)."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -27,7 +27,7 @@ sources:
             data_type: "string"
 
       - name: partidos__lideres
-        description: "Líderes de cada partido (endpoint /partidos/{id}/lideres): parlamentar que ocupa a liderança, título/código do cargo e período (dataInicio/dataFim). Liga-se ao partido por idPartido."
+        description: "Leaders of each party (endpoint /partidos/{id}/lideres): member holding the leadership, position title/code and period (dataInicio/dataFim). Joins to the party by idPartido."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -59,7 +59,7 @@ sources:
             data_type: "bigint"
 
       - name: partidos__membros
-        description: "Parlamentares membros de cada partido (endpoint /partidos/{id}/membros), com UF, legislatura e contato. Liga-se ao partido por idPartido."
+        description: "Members of each party (endpoint /partidos/{id}/membros), with state, legislature and contact. Joins to the party by idPartido."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -83,7 +83,7 @@ sources:
             data_type: "bigint"
 
       - name: partidos__partidos
-        description: "Listagem de partidos (endpoint /partidos): id, sigla, nome e URI de cada partido, com a legislatura de consulta (idLegislatura)."
+        description: "List of parties (endpoint /partidos): id, acronym, name and URI of each party, with the queried legislature (idLegislatura)."
         columns:
           - name: "id"
             data_type: "bigint"

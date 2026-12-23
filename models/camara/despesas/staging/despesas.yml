@@ -5,7 +5,7 @@ sources:
     schema: "dataplatform-camara-prod-db-raw"
     tables:
       - name: deputados__despesas
-        description: "Despesas da cota parlamentar (CEAP) por deputado, com documento, fornecedor e valores."
+        description: "Parliamentary quota expenses (CEAP) per deputy, with document, supplier and amounts."
         columns:
           - name: "deputadoId"
             data_type: "bigint"

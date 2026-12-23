@@ -4,7 +4,11 @@ with
         from {{ source('eventos', 'eventos__pauta') }}
     )
 
-    -- Itens podem mudar de ordem ou ganhar votação entre ingestões: vale só a pauta mais recente de cada evento
+    /*
+    Author: Damodara Barbosa
+    Date: 2026-12-23
+    Items may change order or gain a vote between ingestions: only the latest agenda of each event counts
+    */
     , ranked_snapshot as (
         select
             *

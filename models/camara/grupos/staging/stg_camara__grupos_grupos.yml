@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: stg_camara__grupos_grupos
-    description: "Staging da listagem de grupos parlamentares (raw grupos__grupos), deduplicado por id_grupo e legislatura (mantém o registro com ingestion_date mais recente), com o struct ultimoStatus achatado em colunas."
+    description: "Staging model for the list of parliamentary groups (raw grupos__grupos), deduplicated by id_grupo and legislature (keeps the record with the latest ingestion_date), with the ultimoStatus struct flattened into columns."
     data_tests:
       - unique_combination:
           columns:
@@ -10,59 +10,59 @@ models:
             - "id_legislatura"
     columns:
       - name: id_grupo
-        description: "Identificador do grupo na API da Câmara."
+        description: "Group identifier in the Chamber API."
         data_tests:
           - not_null
 
       - name: uri
-        description: "URI do grupo na API da Câmara."
+        description: "Group URI in the Chamber API."
 
       - name: nome
-        description: "Nome do grupo."
+        description: "Group name."
 
       - name: ano_criacao
-        description: "Ano de criação do grupo."
+        description: "Year the group was created."
 
       - name: resolucao_titulo
-        description: "Título da resolução de criação do grupo."
+        description: "Title of the resolution that created the group."
 
       - name: resolucao_uri
-        description: "URI da resolução de criação do grupo. Hoje vem nula na raw."
+        description: "URI of the resolution that created the group. Currently null in raw."
 
       - name: subvencionado
-        description: "Indicador de grupo subvencionado, como informado pela API."
+        description: "Subsidized group flag, as reported by the API."
 
       - name: grupo_misto
-        description: "Indicador de grupo misto, como informado pela API."
+        description: "Mixed group flag, as reported by the API."
 
       - name: ativo
-        description: "Indicador de grupo ativo, como informado pela API."
+        description: "Active group flag, as reported by the API."
 
       - name: observacoes
-        description: "Observações sobre o grupo."
+        description: "Notes about the group."
 
       - name: id_legislatura_ultimo_status
-        description: "Legislatura do último status (ultimoStatus.idLegislatura)."
+        description: "Legislature of the latest status (ultimoStatus.idLegislatura)."
 
       - name: ultimo_status_data_status
-        description: "Data do último status (ultimoStatus.dataStatus)."
+        description: "Date of the latest status (ultimoStatus.dataStatus)."
 
       - name: ultimo_status_presidente_nome
-        description: "Nome do presidente do grupo (ultimoStatus.presidenteNome)."
+        description: "Group president name (ultimoStatus.presidenteNome)."
 
       - name: ultimo_status_presidente_uri
-        description: "URI do presidente do grupo (ultimoStatus.presidenteUri)."
+        description: "Group president URI (ultimoStatus.presidenteUri)."
 
       - name: ultimo_status_oficio_titulo
-        description: "Título do ofício (ultimoStatus.oficioTitulo)."
+        description: "Official letter title (ultimoStatus.oficioTitulo)."
 
       - name: ultimo_status_oficio_uri
-        description: "URI do ofício (ultimoStatus.oficioUri). Hoje vem nula na raw."
+        description: "Official letter URI (ultimoStatus.oficioUri). Currently null in raw."
 
       - name: id_legislatura
-        description: "Legislatura de consulta da listagem."
+        description: "Legislature queried in the listing."
         data_tests:
           - not_null
 
       - name: ingestion_date
-        description: "Data de ingestão do registro na camada raw."
+        description: "Date the record was ingested into the raw layer."

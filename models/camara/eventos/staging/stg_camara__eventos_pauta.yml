@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: stg_camara__eventos_pauta
-    description: "Staging dos itens de pauta dos eventos (raw eventos__pauta). Mantém a pauta da ingestion_date mais recente de cada evento, deduplicada por ordem, votação e proposição relacionada, com os structs de proposição e relator achatados em colunas. Um item com várias votações gera várias linhas."
+    description: "Staging model for event agenda items (raw eventos__pauta). Keeps the agenda from the latest ingestion_date of each event, deduplicated by order, vote and related proposition, with the proposition and rapporteur structs flattened into columns. An item with several votes produces several rows."
     data_tests:
       - unique_combination:
           columns:
@@ -12,110 +12,110 @@ models:
             - "id_proposicao_relacionada"
     columns:
       - name: ordem
-        description: "Ordem do item na pauta."
+        description: "Item order in the agenda."
         data_tests:
           - not_null
 
       - name: topico
-        description: "Tópico da pauta em que o item aparece."
+        description: "Agenda topic under which the item appears."
 
       - name: regime
-        description: "Regime de tramitação do item."
+        description: "Processing regime of the item."
 
       - name: cod_regime
-        description: "Código do regime de tramitação."
+        description: "Processing regime code."
 
       - name: titulo
-        description: "Título do item de pauta."
+        description: "Agenda item title."
 
       - name: id_proposicao
-        description: "Identificador da proposição (proposicao_.id)."
+        description: "Proposition identifier (proposicao_.id)."
 
       - name: proposicao_uri
-        description: "URI da proposição na API da Câmara (proposicao_.uri)."
+        description: "Proposition URI in the Chamber API (proposicao_.uri)."
 
       - name: proposicao_sigla_tipo
-        description: "Sigla do tipo da proposição (proposicao_.siglaTipo)."
+        description: "Proposition type acronym (proposicao_.siglaTipo)."
 
       - name: proposicao_cod_tipo
-        description: "Código do tipo da proposição (proposicao_.codTipo)."
+        description: "Proposition type code (proposicao_.codTipo)."
 
       - name: proposicao_numero
-        description: "Número da proposição (proposicao_.numero)."
+        description: "Proposition number (proposicao_.numero)."
 
       - name: proposicao_ano
-        description: "Ano da proposição (proposicao_.ano)."
+        description: "Proposition year (proposicao_.ano)."
 
       - name: proposicao_ementa
-        description: "Ementa da proposição (proposicao_.ementa)."
+        description: "Proposition summary (proposicao_.ementa)."
 
       - name: proposicao_data_hora_apresentacao
-        description: "Data e hora de apresentação da proposição (proposicao_.dataApresentacao)."
+        description: "Date and time the proposition was submitted (proposicao_.dataApresentacao)."
 
       - name: id_relator
-        description: "Identificador do relator (relator.id)."
+        description: "Rapporteur identifier (relator.id)."
 
       - name: relator_uri
-        description: "URI do relator na API da Câmara (relator.uri)."
+        description: "Rapporteur URI in the Chamber API (relator.uri)."
 
       - name: relator_nome
-        description: "Nome do relator (relator.nome)."
+        description: "Rapporteur name (relator.nome)."
 
       - name: relator_sigla_partido
-        description: "Sigla do partido do relator (relator.siglaPartido)."
+        description: "Rapporteur party acronym (relator.siglaPartido)."
 
       - name: relator_uri_partido
-        description: "URI do partido do relator (relator.uriPartido)."
+        description: "Rapporteur party URI (relator.uriPartido)."
 
       - name: relator_sigla_uf
-        description: "UF do relator (relator.siglaUf)."
+        description: "Rapporteur state (relator.siglaUf)."
 
       - name: id_legislatura_relator
-        description: "Legislatura do relator (relator.idLegislatura)."
+        description: "Rapporteur legislature (relator.idLegislatura)."
 
       - name: relator_url_foto
-        description: "URL da foto do relator (relator.urlFoto)."
+        description: "Rapporteur photo URL (relator.urlFoto)."
 
       - name: relator_email
-        description: "E-mail do relator (relator.email)."
+        description: "Rapporteur e-mail (relator.email)."
 
       - name: texto_parecer
-        description: "Texto do parecer."
+        description: "Opinion text."
 
       - name: id_proposicao_relacionada
-        description: "Identificador da proposição relacionada (proposicaoRelacionada_.id)."
+        description: "Related proposition identifier (proposicaoRelacionada_.id)."
 
       - name: proposicao_relacionada_uri
-        description: "URI da proposição relacionada na API da Câmara (proposicaoRelacionada_.uri)."
+        description: "Related proposition URI in the Chamber API (proposicaoRelacionada_.uri)."
 
       - name: proposicao_relacionada_sigla_tipo
-        description: "Sigla do tipo da proposição relacionada (proposicaoRelacionada_.siglaTipo)."
+        description: "Related proposition type acronym (proposicaoRelacionada_.siglaTipo)."
 
       - name: proposicao_relacionada_cod_tipo
-        description: "Código do tipo da proposição relacionada (proposicaoRelacionada_.codTipo)."
+        description: "Related proposition type code (proposicaoRelacionada_.codTipo)."
 
       - name: proposicao_relacionada_numero
-        description: "Número da proposição relacionada (proposicaoRelacionada_.numero)."
+        description: "Related proposition number (proposicaoRelacionada_.numero)."
 
       - name: proposicao_relacionada_ano
-        description: "Ano da proposição relacionada (proposicaoRelacionada_.ano)."
+        description: "Related proposition year (proposicaoRelacionada_.ano)."
 
       - name: proposicao_relacionada_ementa
-        description: "Ementa da proposição relacionada (proposicaoRelacionada_.ementa)."
+        description: "Related proposition summary (proposicaoRelacionada_.ementa)."
 
       - name: proposicao_relacionada_data_hora_apresentacao
-        description: "Data e hora de apresentação da proposição relacionada (proposicaoRelacionada_.dataApresentacao). Hoje vem nula na raw."
+        description: "Date and time the related proposition was submitted (proposicaoRelacionada_.dataApresentacao). Currently null in raw."
 
       - name: uri_votacao
-        description: "URI da votação do item. Nula quando não houve votação."
+        description: "URI of the item vote. Null when there was no vote."
 
       - name: situacao_item
-        description: "Situação do item na pauta."
+        description: "Item status in the agenda."
 
       - name: id_evento
-        description: "Identificador do evento."
+        description: "Event identifier."
         data_tests:
           - not_null
 
       - name: ingestion_date
-        description: "Data de ingestão do registro na camada raw."
+        description: "Date the record was ingested into the raw layer."

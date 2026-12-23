@@ -5,7 +5,7 @@ sources:
     schema: "dataplatform-camara-prod-db-raw"
     tables:
       - name: votacoes__ids
-        description: "Detalhes de cada votação (data, órgão, evento, aprovação)."
+        description: "Details of each vote (date, body, event, approval)."
         columns:
           - name: "id"
             data_type: "string"
@@ -51,7 +51,7 @@ sources:
             data_type: "string"
 
       - name: votacoes__orientacoes
-        description: "Orientações de voto das bancadas em cada votação."
+        description: "Caucus voting guidance in each vote."
         columns:
           - name: "votacao_id"
             data_type: "string"
@@ -73,7 +73,7 @@ sources:
             data_type: "string"
 
       - name: votacoes__votacoes
-        description: "Listagem de votações nominais e simbólicas da Câmara."
+        description: "List of roll-call and symbolic votes of the Chamber."
         columns:
           - name: "id"
             data_type: "string"
@@ -113,7 +113,7 @@ sources:
             data_type: "bigint"
 
       - name: votacoes__votos
-        description: "Voto individual de cada deputado em cada votação."
+        description: "Individual vote of each deputy in each vote."
         columns:
           - name: "votacao_id"
             data_type: "string"

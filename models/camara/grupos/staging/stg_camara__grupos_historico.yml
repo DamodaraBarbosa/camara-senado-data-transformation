@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: stg_camara__grupos_historico
-    description: "Staging do histórico de status dos grupos parlamentares (raw grupos__historico), deduplicado por grupo, legislatura e data do status (mantém o registro com ingestion_date mais recente)."
+    description: "Staging model for the status history of parliamentary groups (raw grupos__historico), deduplicated by group, legislature and status date (keeps the record with the latest ingestion_date)."
     data_tests:
       - unique_combination:
           columns:
@@ -11,45 +11,45 @@ models:
             - "data_status"
     columns:
       - name: id_legislatura
-        description: "Legislatura a que o registro se refere."
+        description: "Legislature the record refers to."
 
       - name: data_status
-        description: "Data do status do grupo."
+        description: "Date of the group status."
 
       - name: documento_sgm
-        description: "Documento da Secretaria-Geral da Mesa."
+        description: "Document of the General Secretariat of the Board."
 
       - name: oficio_titulo
-        description: "Título do ofício."
+        description: "Official letter title."
 
       - name: oficio_autor_tipo
-        description: "Tipo do autor do ofício."
+        description: "Type of the official letter author."
 
       - name: oficio_autor
-        description: "Nome do autor do ofício."
+        description: "Name of the official letter author."
 
       - name: oficio_autor_uri
-        description: "URI do autor do ofício."
+        description: "URI of the official letter author."
 
       - name: oficio_data_apresentacao
-        description: "Data de apresentação do ofício."
+        description: "Official letter submission date."
 
       - name: oficio_data_publicacao
-        description: "Data de publicação do ofício."
+        description: "Official letter publication date."
 
       - name: presidente
-        description: "Nome do presidente do grupo."
+        description: "Group president name."
 
       - name: presidente_uri
-        description: "URI do presidente do grupo."
+        description: "Group president URI."
 
       - name: observacao
-        description: "Observação sobre o status."
+        description: "Note about the status."
 
       - name: id_grupo
-        description: "Identificador do grupo, para ligação com stg_camara__grupos_ids."
+        description: "Group identifier, to join with stg_camara__grupos_ids."
         data_tests:
           - not_null
 
       - name: ingestion_date
-        description: "Data de ingestão do registro na camada raw."
+        description: "Date the record was ingested into the raw layer."

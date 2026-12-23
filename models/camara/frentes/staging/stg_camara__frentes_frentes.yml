@@ -2,22 +2,22 @@ version: 2
 
 models:
   - name: stg_camara__frentes_frentes
-    description: "Staging da listagem de frentes parlamentares (raw frentes__frentes), deduplicado por id_frente (mantém o registro com ingestion_date mais recente)."
+    description: "Staging model for the list of parliamentary fronts (raw frentes__frentes), deduplicated by id_frente (keeps the record with the latest ingestion_date)."
     columns:
       - name: id_frente
-        description: "Identificador da frente na API da Câmara."
+        description: "Front identifier in the Chamber API."
         data_tests:
           - unique
           - not_null
 
       - name: uri
-        description: "URI da frente na API da Câmara."
+        description: "Front URI in the Chamber API."
 
       - name: titulo
-        description: "Título da frente."
+        description: "Front title."
 
       - name: id_legislatura
-        description: "Legislatura a que o registro se refere."
+        description: "Legislature the record refers to."
 
       - name: ingestion_date
-        description: "Data de ingestão do registro na camada raw."
+        description: "Date the record was ingested into the raw layer."

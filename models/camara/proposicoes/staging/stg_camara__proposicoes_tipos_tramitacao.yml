@@ -2,22 +2,22 @@ version: 2
 
 models:
   - name: stg_camara__proposicoes_tipos_tramitacao
-    description: "Staging dos tipos de tramitação (raw proposicoes__tipos_tramitacao), deduplicado por cod (mantém o registro com ingestion_date mais recente)."
+    description: "Staging model for processing types (raw proposicoes__tipos_tramitacao), deduplicated by cod (keeps the record with the latest ingestion_date)."
     columns:
       - name: cod
-        description: "Código do tipo de tramitação."
+        description: "Processing type code."
         data_tests:
           - unique
           - not_null
 
       - name: sigla
-        description: "Sigla. Hoje vem vazia na raw."
+        description: "Acronym. Currently empty in raw."
 
       - name: nome
-        description: "Nome do tipo de tramitação."
+        description: "Processing type name."
 
       - name: descricao
-        description: "Descrição. Hoje vem vazia na raw."
+        description: "Description. Currently empty in raw."
 
       - name: ingestion_date
-        description: "Data de ingestão do registro na camada raw."
+        description: "Date the record was ingested into the raw layer."

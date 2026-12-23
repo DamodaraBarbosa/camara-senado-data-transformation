@@ -1,7 +1,11 @@
 {{ config(severity='error' if target.name == 'prod' else 'warn') }}
 
--- Em dev é só aviso: a ingestão de dev é manual.
--- Falha se a última partição da raw tiver mais de 8 dias (ou não existir)
+/*
+Author: Damodara Barbosa
+Date: 2026-12-23
+On dev it only warns, because dev ingestion is manual.
+Fails if the latest raw partition is older than 8 days (or does not exist)
+*/
 select max(ingestion_date) as ultima_ingestao
 from {{ source('votacoes', 'votacoes__votacoes') }}
 having max(ingestion_date) is null

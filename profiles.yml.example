@@ -6,7 +6,7 @@
 # 3. Run dbt: dbt debug
 #
 # NOTE: profiles.yml is gitignored - keep your real configuration there only locally
-# <BUCKET> segue o padrão dataplatform-camara-<env>-db (ex.: DEV_BUCKET=dataplatform-camara-dev-db)
+# <BUCKET> follows the pattern dataplatform-camara-<env>-db (e.g. DEV_BUCKET=dataplatform-camara-dev-db)
 
 camara-senado-data-transformation:
   target: "{{ env_var('DBT_DEFAULT_TARGET', 'dev') }}"

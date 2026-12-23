@@ -2,48 +2,48 @@ version: 2
 
 models:
   - name: stg_camara__eventos_votacoes
-    description: "Staging das votações realizadas em cada evento (raw eventos__votacoes), deduplicado por id_votacao (mantém o registro com ingestion_date mais recente)."
+    description: "Staging model for the votes held in each event (raw eventos__votacoes), deduplicated by id_votacao (keeps the record with the latest ingestion_date)."
     columns:
       - name: id_votacao
-        description: "Identificador da votação na API da Câmara."
+        description: "Vote identifier in the Chamber API."
         data_tests:
           - unique
           - not_null
 
       - name: uri
-        description: "URI da votação na API da Câmara."
+        description: "Vote URI in the Chamber API."
 
       - name: data
-        description: "Data da votação."
+        description: "Vote date."
 
       - name: data_hora_registro
-        description: "Data e hora de registro da votação."
+        description: "Date and time the vote was registered."
 
       - name: sigla_orgao
-        description: "Sigla do órgão."
+        description: "Body acronym."
 
       - name: uri_orgao
-        description: "URI do órgão na API da Câmara."
+        description: "Body URI in the Chamber API."
 
       - name: uri_evento
-        description: "URI do evento na API da Câmara."
+        description: "Event URI in the Chamber API."
 
       - name: proposicao_objeto
-        description: "Proposição objeto da votação."
+        description: "Proposition being voted on."
 
       - name: uri_proposicao_objeto
-        description: "URI da proposição objeto da votação."
+        description: "URI of the proposition being voted on."
 
       - name: descricao
-        description: "Descrição da votação."
+        description: "Vote description."
 
       - name: aprovacao
-        description: "Indicador de aprovação informado pela API (1 para aprovada, 0 para rejeitada). Nulo quando não informado."
+        description: "Approval flag reported by the API (1 for approved, 0 for rejected). Null when not reported."
 
       - name: id_evento
-        description: "Identificador do evento."
+        description: "Event identifier."
         data_tests:
           - not_null
 
       - name: ingestion_date
-        description: "Data de ingestão do registro na camada raw."
+        description: "Date the record was ingested into the raw layer."

@@ -5,7 +5,7 @@ sources:
     schema: "dataplatform-camara-prod-db-raw"
     tables:
       - name: blocos__blocos
-        description: "Blocos parlamentares da Câmara dos Deputados (id, nome, legislatura e se é federação)."
+        description: "Parliamentary blocs of the Chamber of Deputies (id, name, legislature and whether it is a federation)."
         columns:
           - name: "id"
             data_type: "string"
@@ -19,7 +19,7 @@ sources:
             data_type: "boolean"
 
       - name: blocos__ids
-        description: "Identificadores e dados básicos dos blocos parlamentares, listagem base para detalhamento."
+        description: "Identifiers and basic data of the parliamentary blocs, base listing for the details."
         columns:
           - name: "id"
             data_type: "string"
@@ -33,7 +33,7 @@ sources:
             data_type: "boolean"
 
       - name: blocos__partidos
-        description: "Partidos que compõem cada bloco parlamentar."
+        description: "Parties that make up each parliamentary bloc."
         columns:
           - name: "id"
             data_type: "bigint"

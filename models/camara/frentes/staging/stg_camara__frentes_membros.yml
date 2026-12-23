@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: stg_camara__frentes_membros
-    description: "Staging dos membros das frentes parlamentares (raw frentes__membros), deduplicado por parlamentar, frente e código do título (mantém o registro com ingestion_date mais recente)."
+    description: "Staging model for parliamentary front members (raw frentes__membros), deduplicated by member, front and title code (keeps the record with the latest ingestion_date)."
     data_tests:
       - unique_combination:
           columns:
@@ -12,50 +12,50 @@ models:
             - "case when id_deputado is null then nome end"
     columns:
       - name: id_deputado
-        description: "Identificador do parlamentar. Nulo em parte dos coordenadores."
+        description: "Member identifier. Null for some coordinators."
 
       - name: uri
-        description: "URI do parlamentar na API da Câmara."
+        description: "Member URI in the Chamber API."
 
       - name: nome
-        description: "Nome do parlamentar."
+        description: "Member name."
         data_tests:
           - not_null
 
       - name: sigla_partido
-        description: "Sigla do partido do parlamentar. Hoje vem nula na raw."
+        description: "Member party acronym. Currently null in raw."
 
       - name: uri_partido
-        description: "URI do partido do parlamentar."
+        description: "Member party URI."
 
       - name: sigla_uf
-        description: "UF do parlamentar."
+        description: "Member state."
 
       - name: id_legislatura
-        description: "Legislatura a que o registro se refere."
+        description: "Legislature the record refers to."
 
       - name: url_foto
-        description: "URL da foto do parlamentar."
+        description: "Member photo URL."
 
       - name: cod_titulo
-        description: "Código do título na frente."
+        description: "Title code in the front."
 
       - name: titulo
-        description: "Título do parlamentar na frente, por exemplo Coordenador ou Membro."
+        description: "Member title in the front, for example Coordenador or Membro."
 
       - name: data_inicio
-        description: "Data de início. Nula quando ausente ou inválida. Hoje vem nula na raw."
+        description: "Start date. Null when missing or invalid. Currently null in raw."
 
       - name: data_fim
-        description: "Data de fim. Nula quando em aberto. Hoje vem nula na raw."
+        description: "End date. Null while open. Currently null in raw."
 
       - name: id_frente
-        description: "Identificador da frente, para ligação com stg_camara__frentes_ids."
+        description: "Front identifier, to join with stg_camara__frentes_ids."
         data_tests:
           - not_null
 
       - name: titulo_frente
-        description: "Título da frente."
+        description: "Front title."
 
       - name: ingestion_date
-        description: "Data de ingestão do registro na camada raw."
+        description: "Date the record was ingested into the raw layer."

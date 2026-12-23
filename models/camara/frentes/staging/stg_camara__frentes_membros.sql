@@ -4,7 +4,11 @@ with
         from {{ source('frentes', 'frentes__membros') }}
     )
 
-    -- Parte dos registros vem sem id: nesses casos o nome entra na chave
+    /*
+    Author: Damodara Barbosa
+    Date: 2026-12-23
+    Some records come without id: in those cases the name is part of the key
+    */
     , ranked_source as (
         select
             *

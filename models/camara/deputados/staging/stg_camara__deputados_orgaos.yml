@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: stg_camara__deputados_orgaos
-    description: "Staging dos órgãos de que cada deputado participa (raw deputados__orgaos), deduplicado por deputado, órgão, código do título e data de início (mantém o registro com ingestion_date mais recente)."
+    description: "Staging model for the bodies each deputy takes part in (raw deputados__orgaos), deduplicated by deputy, body, title code and start date (keeps the record with the latest ingestion_date)."
     data_tests:
       - unique_combination:
           columns:
@@ -12,38 +12,38 @@ models:
             - "data_inicio"
     columns:
       - name: id_orgao
-        description: "Identificador do órgão."
+        description: "Body identifier."
         data_tests:
           - not_null
 
       - name: uri_orgao
-        description: "URI do órgão na API da Câmara."
+        description: "Body URI in the Chamber API."
 
       - name: sigla_orgao
-        description: "Sigla do órgão."
+        description: "Body acronym."
 
       - name: nome_orgao
-        description: "Nome do órgão."
+        description: "Body name."
 
       - name: nome_publicacao
-        description: "Nome do órgão para publicação."
+        description: "Body publication name."
 
       - name: titulo
-        description: "Título do deputado no órgão, por exemplo Titular ou Suplente."
+        description: "Deputy title in the body, for example Titular or Suplente."
 
       - name: cod_titulo
-        description: "Código do título no órgão."
+        description: "Title code in the body."
 
       - name: data_inicio
-        description: "Data de início no órgão. Nula quando ausente ou inválida."
+        description: "Start date in the body. Null when missing or invalid."
 
       - name: data_fim
-        description: "Data de fim no órgão. Nula quando em aberto."
+        description: "End date in the body. Null while open."
 
       - name: id_deputado
-        description: "Identificador do deputado consultado, para ligação com stg_camara__deputados_ids."
+        description: "Identifier of the queried deputy, to join with stg_camara__deputados_ids."
         data_tests:
           - not_null
 
       - name: ingestion_date
-        description: "Data de ingestão do registro na camada raw."
+        description: "Date the record was ingested into the raw layer."

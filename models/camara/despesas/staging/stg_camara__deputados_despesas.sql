@@ -7,9 +7,13 @@ with
         from {{ source('despesas', 'deputados__despesas') }}
     )
 
-    -- Sem chave estável (estornos repetem o documento): cada arquivo traz os anos completos,
-    -- então cada ano/legislatura vem do arquivo mais recente que o contém. A legislatura entra
-    -- porque o ano da virada tem duas (janeiro é da anterior)
+    /*
+    Author: Damodara Barbosa
+    Date: 2026-12-23
+    There is no stable key (reversals repeat the document): each file brings full years, so each
+    year/legislature comes from the latest file that contains it. The legislature is part of the
+    grain because a turnover year has two of them (January belongs to the previous one)
+    */
     , ranked_files as (
         select
             ano

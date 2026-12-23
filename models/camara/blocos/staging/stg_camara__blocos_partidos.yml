@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: stg_camara__blocos_partidos
-    description: "Staging dos partidos que compõem cada bloco parlamentar (raw blocos__partidos), deduplicado por id_federacao_ou_bloco, bloco e sigla (mantém o registro com ingestion_date mais recente)."
+    description: "Staging model for the parties that make up each parliamentary bloc (raw blocos__partidos), deduplicated by id_federacao_ou_bloco, bloc and acronym (keeps the record with the latest ingestion_date)."
     data_tests:
       - unique_combination:
           columns:
@@ -11,25 +11,25 @@ models:
             - "sigla"
     columns:
       - name: id_federacao_ou_bloco
-        description: "Identificador da API da Câmara. Na raw traz o id da federação ou do bloco, não o do partido: use sigla para identificar o partido."
+        description: "Identifier from the Chamber API. Raw brings the id of the federation or bloc, not of the party: use sigla to identify the party."
         data_tests:
           - not_null
 
       - name: sigla
-        description: "Sigla do partido."
+        description: "Party acronym."
         data_tests:
           - not_null
 
       - name: nome
-        description: "Nome do partido."
+        description: "Party name."
 
       - name: uri
-        description: "URI informada pela API, montada com o mesmo identificador."
+        description: "URI reported by the API, built with the same identifier."
 
       - name: id_bloco
-        description: "Identificador do bloco, para ligação com stg_camara__blocos_ids."
+        description: "Bloc identifier, to join with stg_camara__blocos_ids."
         data_tests:
           - not_null
 
       - name: ingestion_date
-        description: "Data de ingestão do registro na camada raw."
+        description: "Date the record was ingested into the raw layer."
