@@ -1,0 +1,69 @@
+version: 2
+
+models:
+  - name: stg_camara__eventos_ids
+    description: "Staging do detalhe dos eventos da Câmara (raw eventos__ids), deduplicado por id (mantém o registro com ingestion_date mais recente), com o struct localCamara achatado em colunas."
+    columns:
+      - name: uri_deputados
+        description: "URI dos deputados participantes. Hoje vem nula na raw."
+
+      - name: uri_convidados
+        description: "URI dos convidados. Hoje vem nula na raw."
+
+      - name: fases
+        description: "Fases do evento. Hoje vem nula na raw."
+
+      - name: id
+        description: "Identificador do evento na API da Câmara."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: uri
+        description: "URI do evento na API da Câmara."
+
+      - name: data_hora_inicio
+        description: "Data e hora de início do evento."
+
+      - name: data_hora_fim
+        description: "Data e hora de fim do evento. Nula quando ausente."
+
+      - name: situacao
+        description: "Situação do evento."
+
+      - name: descricao_tipo
+        description: "Descrição do tipo do evento."
+
+      - name: descricao
+        description: "Descrição do evento."
+
+      - name: local_externo
+        description: "Local do evento quando fora da Câmara."
+
+      - name: orgaos
+        description: "Órgãos responsáveis pelo evento, em JSON texto."
+
+      - name: requerimentos
+        description: "Requerimentos que originaram o evento, em JSON texto."
+
+      - name: local_camara_nome
+        description: "Nome do local na Câmara (localCamara.nome)."
+
+      - name: local_camara_predio
+        description: "Prédio do local na Câmara (localCamara.predio). Hoje vem nula na raw."
+
+      - name: local_camara_sala
+        description: "Sala do local na Câmara (localCamara.sala). Hoje vem nula na raw."
+
+      - name: local_camara_andar
+        description: "Andar do local na Câmara (localCamara.andar). Hoje vem nula na raw."
+
+      - name: url_documento_pauta
+        description: "URL do documento de pauta do evento."
+
+      - name: url_registro
+        description: "URL do registro em vídeo do evento."
+
+      - name: ingestion_date
+        description: "Data de ingestão do registro na camada raw."
+

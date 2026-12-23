@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: stg_camara__eventos_orgaos
+    description: "Staging dos órgãos responsáveis por cada evento (raw eventos__orgaos), deduplicado por órgão e evento (mantém o registro com ingestion_date mais recente)."
+    columns:
+      - name: id
+        description: "Identificador do órgão na API da Câmara."
+        data_tests:
+          - not_null
+
+      - name: uri
+        description: "URI do órgão na API da Câmara."
+
+      - name: sigla
+        description: "Sigla do órgão."
+
+      - name: nome
+        description: "Nome do órgão."
+
+      - name: apelido
+        description: "Apelido do órgão."
+
+      - name: cod_tipo_orgao
+        description: "Código do tipo do órgão."
+
+      - name: tipo_orgao
+        description: "Tipo do órgão, por exemplo Comissão Permanente."
+
+      - name: nome_publicacao
+        description: "Nome do órgão para publicação."
+
+      - name: nome_resumido
+        description: "Nome resumido do órgão."
+
+      - name: id_evento
+        description: "Identificador do evento."
+        data_tests:
+          - not_null
+
+      - name: ingestion_date
+        description: "Data de ingestão do registro na camada raw."
+

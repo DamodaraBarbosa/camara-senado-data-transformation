@@ -1,0 +1,115 @@
+version: 2
+
+models:
+  - name: stg_camara__eventos_pauta
+    description: "Staging dos itens de pauta dos eventos (raw eventos__pauta). Mantém a pauta da ingestion_date mais recente de cada evento, deduplicada por ordem, votação e proposição relacionada, com os structs de proposição e relator achatados em colunas. Um item com várias votações gera várias linhas."
+    columns:
+      - name: ordem
+        description: "Ordem do item na pauta."
+        data_tests:
+          - not_null
+
+      - name: topico
+        description: "Tópico da pauta em que o item aparece."
+
+      - name: regime
+        description: "Regime de tramitação do item."
+
+      - name: cod_regime
+        description: "Código do regime de tramitação."
+
+      - name: titulo
+        description: "Título do item de pauta."
+
+      - name: proposicao_id
+        description: "Identificador da proposição (proposicao_.id)."
+
+      - name: proposicao_uri
+        description: "URI da proposição na API da Câmara (proposicao_.uri)."
+
+      - name: proposicao_sigla_tipo
+        description: "Sigla do tipo da proposição (proposicao_.siglaTipo)."
+
+      - name: proposicao_cod_tipo
+        description: "Código do tipo da proposição (proposicao_.codTipo)."
+
+      - name: proposicao_numero
+        description: "Número da proposição (proposicao_.numero)."
+
+      - name: proposicao_ano
+        description: "Ano da proposição (proposicao_.ano)."
+
+      - name: proposicao_ementa
+        description: "Ementa da proposição (proposicao_.ementa)."
+
+      - name: proposicao_data_apresentacao
+        description: "Data e hora de apresentação da proposição (proposicao_.dataApresentacao)."
+
+      - name: relator_id
+        description: "Identificador do relator (relator.id)."
+
+      - name: relator_uri
+        description: "URI do relator na API da Câmara (relator.uri)."
+
+      - name: relator_nome
+        description: "Nome do relator (relator.nome)."
+
+      - name: relator_sigla_partido
+        description: "Sigla do partido do relator (relator.siglaPartido)."
+
+      - name: relator_uri_partido
+        description: "URI do partido do relator (relator.uriPartido)."
+
+      - name: relator_sigla_uf
+        description: "UF do relator (relator.siglaUf)."
+
+      - name: relator_id_legislatura
+        description: "Legislatura do relator (relator.idLegislatura)."
+
+      - name: relator_url_foto
+        description: "URL da foto do relator (relator.urlFoto)."
+
+      - name: relator_email
+        description: "E-mail do relator (relator.email)."
+
+      - name: texto_parecer
+        description: "Texto do parecer."
+
+      - name: proposicao_relacionada_id
+        description: "Identificador da proposição relacionada (proposicaoRelacionada_.id)."
+
+      - name: proposicao_relacionada_uri
+        description: "URI da proposição relacionada na API da Câmara (proposicaoRelacionada_.uri)."
+
+      - name: proposicao_relacionada_sigla_tipo
+        description: "Sigla do tipo da proposição relacionada (proposicaoRelacionada_.siglaTipo)."
+
+      - name: proposicao_relacionada_cod_tipo
+        description: "Código do tipo da proposição relacionada (proposicaoRelacionada_.codTipo)."
+
+      - name: proposicao_relacionada_numero
+        description: "Número da proposição relacionada (proposicaoRelacionada_.numero)."
+
+      - name: proposicao_relacionada_ano
+        description: "Ano da proposição relacionada (proposicaoRelacionada_.ano)."
+
+      - name: proposicao_relacionada_ementa
+        description: "Ementa da proposição relacionada (proposicaoRelacionada_.ementa)."
+
+      - name: proposicao_relacionada_data_apresentacao
+        description: "Data e hora de apresentação da proposição relacionada (proposicaoRelacionada_.dataApresentacao). Hoje vem nula na raw."
+
+      - name: uri_votacao
+        description: "URI da votação do item. Nula quando não houve votação."
+
+      - name: situacao_item
+        description: "Situação do item na pauta."
+
+      - name: id_evento
+        description: "Identificador do evento."
+        data_tests:
+          - not_null
+
+      - name: ingestion_date
+        description: "Data de ingestão do registro na camada raw."
+
