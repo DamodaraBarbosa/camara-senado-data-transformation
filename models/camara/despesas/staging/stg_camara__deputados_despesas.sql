@@ -7,21 +7,30 @@ with
         from {{ source('despesas', 'deputados__despesas') }}
     )
 
-    -- Sem chave estável (estornos repetem o documento): cada arquivo é um snapshot completo,
-    -- então vale apenas o mais recente
-    , latest_file as (
-        select file_path
+    -- Sem chave estável (estornos repetem o documento): cada arquivo traz os anos completos,
+    -- então cada ano/legislatura vem do arquivo mais recente que o contém. A legislatura entra
+    -- porque o ano da virada tem duas (janeiro é da anterior)
+    , ranked_files as (
+        select
+            ano
+            , codlegislatura
+            , file_path
+            , row_number() over (
+                partition by ano, codlegislatura
+                order by max(ingestion_date) desc, max(file_modified_at) desc
+            ) as file_rank
         from source
-        group by file_path
-        order by max(ingestion_date) desc, max(file_modified_at) desc
-        limit 1
+        group by ano, codlegislatura, file_path
     )
 
     , dedup_source as (
         select source.*
         from source
-        inner join latest_file
-            on source.file_path = latest_file.file_path
+        inner join ranked_files
+            on source.file_path = ranked_files.file_path
+            and source.ano = ranked_files.ano
+            and source.codlegislatura = ranked_files.codlegislatura
+        where ranked_files.file_rank = 1
     )
 
     , stg_camara__deputados_despesas as (
