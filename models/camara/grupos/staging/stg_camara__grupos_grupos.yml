@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: stg_camara__grupos_grupos
+    description: "Staging da listagem de grupos parlamentares (raw grupos__grupos), deduplicado por id e legislatura (mantém o registro com ingestion_date mais recente), com o struct ultimoStatus achatado em colunas."
+    columns:
+      - name: id
+        description: "Identificador do grupo na API da Câmara."
+        data_tests:
+          - not_null
+
+      - name: uri
+        description: "URI do grupo na API da Câmara."
+
+      - name: nome
+        description: "Nome do grupo."
+
+      - name: ano_criacao
+        description: "Ano de criação do grupo."
+
+      - name: resolucao_titulo
+        description: "Título da resolução de criação do grupo."
+
+      - name: resolucao_uri
+        description: "URI da resolução de criação do grupo. Hoje vem nula na raw."
+
+      - name: subvencionado
+        description: "Indicador de grupo subvencionado, como informado pela API."
+
+      - name: grupo_misto
+        description: "Indicador de grupo misto, como informado pela API."
+
+      - name: ativo
+        description: "Indicador de grupo ativo, como informado pela API."
+
+      - name: observacoes
+        description: "Observações sobre o grupo."
+
+      - name: ultimo_status_id_legislatura
+        description: "Legislatura do último status (ultimoStatus.idLegislatura)."
+
+      - name: ultimo_status_data_status
+        description: "Data e hora do último status (ultimoStatus.dataStatus)."
+
+      - name: ultimo_status_presidente_nome
+        description: "Nome do presidente do grupo (ultimoStatus.presidenteNome)."
+
+      - name: ultimo_status_presidente_uri
+        description: "URI do presidente do grupo (ultimoStatus.presidenteUri)."
+
+      - name: ultimo_status_oficio_titulo
+        description: "Título do ofício (ultimoStatus.oficioTitulo)."
+
+      - name: ultimo_status_oficio_uri
+        description: "URI do ofício (ultimoStatus.oficioUri). Hoje vem nula na raw."
+
+      - name: id_legislatura
+        description: "Legislatura de consulta da listagem."
+        data_tests:
+          - not_null
+
+      - name: ingestion_date
+        description: "Data de ingestão do registro na camada raw."
