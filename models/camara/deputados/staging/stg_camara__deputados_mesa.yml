@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_camara__deputados_mesa
+    description: "Staging dos deputados que integram a Mesa Diretora (raw deputados__mesa), deduplicado por parlamentar, legislatura, código do título e data de início (mantém o registro com ingestion_date mais recente)."
+    columns:
+      - name: id
+        description: "Identificador do parlamentar na API da Câmara."
+        data_tests:
+          - not_null
+
+      - name: uri
+        description: "URI do parlamentar na API da Câmara."
+
+      - name: nome
+        description: "Nome do parlamentar."
+
+      - name: sigla_partido
+        description: "Sigla do partido do parlamentar."
+
+      - name: uri_partido
+        description: "URI do partido do parlamentar."
+
+      - name: sigla_uf
+        description: "UF do parlamentar."
+
+      - name: id_legislatura
+        description: "Legislatura a que o registro se refere."
+        data_tests:
+          - not_null
+
+      - name: url_foto
+        description: "URL da foto do parlamentar."
+
+      - name: email
+        description: "E-mail do parlamentar. Hoje vem nula na raw."
+
+      - name: data_inicio
+        description: "Data de início no cargo. Nula quando ausente ou inválida."
+
+      - name: data_fim
+        description: "Data de fim no cargo. Nula quando em exercício."
+
+      - name: titulo
+        description: "Título do cargo na Mesa, por exemplo Presidente."
+
+      - name: cod_titulo
+        description: "Código do título do cargo."
+
+      - name: ingestion_date
+        description: "Data de ingestão do registro na camada raw."
+

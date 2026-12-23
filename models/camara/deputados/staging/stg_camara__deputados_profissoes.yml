@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: stg_camara__deputados_profissoes
+    description: "Staging das profissões declaradas pelos deputados (raw deputados__profissoes), deduplicado por deputado e código da profissão (mantém o registro com ingestion_date mais recente)."
+    columns:
+      - name: data_hora
+        description: "Data e hora do registro da profissão."
+
+      - name: cod_tipo_profissao
+        description: "Código do tipo da profissão. Nulo quando não há profissão declarada."
+
+      - name: titulo
+        description: "Nome da profissão."
+
+      - name: deputado_id
+        description: "Identificador do deputado consultado, para ligação com stg_camara__deputados_ids."
+        data_tests:
+          - not_null
+
+      - name: ingestion_date
+        description: "Data de ingestão do registro na camada raw."
+

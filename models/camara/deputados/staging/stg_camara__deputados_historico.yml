@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: stg_camara__deputados_historico
+    description: "Staging do histórico de status dos deputados (raw deputados__historico), deduplicado por deputado e data do status (mantém o registro com ingestion_date mais recente). Raw ainda sem dados: chave e tipos seguem a documentação da API e precisam ser revalidados."
+    columns:
+      - name: id
+        description: "Identificador do parlamentar na API da Câmara."
+
+      - name: uri
+        description: "URI do parlamentar na API da Câmara."
+
+      - name: nome
+        description: "Nome do parlamentar."
+
+      - name: nome_eleitoral
+        description: "Nome eleitoral do parlamentar."
+
+      - name: sigla_partido
+        description: "Sigla do partido do parlamentar."
+
+      - name: sigla_uf
+        description: "UF do parlamentar."
+
+      - name: id_legislatura
+        description: "Legislatura a que o registro se refere."
+
+      - name: url_foto
+        description: "URL da foto do parlamentar."
+
+      - name: email
+        description: "E-mail do parlamentar."
+
+      - name: data_hora
+        description: "Data e hora do status."
+
+      - name: situacao
+        description: "Situação do mandato."
+
+      - name: condicao_eleitoral
+        description: "Condição eleitoral, por exemplo Titular ou Suplente."
+
+      - name: descricao_status
+        description: "Descrição do status."
+
+      - name: deputado_id
+        description: "Identificador do deputado consultado, para ligação com stg_camara__deputados_ids."
+        data_tests:
+          - not_null
+
+      - name: ingestion_date
+        description: "Data de ingestão do registro na camada raw."
+
