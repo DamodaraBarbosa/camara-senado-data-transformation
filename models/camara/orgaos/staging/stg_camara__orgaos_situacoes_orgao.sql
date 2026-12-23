@@ -11,7 +11,11 @@ with
         from source
     )
 
-    -- Até 2026-12-13 cada arquivo é um único array JSON; depois passou a NDJSON (um objeto por linha)
+    /*
+    Author: Damodara Barbosa
+    Date: 2026-12-23
+    Up to 2026-12-13 each file is a single JSON array; afterwards NDJSON (one object per line)
+    */
     , unnested_source as (
         select
             json_extract_scalar(item, '$.cod') as cod

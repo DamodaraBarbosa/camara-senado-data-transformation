@@ -1,25 +1,25 @@
-# Setup e Troubleshooting - dbt + Athena
+# Setup and Troubleshooting - dbt + Athena
 
-## Passo a passo
+## Step by step
 
 ```bash
 source .venv/bin/activate
 pip install -r requirements.txt
-cp profiles.yml.example profiles.yml   # apenas na primeira vez
-source .env                            # veja ATHENA_CONFIG.md
-aws sts get-caller-identity            # valida credenciais AWS
-dbt debug                              # esperado: All checks passed!
+cp profiles.yml.example profiles.yml   # first time only
+source .env                            # see ATHENA_CONFIG.md
+aws sts get-caller-identity            # validates the AWS credentials
+dbt debug                              # expected: All checks passed!
 ```
 
-## Erros comuns
+## Common errors
 
 ### "Profile not found"
-`profiles.yml` não está no projeto nem em `~/.dbt/`.
+`profiles.yml` is neither in the project nor in `~/.dbt/`.
 ```bash
 dbt debug --profiles-dir .
 ```
 
-### "Cannot connect to Athena" / credenciais
+### "Cannot connect to Athena" / credentials
 ```bash
 aws configure
 aws s3 ls s3://dataplatform-camara-dev-db/
@@ -30,19 +30,19 @@ aws s3 ls s3://dataplatform-camara-dev-db/
 aws s3api put-object --bucket dataplatform-camara-dev-db --key athena-results/
 ```
 
-### "Table not found" em uma source raw
-A tabela ainda não foi criada no Glue:
+### "Table not found" on a raw source
+The table has not been created in Glue yet:
 ```bash
 dbt run-operation create_raw_tables --target prod --args '{select: votacoes__votacoes}'
 ```
 
 ### "Source sem colunas" / "sem data_type"
-Toda tabela em `models/camara/<assunto>/staging/<assunto>.yml` precisa de `columns` com `data_type`. Gere um rascunho com `python scripts/infer_columns.py amostra.json`.
+Every table in `models/camara/<subject>/staging/<subject>.yml` needs `columns` with `data_type`. Generate a draft with `python scripts/infer_columns.py sample.json`.
 
-### Teste de frescor falhando
-`assert_raw_votacoes_fresh` falha se a última partição tiver mais de 8 dias. Em dev isso é esperado quando não há ingestão recente.
+### Freshness test failing
+`assert_raw_votacoes_fresh` fails if the latest partition is older than 8 days. On dev this is expected when there is no recent ingestion.
 
-## Validação final
+## Final validation
 
 ```bash
 dbt debug
@@ -50,9 +50,9 @@ dbt ls
 dbt build --select stg_camara__votacoes_votacoes
 ```
 
-## Estrutura de modelos
+## Model structure
 
-`models/camara/<assunto>/{staging,intermediate,marts}/`, com os 11 assuntos: blocos, deputados, despesas, eventos, frentes, grupos, legislaturas, orgaos, partidos, proposicoes, votacoes. Todos materializados como `table`.
+`models/camara/<subject>/{staging,intermediate,marts}/`, with the 11 subjects: blocos, deputados, despesas, eventos, frentes, grupos, legislaturas, orgaos, partidos, proposicoes, votacoes. All materialized as `table`.
 
 ```bash
 dbt run --select tag:votacoes

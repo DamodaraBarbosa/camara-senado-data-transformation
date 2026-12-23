@@ -1,6 +1,10 @@
 {% test unique_combination(model, columns) %}
 
--- Falha se a combinação de colunas (chave composta) se repetir
+/*
+Author: Damodara Barbosa
+Date: 2026-12-23
+Fails if the column combination (composite key) repeats
+*/
 select
     {% for column in columns %}
     {{ "," if not loop.first }} {{ column }} as key_{{ loop.index }}

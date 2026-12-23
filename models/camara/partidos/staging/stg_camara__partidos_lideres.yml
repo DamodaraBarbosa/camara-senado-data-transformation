@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: stg_camara__partidos_lideres
-    description: "Staging dos líderes dos partidos da Câmara (raw partidos__lideres), deduplicado por parlamentar, partido, código do título e data de início (mantém o registro com ingestion_date mais recente)."
+    description: "Staging model for the Chamber party leaders (raw partidos__lideres), deduplicated by member, party, title code and start date (keeps the record with the latest ingestion_date)."
     data_tests:
       - unique_combination:
           columns:
@@ -12,50 +12,50 @@ models:
             - "data_inicio"
     columns:
       - name: id_deputado
-        description: "Identificador do parlamentar que ocupa a liderança."
+        description: "Identifier of the member holding the leadership."
         data_tests:
           - not_null
 
       - name: uri
-        description: "URI do parlamentar na API da Câmara."
+        description: "Member URI in the Chamber API."
 
       - name: id_legislatura
-        description: "Legislatura do parlamentar."
+        description: "Member legislature."
 
       - name: nome
-        description: "Nome do parlamentar."
+        description: "Member name."
 
       - name: sigla_partido
-        description: "Sigla do partido do parlamentar."
+        description: "Member party acronym."
 
       - name: uri_partido
-        description: "URI do partido do parlamentar."
+        description: "Member party URI."
 
       - name: sigla_uf
-        description: "UF do parlamentar."
+        description: "Member state."
 
       - name: email
-        description: "E-mail do parlamentar."
+        description: "Member e-mail."
 
       - name: url_foto
-        description: "URL da foto do parlamentar."
+        description: "Member photo URL."
 
       - name: titulo
-        description: "Título do cargo na liderança, por exemplo Líder, Vice-Líder ou Presidente."
+        description: "Leadership position title, for example Líder, Vice-Líder or Presidente."
 
       - name: cod_titulo
-        description: "Código do título do cargo."
+        description: "Position title code."
 
       - name: data_inicio
-        description: "Data de início no cargo. Nula quando ausente ou inválida."
+        description: "Position start date. Null when missing or invalid."
 
       - name: data_fim
-        description: "Data de fim no cargo. Nula quando o cargo está em exercício."
+        description: "Position end date. Null while the position is held."
 
       - name: id_partido
-        description: "Identificador do partido, para ligação com stg_camara__partidos_ids."
+        description: "Party identifier, to join with stg_camara__partidos_ids."
         data_tests:
           - not_null
 
       - name: ingestion_date
-        description: "Data de ingestão do registro na camada raw."
+        description: "Date the record was ingested into the raw layer."

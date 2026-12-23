@@ -5,7 +5,7 @@ sources:
     schema: "dataplatform-camara-prod-db-raw"
     tables:
       - name: deputados__codigo_situacao
-        description: "Tabela de domínio com os códigos de situação do mandato de deputados."
+        description: "Lookup table with the status codes of deputy mandates."
         columns:
           - name: "cod"
             data_type: "string"
@@ -17,7 +17,7 @@ sources:
             data_type: "string"
 
       - name: deputados__deputados
-        description: "Listagem de deputados com partido, UF, legislatura e foto."
+        description: "List of deputies with party, state, legislature and photo."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -39,7 +39,7 @@ sources:
             data_type: "string"
 
       - name: deputados__discursos
-        description: "Discursos proferidos por deputados, com sumário, transcrição e evento associado. Sem dados na raw na data da migração: colunas definidas pelo endpoint da API (tudo string, exceto ids); revalidar com dados reais."
+        description: "Speeches given by deputies, with summary, transcript and related event. No raw data at migration time: columns defined by the API endpoint (all string, except ids); revalidate with real data."
         columns:
           - name: "dataHoraInicio"
             data_type: "string"
@@ -67,7 +67,7 @@ sources:
             data_type: "bigint"
 
       - name: deputados__eventos
-        description: "Eventos dos quais cada deputado participou. Sem dados na raw na data da migração: colunas definidas pelo endpoint da API (tudo string, exceto ids); revalidar com dados reais."
+        description: "Events each deputy took part in. No raw data at migration time: columns defined by the API endpoint (all string, except ids); revalidate with real data."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -95,7 +95,7 @@ sources:
             data_type: "bigint"
 
       - name: deputados__frentes
-        description: "Frentes parlamentares das quais cada deputado é membro."
+        description: "Parliamentary fronts each deputy is a member of."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -109,7 +109,7 @@ sources:
             data_type: "bigint"
 
       - name: deputados__historico
-        description: "Histórico de mudanças de status (partido, UF, situação) de cada deputado. Sem dados na raw na data da migração: colunas definidas pelo endpoint da API (tudo string, exceto ids); revalidar com dados reais."
+        description: "History of status changes (party, state, situation) of each deputy. No raw data at migration time: columns defined by the API endpoint (all string, except ids); revalidate with real data."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -141,7 +141,7 @@ sources:
             data_type: "bigint"
 
       - name: deputados__ids
-        description: "Dados detalhados de cada deputado (nome civil, CPF, sexo, redes sociais, último status)."
+        description: "Detailed data of each deputy (civil name, CPF, sex, social media, latest status)."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -171,7 +171,7 @@ sources:
             data_type: "string"
 
       - name: deputados__lideres
-        description: "Deputados que exercem liderança de bancada, partido, bloco ou governo."
+        description: "Deputies who lead a caucus, party, bloc or the government."
         columns:
           - name: "parlamentar"
             data_type: "struct<id:bigint,uri:string,nome:string,siglaPartido:string,uriPartido:string,siglaUf:string,idLegislatura:bigint,email:string,urlFoto:string>"
@@ -185,7 +185,7 @@ sources:
             data_type: "string"
 
       - name: deputados__mandatos_externos
-        description: "Mandatos exercidos por deputados fora da Câmara (cargo, UF, município, partido). Sem dados na raw na data da migração: colunas definidas pelo endpoint da API (tudo string, exceto ids); revalidar com dados reais."
+        description: "Offices held by deputies outside the Chamber (position, state, city, party). No raw data at migration time: columns defined by the API endpoint (all string, except ids); revalidate with real data."
         columns:
           - name: "anoInicio"
             data_type: "string"
@@ -203,7 +203,7 @@ sources:
             data_type: "bigint"
 
       - name: deputados__mesa
-        description: "Deputados que integram a Mesa Diretora da Câmara."
+        description: "Deputies who sit on the Board (Mesa Diretora) of the Chamber."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -233,7 +233,7 @@ sources:
             data_type: "string"
 
       - name: deputados__ocupacoes
-        description: "Ocupações e atividades profissionais anteriores declaradas pelos deputados."
+        description: "Previous occupations and professional activities declared by the deputies."
         columns:
           - name: "titulo"
             data_type: "string"
@@ -251,7 +251,7 @@ sources:
             data_type: "bigint"
 
       - name: deputados__orgaos
-        description: "Órgãos (comissões etc.) de que cada deputado participa, com cargo e período."
+        description: "Bodies (committees etc.) each deputy takes part in, with position and period."
         columns:
           - name: "idOrgao"
             data_type: "bigint"
@@ -275,7 +275,7 @@ sources:
             data_type: "bigint"
 
       - name: deputados__profissoes
-        description: "Profissões declaradas por cada deputado."
+        description: "Professions declared by each deputy."
         columns:
           - name: "dataHora"
             data_type: "string"

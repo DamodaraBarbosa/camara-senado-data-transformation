@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: stg_camara__legislaturas_mesa
-    description: "Staging dos membros da Mesa Diretora por legislatura (raw legislaturas__mesa), deduplicado por parlamentar, legislatura, código do título e data de início (mantém o registro com ingestion_date mais recente)."
+    description: "Staging model for Board members per legislature (raw legislaturas__mesa), deduplicated by member, legislature, title code and start date (keeps the record with the latest ingestion_date)."
     data_tests:
       - unique_combination:
           columns:
@@ -12,47 +12,47 @@ models:
             - "data_inicio"
     columns:
       - name: id_deputado
-        description: "Identificador do parlamentar na API da Câmara."
+        description: "Member identifier in the Chamber API."
         data_tests:
           - not_null
 
       - name: uri
-        description: "URI do parlamentar na API da Câmara."
+        description: "Member URI in the Chamber API."
 
       - name: nome
-        description: "Nome do parlamentar."
+        description: "Member name."
 
       - name: sigla_partido
-        description: "Sigla do partido do parlamentar."
+        description: "Member party acronym."
 
       - name: uri_partido
-        description: "URI do partido do parlamentar."
+        description: "Member party URI."
 
       - name: sigla_uf
-        description: "UF do parlamentar."
+        description: "Member state."
 
       - name: id_legislatura
-        description: "Legislatura a que o registro se refere."
+        description: "Legislature the record refers to."
         data_tests:
           - not_null
 
       - name: url_foto
-        description: "URL da foto do parlamentar."
+        description: "Member photo URL."
 
       - name: email
-        description: "E-mail do parlamentar. Hoje vem nula na raw."
+        description: "Member e-mail. Currently null in raw."
 
       - name: data_inicio
-        description: "Data de início no cargo. Nula quando ausente ou inválida."
+        description: "Position start date. Null when missing or invalid."
 
       - name: data_fim
-        description: "Data de fim no cargo. Nula quando em exercício."
+        description: "Position end date. Null while in office."
 
       - name: titulo
-        description: "Título do cargo na Mesa, por exemplo Presidente."
+        description: "Position title on the Board, for example Presidente."
 
       - name: cod_titulo
-        description: "Código do título do cargo."
+        description: "Position title code."
 
       - name: ingestion_date
-        description: "Data de ingestão do registro na camada raw."
+        description: "Date the record was ingested into the raw layer."

@@ -12,7 +12,7 @@ paths:
 - Function arguments are not broken into lines (`coalesce(a, b)`, `json_extract_scalar(item, '$.cod')`).
 - The file ends with a single newline.
 - No `config()` in the model: materialization lives in `dbt_project.yml`.
-- Comments in Portuguese, above the CTE, only to explain why an unusual rule exists.
+- Comments go above the CTE and follow `sql-comments.md`.
 
 ## Structure
 CTEs `source` → `ranked_source` → `dedup_source` → a CTE named after the model, followed by `select *`.
@@ -192,11 +192,15 @@ where situacao = 'Exercício'
 
 ### Comments
 ```sql
--- DO: explain why, in Portuguese
--- Parte dos registros vem sem id: nesses casos o nome entra na chave
+/* DO: English, with author and date, explaining why */
+/*
+Author: Damodara Barbosa
+Date: 2026-12-23
+Items may change order between ingestions: only the latest agenda of each event counts
+*/
 
--- DON'T: repeat what the code says
--- Remove duplicados
+-- DON'T: line comment that repeats what the code says
+-- Removes duplicates
 ```
 
 ### Refactoring

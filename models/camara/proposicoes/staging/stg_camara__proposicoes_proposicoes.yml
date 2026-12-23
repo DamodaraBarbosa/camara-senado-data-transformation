@@ -2,34 +2,34 @@ version: 2
 
 models:
   - name: stg_camara__proposicoes_proposicoes
-    description: "Staging da listagem de proposições legislativas (raw proposicoes__proposicoes), deduplicado por id_proposicao (mantém o registro com ingestion_date mais recente)."
+    description: "Staging model for the list of legislative propositions (raw proposicoes__proposicoes), deduplicated by id_proposicao (keeps the record with the latest ingestion_date)."
     columns:
       - name: id_proposicao
-        description: "Identificador da proposição na API da Câmara."
+        description: "Proposition identifier in the Chamber API."
         data_tests:
           - unique
           - not_null
 
       - name: uri
-        description: "URI da proposição na API da Câmara."
+        description: "Proposition URI in the Chamber API."
 
       - name: sigla_tipo
-        description: "Sigla do tipo da proposição, por exemplo PL ou PEC."
+        description: "Proposition type acronym, for example PL or PEC."
 
       - name: cod_tipo
-        description: "Código do tipo da proposição."
+        description: "Proposition type code."
 
       - name: numero
-        description: "Número da proposição."
+        description: "Proposition number."
 
       - name: ano
-        description: "Ano da proposição."
+        description: "Proposition year."
 
       - name: ementa
-        description: "Ementa da proposição."
+        description: "Proposition summary."
 
       - name: data_hora_apresentacao
-        description: "Data e hora de apresentação da proposição."
+        description: "Date and time the proposition was submitted."
 
       - name: ingestion_date
-        description: "Data de ingestão do registro na camada raw."
+        description: "Date the record was ingested into the raw layer."

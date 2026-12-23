@@ -1,20 +1,20 @@
-{#
-  Author: Damodara Barbosa
-  Date: 2026-12-21
+/*
+Author: Damodara Barbosa
+Date: 2026-12-23
 
-  Why source columns have data_type:
-  The raw tables are external tables (JSON/NDJSON on S3) and Glue/Athena does
-  not infer the schema on its own. This macro reads each column's name and
-  data_type (models/camara/<group>/staging/<group>.yml) to generate the CREATE
-  EXTERNAL TABLE statement; without an explicit type the DDL cannot be built and
-  the macro fails. The types also pin the raw contract for the stg_* models,
-  avoiding silent type changes.
+Why source columns have data_type:
+The raw tables are external tables (JSON/NDJSON on S3) and Glue/Athena does
+not infer the schema on its own. This macro reads each column's name and
+data_type (models/camara/<group>/staging/<group>.yml) to generate the CREATE
+EXTERNAL TABLE statement; without an explicit type the DDL cannot be built and
+the macro fails. The types also pin the raw contract for the stg_* models,
+avoiding silent type changes.
 
-  Why it only runs on prod:
-  Every raw source points at the prod raw database, while the table location
-  comes from the target bucket. On any other target the macro would drop the
-  prod tables and recreate them over the wrong bucket.
-#}
+Why it only runs on prod:
+Every raw source points at the prod raw database, while the table location
+comes from the target bucket. On any other target the macro would drop the
+prod tables and recreate them over the wrong bucket.
+*/
 {% macro create_raw_tables(select=none, recreate=true) %}
   {% if execute %}
     {% if target.name != 'prod' %}

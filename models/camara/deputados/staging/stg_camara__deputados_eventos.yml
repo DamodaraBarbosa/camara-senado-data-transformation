@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: stg_camara__deputados_eventos
-    description: "Staging dos eventos de que cada deputado participou (raw deputados__eventos), deduplicado por evento e deputado (mantém o registro com ingestion_date mais recente). Raw ainda sem dados: chave e tipos seguem a documentação da API e precisam ser revalidados."
+    description: "Staging model for the events each deputy took part in (raw deputados__eventos), deduplicated by event and deputy (keeps the record with the latest ingestion_date). Raw has no data yet: key and types follow the API documentation and must be revalidated."
     data_tests:
       - unique_combination:
           columns:
@@ -10,44 +10,44 @@ models:
             - "id_deputado"
     columns:
       - name: id_evento
-        description: "Identificador do evento na API da Câmara."
+        description: "Event identifier in the Chamber API."
         data_tests:
           - not_null
 
       - name: uri
-        description: "URI do evento na API da Câmara."
+        description: "Event URI in the Chamber API."
 
       - name: data_hora_inicio
-        description: "Data e hora de início do evento."
+        description: "Date and time the event started."
 
       - name: data_hora_fim
-        description: "Data e hora de fim do evento. Nula quando ausente."
+        description: "Date and time the event ended. Null when missing."
 
       - name: situacao
-        description: "Situação do evento."
+        description: "Event status."
 
       - name: descricao_tipo
-        description: "Descrição do tipo do evento."
+        description: "Event type description."
 
       - name: descricao
-        description: "Descrição do evento."
+        description: "Event description."
 
       - name: local_externo
-        description: "Local do evento quando fora da Câmara."
+        description: "Event venue when outside the Chamber."
 
       - name: orgaos
-        description: "Órgãos responsáveis pelo evento, em JSON texto."
+        description: "Bodies responsible for the event, as JSON text."
 
       - name: local_camara
-        description: "Local do evento na Câmara."
+        description: "Event venue in the Chamber."
 
       - name: url_registro
-        description: "URL do registro em vídeo do evento."
+        description: "URL of the event video recording."
 
       - name: id_deputado
-        description: "Identificador do deputado consultado, para ligação com stg_camara__deputados_ids."
+        description: "Identifier of the queried deputy, to join with stg_camara__deputados_ids."
         data_tests:
           - not_null
 
       - name: ingestion_date
-        description: "Data de ingestão do registro na camada raw."
+        description: "Date the record was ingested into the raw layer."

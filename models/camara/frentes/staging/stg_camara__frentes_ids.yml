@@ -2,70 +2,70 @@ version: 2
 
 models:
   - name: stg_camara__frentes_ids
-    description: "Staging do detalhe das frentes parlamentares (raw frentes__ids), deduplicado por id_frente (mantém o registro com ingestion_date mais recente), com o struct coordenador achatado em colunas."
+    description: "Staging model for the parliamentary front details (raw frentes__ids), deduplicated by id_frente (keeps the record with the latest ingestion_date), with the coordenador struct flattened into columns."
     columns:
       - name: id_frente
-        description: "Identificador da frente na API da Câmara."
+        description: "Front identifier in the Chamber API."
         data_tests:
           - unique
           - not_null
 
       - name: uri
-        description: "URI da frente na API da Câmara."
+        description: "Front URI in the Chamber API."
 
       - name: titulo
-        description: "Título da frente."
+        description: "Front title."
 
       - name: id_legislatura
-        description: "Legislatura a que o registro se refere."
+        description: "Legislature the record refers to."
 
       - name: telefone
-        description: "Telefone de contato da frente."
+        description: "Front contact phone."
 
       - name: email
-        description: "E-mail de contato da frente."
+        description: "Front contact e-mail."
 
       - name: keywords
-        description: "Palavras-chave da frente. Hoje vem nula na raw."
+        description: "Front keywords. Currently null in raw."
 
       - name: id_situacao
-        description: "Identificador da situação da frente. Hoje vem nula na raw."
+        description: "Front status identifier. Currently null in raw."
 
       - name: situacao
-        description: "Situação da frente."
+        description: "Front status."
 
       - name: url_website
-        description: "URL do site da frente. Hoje vem nula na raw."
+        description: "Front website URL. Currently null in raw."
 
       - name: url_documento
-        description: "URL do documento de registro da frente."
+        description: "URL of the front registration document."
 
       - name: id_coordenador
-        description: "Identificador do coordenador da frente (coordenador.id)."
+        description: "Front coordinator identifier (coordenador.id)."
 
       - name: coordenador_uri
-        description: "URI do coordenador da frente na API da Câmara (coordenador.uri)."
+        description: "Front coordinator URI in the Chamber API (coordenador.uri)."
 
       - name: coordenador_nome
-        description: "Nome do coordenador da frente (coordenador.nome)."
+        description: "Front coordinator name (coordenador.nome)."
 
       - name: coordenador_sigla_partido
-        description: "Sigla do partido do coordenador da frente (coordenador.siglaPartido)."
+        description: "Front coordinator party acronym (coordenador.siglaPartido)."
 
       - name: coordenador_uri_partido
-        description: "URI do partido do coordenador da frente (coordenador.uriPartido)."
+        description: "Front coordinator party URI (coordenador.uriPartido)."
 
       - name: coordenador_sigla_uf
-        description: "UF do coordenador da frente (coordenador.siglaUf)."
+        description: "Front coordinator state (coordenador.siglaUf)."
 
       - name: id_legislatura_coordenador
-        description: "Legislatura do coordenador da frente (coordenador.idLegislatura)."
+        description: "Front coordinator legislature (coordenador.idLegislatura)."
 
       - name: coordenador_url_foto
-        description: "URL da foto do coordenador da frente (coordenador.urlFoto)."
+        description: "Front coordinator photo URL (coordenador.urlFoto)."
 
       - name: coordenador_email
-        description: "E-mail do coordenador da frente (coordenador.email)."
+        description: "Front coordinator e-mail (coordenador.email)."
 
       - name: ingestion_date
-        description: "Data de ingestão do registro na camada raw."
+        description: "Date the record was ingested into the raw layer."

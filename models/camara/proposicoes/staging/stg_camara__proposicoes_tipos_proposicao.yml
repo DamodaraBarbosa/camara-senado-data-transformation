@@ -2,22 +2,22 @@ version: 2
 
 models:
   - name: stg_camara__proposicoes_tipos_proposicao
-    description: "Staging dos tipos de proposição (raw proposicoes__tipos_proposicao), deduplicado por cod (mantém o registro com ingestion_date mais recente)."
+    description: "Staging model for proposition types (raw proposicoes__tipos_proposicao), deduplicated by cod (keeps the record with the latest ingestion_date)."
     columns:
       - name: cod
-        description: "Código do tipo de proposição."
+        description: "Proposition type code."
         data_tests:
           - unique
           - not_null
 
       - name: sigla
-        description: "Sigla do tipo de proposição."
+        description: "Proposition type acronym."
 
       - name: nome
-        description: "Nome do tipo de proposição."
+        description: "Proposition type name."
 
       - name: descricao
-        description: "Descrição do tipo de proposição."
+        description: "Proposition type description."
 
       - name: ingestion_date
-        description: "Data de ingestão do registro na camada raw."
+        description: "Date the record was ingested into the raw layer."

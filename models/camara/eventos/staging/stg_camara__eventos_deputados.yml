@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: stg_camara__eventos_deputados
-    description: "Staging dos deputados participantes de cada evento (raw eventos__deputados), deduplicado por parlamentar e evento (mantém o registro com ingestion_date mais recente)."
+    description: "Staging model for the deputies taking part in each event (raw eventos__deputados), deduplicated by member and event (keeps the record with the latest ingestion_date)."
     data_tests:
       - unique_combination:
           columns:
@@ -10,38 +10,38 @@ models:
             - "id_evento"
     columns:
       - name: id_deputado
-        description: "Identificador do parlamentar na API da Câmara."
+        description: "Member identifier in the Chamber API."
         data_tests:
           - not_null
 
       - name: uri
-        description: "URI do parlamentar na API da Câmara."
+        description: "Member URI in the Chamber API."
 
       - name: nome
-        description: "Nome do parlamentar."
+        description: "Member name."
 
       - name: sigla_partido
-        description: "Sigla do partido do parlamentar."
+        description: "Member party acronym."
 
       - name: uri_partido
-        description: "URI do partido do parlamentar."
+        description: "Member party URI."
 
       - name: sigla_uf
-        description: "UF do parlamentar."
+        description: "Member state."
 
       - name: id_legislatura
-        description: "Legislatura a que o registro se refere."
+        description: "Legislature the record refers to."
 
       - name: url_foto
-        description: "URL da foto do parlamentar."
+        description: "Member photo URL."
 
       - name: email
-        description: "E-mail do parlamentar."
+        description: "Member e-mail."
 
       - name: id_evento
-        description: "Identificador do evento."
+        description: "Event identifier."
         data_tests:
           - not_null
 
       - name: ingestion_date
-        description: "Data de ingestão do registro na camada raw."
+        description: "Date the record was ingested into the raw layer."

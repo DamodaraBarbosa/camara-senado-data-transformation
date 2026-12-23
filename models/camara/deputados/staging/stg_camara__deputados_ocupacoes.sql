@@ -4,7 +4,11 @@ with
         from {{ source('deputados', 'deputados__ocupacoes') }}
     )
 
-    -- Sem identificador da ocupação: vale só a lista mais recente de cada deputado, para não manter versões corrigidas
+    /*
+    Author: Damodara Barbosa
+    Date: 2026-12-23
+    There is no occupation identifier: keep only the latest list of each deputy, so corrected versions are not retained
+    */
     , ranked_snapshot as (
         select
             *

@@ -2,19 +2,19 @@ version: 2
 
 models:
   - name: stg_camara__grupos_membros
-    description: "Staging dos membros dos grupos parlamentares (raw grupos__membros), deduplicado por grupo (mantém o registro com ingestion_date mais recente). Uma linha por grupo: a lista de membros fica em JSON na coluna membros."
+    description: "Staging model for parliamentary group members (raw grupos__membros), deduplicated by group (keeps the record with the latest ingestion_date). One row per group: the member list is JSON in the membros column."
     columns:
       - name: nome
-        description: "Nome do grupo."
+        description: "Group name."
 
       - name: membros
-        description: "Membros do grupo (nome, cargo, tipo e período), em JSON texto."
+        description: "Group members (name, position, type and period), as JSON text."
 
       - name: id_grupo
-        description: "Identificador do grupo, para ligação com stg_camara__grupos_ids."
+        description: "Group identifier, to join with stg_camara__grupos_ids."
         data_tests:
           - unique
           - not_null
 
       - name: ingestion_date
-        description: "Data de ingestão do registro na camada raw."
+        description: "Date the record was ingested into the raw layer."

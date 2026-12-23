@@ -2,22 +2,22 @@ version: 2
 
 models:
   - name: stg_camara__deputados_codigo_situacao
-    description: "Staging dos códigos de situação do mandato de deputados (raw deputados__codigo_situacao), deduplicado por sigla (cod vem vazio na raw) (mantém o registro com ingestion_date mais recente)."
+    description: "Staging model for the status codes of deputy mandates (raw deputados__codigo_situacao), deduplicated by sigla (cod is empty in raw) (keeps the record with the latest ingestion_date)."
     columns:
       - name: cod
-        description: "Código da situação. Hoje vem vazio na raw: use sigla."
+        description: "Status code. Currently empty in raw: use sigla."
 
       - name: sigla
-        description: "Sigla da situação."
+        description: "Status acronym."
         data_tests:
           - unique
           - not_null
 
       - name: nome
-        description: "Nome da situação."
+        description: "Status name."
 
       - name: descricao
-        description: "Descrição da situação. Hoje vem vazia na raw."
+        description: "Status description. Currently empty in raw."
 
       - name: ingestion_date
-        description: "Data de ingestão do registro na camada raw."
+        description: "Date the record was ingested into the raw layer."

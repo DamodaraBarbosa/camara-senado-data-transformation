@@ -5,7 +5,7 @@ sources:
     schema: "dataplatform-camara-prod-db-raw"
     tables:
       - name: orgaos__codigo_situacao
-        description: "Tabela de domínio com códigos de situação de órgãos. A linha inteira é lida em payload (texto): até 2026-12-13 cada arquivo é um único array JSON, depois NDJSON. O staging abre os dois formatos."
+        description: "Lookup table with body status codes. The whole line is read into payload (text): up to 2026-12-13 each file is a single JSON array, afterwards NDJSON. Staging parses both formats."
         meta:
           format: text
         columns:
@@ -13,7 +13,7 @@ sources:
             data_type: "string"
 
       - name: orgaos__eventos
-        description: "Eventos realizados por cada órgão."
+        description: "Events held by each body."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -45,7 +45,7 @@ sources:
             data_type: "bigint"
 
       - name: orgaos__ids
-        description: "Detalhes de cada órgão da Câmara (sigla, nome, tipo, nome de publicação)."
+        description: "Details of each Chamber body (acronym, name, type, publication name)."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -81,7 +81,7 @@ sources:
             data_type: "string"
 
       - name: orgaos__membros
-        description: "Membros de cada órgão, com partido, UF, cargo e período."
+        description: "Members of each body, with party, state, position and period."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -119,7 +119,7 @@ sources:
             data_type: "string"
 
       - name: orgaos__orgaos
-        description: "Listagem de órgãos da Câmara (comissões, plenário etc.)."
+        description: "List of Chamber bodies (committees, plenary etc.)."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -143,7 +143,7 @@ sources:
             data_type: "bigint"
 
       - name: orgaos__situacoes_orgao
-        description: "Tabela de domínio com as situações possíveis de um órgão. A linha inteira é lida em payload (texto): até 2026-12-13 cada arquivo é um único array JSON, depois NDJSON. O staging abre os dois formatos."
+        description: "Lookup table with the possible statuses of a body. The whole line is read into payload (text): up to 2026-12-13 each file is a single JSON array, afterwards NDJSON. Staging parses both formats."
         meta:
           format: text
         columns:
@@ -151,7 +151,7 @@ sources:
             data_type: "string"
 
       - name: orgaos__votacoes
-        description: "Votações realizadas em cada órgão."
+        description: "Votes held in each body."
         columns:
           - name: "id"
             data_type: "string"

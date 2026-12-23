@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: stg_camara__orgaos_membros
-    description: "Staging dos membros dos órgãos da Câmara (raw orgaos__membros), deduplicado por parlamentar, órgão, título e data de início (mantém o registro com ingestion_date mais recente)."
+    description: "Staging model for Chamber body members (raw orgaos__membros), deduplicated by member, body, title and start date (keeps the record with the latest ingestion_date)."
     data_tests:
       - unique_combination:
           columns:
@@ -12,61 +12,61 @@ models:
             - "data_inicio"
     columns:
       - name: id_deputado
-        description: "Identificador do parlamentar na API da Câmara."
+        description: "Member identifier in the Chamber API."
         data_tests:
           - not_null
 
       - name: uri
-        description: "URI do parlamentar na API da Câmara."
+        description: "Member URI in the Chamber API."
 
       - name: nome
-        description: "Nome do parlamentar."
+        description: "Member name."
 
       - name: sigla_partido
-        description: "Sigla do partido do parlamentar."
+        description: "Member party acronym."
 
       - name: sigla_uf
-        description: "UF do parlamentar."
+        description: "Member state."
 
       - name: titulo
-        description: "Título do parlamentar no órgão, por exemplo Titular ou Suplente."
+        description: "Member title in the body, for example Titular or Suplente."
         data_tests:
           - not_null
 
       - name: data_inicio
-        description: "Data de início no órgão. Nula quando ausente ou inválida."
+        description: "Start date in the body. Null when missing or invalid."
 
       - name: data_fim
-        description: "Data de fim no órgão. Nula quando em aberto."
+        description: "End date in the body. Null while open."
 
       - name: id_orgao
-        description: "Identificador do órgão."
+        description: "Body identifier."
         data_tests:
           - not_null
 
       - name: id_legislatura
-        description: "Legislatura a que o registro se refere."
+        description: "Legislature the record refers to."
 
       - name: uri_orgao
-        description: "URI do órgão na API da Câmara."
+        description: "Body URI in the Chamber API."
 
       - name: sigla_orgao
-        description: "Sigla do órgão."
+        description: "Body acronym."
 
       - name: nome_orgao
-        description: "Nome do órgão."
+        description: "Body name."
 
       - name: nome_publicacao_orgao
-        description: "Nome do órgão para publicação."
+        description: "Body publication name."
 
       - name: cod_titulo
-        description: "Código do título do cargo. Hoje vem nula na raw."
+        description: "Position title code. Currently null in raw."
 
       - name: uri_partido
-        description: "URI do partido do parlamentar. Hoje vem nula na raw."
+        description: "Member party URI. Currently null in raw."
 
       - name: url_foto
-        description: "URL da foto do parlamentar. Hoje vem nula na raw."
+        description: "Member photo URL. Currently null in raw."
 
       - name: ingestion_date
-        description: "Data de ingestão do registro na camada raw."
+        description: "Date the record was ingested into the raw layer."

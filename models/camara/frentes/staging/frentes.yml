@@ -5,7 +5,7 @@ sources:
     schema: "dataplatform-camara-prod-db-raw"
     tables:
       - name: frentes__frentes
-        description: "Frentes parlamentares (id, título e legislatura)."
+        description: "Parliamentary fronts (id, title and legislature)."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -17,7 +17,7 @@ sources:
             data_type: "bigint"
 
       - name: frentes__ids
-        description: "Detalhes de cada frente parlamentar (contato, palavras-chave, situação)."
+        description: "Details of each parliamentary front (contact, keywords, status)."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -45,7 +45,7 @@ sources:
             data_type: "struct<id:bigint,uri:string,nome:string,siglaPartido:string,uriPartido:string,siglaUf:string,idLegislatura:bigint,urlFoto:string,email:string>"
 
       - name: frentes__membros
-        description: "Deputados membros de cada frente parlamentar."
+        description: "Deputies who are members of each parliamentary front."
         columns:
           - name: "id"
             data_type: "bigint"

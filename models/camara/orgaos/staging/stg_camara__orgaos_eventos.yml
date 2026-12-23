@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: stg_camara__orgaos_eventos
-    description: "Staging dos eventos realizados por cada órgão (raw orgaos__eventos), deduplicado por evento e órgão (mantém o registro com ingestion_date mais recente), com o struct localCamara achatado em colunas."
+    description: "Staging model for the events held by each body (raw orgaos__eventos), deduplicated by event and body (keeps the record with the latest ingestion_date), with the localCamara struct flattened into columns."
     data_tests:
       - unique_combination:
           columns:
@@ -10,59 +10,59 @@ models:
             - "id_orgao"
     columns:
       - name: id_evento
-        description: "Identificador do evento na API da Câmara."
+        description: "Event identifier in the Chamber API."
         data_tests:
           - not_null
 
       - name: uri
-        description: "URI do evento na API da Câmara."
+        description: "Event URI in the Chamber API."
 
       - name: data_hora_inicio
-        description: "Data e hora de início do evento."
+        description: "Date and time the event started."
 
       - name: data_hora_fim
-        description: "Data e hora de fim do evento. Nula quando ausente."
+        description: "Date and time the event ended. Null when missing."
 
       - name: situacao
-        description: "Situação do evento."
+        description: "Event status."
 
       - name: descricao_tipo
-        description: "Descrição do tipo do evento."
+        description: "Event type description."
 
       - name: descricao
-        description: "Descrição do evento."
+        description: "Event description."
 
       - name: local_externo
-        description: "Local do evento quando fora da Câmara."
+        description: "Event venue when outside the Chamber."
 
       - name: url_documento_pauta
-        description: "URL do documento de pauta do evento."
+        description: "URL of the event agenda document."
 
       - name: local_camara_nome
-        description: "Nome do local na Câmara (localCamara.nome)."
+        description: "Venue name in the Chamber (localCamara.nome)."
 
       - name: local_camara_predio
-        description: "Prédio do local na Câmara (localCamara.predio). Hoje vem nula na raw."
+        description: "Venue building in the Chamber (localCamara.predio). Currently null in raw."
 
       - name: local_camara_sala
-        description: "Sala do local na Câmara (localCamara.sala). Hoje vem nula na raw."
+        description: "Venue room in the Chamber (localCamara.sala). Currently null in raw."
 
       - name: local_camara_andar
-        description: "Andar do local na Câmara (localCamara.andar). Hoje vem nula na raw."
+        description: "Venue floor in the Chamber (localCamara.andar). Currently null in raw."
 
       - name: id_orgao
-        description: "Identificador do órgão."
+        description: "Body identifier."
         data_tests:
           - not_null
 
       - name: uri_orgao
-        description: "URI do órgão na API da Câmara."
+        description: "Body URI in the Chamber API."
 
       - name: sigla_orgao
-        description: "Sigla do órgão."
+        description: "Body acronym."
 
       - name: id_legislatura
-        description: "Legislatura a que o registro se refere."
+        description: "Legislature the record refers to."
 
       - name: ingestion_date
-        description: "Data de ingestão do registro na camada raw."
+        description: "Date the record was ingested into the raw layer."

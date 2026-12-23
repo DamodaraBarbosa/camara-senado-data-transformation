@@ -5,7 +5,7 @@ sources:
     schema: "dataplatform-camara-prod-db-raw"
     tables:
       - name: proposicoes__codigo_situacao
-        description: "Tabela de domínio com códigos de situação de proposições."
+        description: "Lookup table with proposition status codes."
         columns:
           - name: "cod"
             data_type: "string"
@@ -17,7 +17,7 @@ sources:
             data_type: "string"
 
       - name: proposicoes__codigo_tema
-        description: "Tabela de domínio com códigos de temas de proposições."
+        description: "Lookup table with proposition topic codes."
         columns:
           - name: "cod"
             data_type: "string"
@@ -29,7 +29,7 @@ sources:
             data_type: "string"
 
       - name: proposicoes__codigo_tipo_autor
-        description: "Tabela de domínio com códigos de tipos de autor."
+        description: "Lookup table with author type codes."
         columns:
           - name: "cod"
             data_type: "string"
@@ -41,7 +41,7 @@ sources:
             data_type: "string"
 
       - name: proposicoes__codigo_tipo_tramitacao
-        description: "Tabela de domínio com códigos de tipos de tramitação."
+        description: "Lookup table with processing type codes."
         columns:
           - name: "cod"
             data_type: "string"
@@ -53,7 +53,7 @@ sources:
             data_type: "string"
 
       - name: proposicoes__ids
-        description: "Detalhes de cada proposição (tipo, número, ano, ementa, situação)."
+        description: "Details of each proposition (type, number, year, summary, status)."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -99,7 +99,7 @@ sources:
             data_type: "string"
 
       - name: proposicoes__proposicoes
-        description: "Listagem de proposições legislativas (projetos, PECs, requerimentos etc.)."
+        description: "List of legislative propositions (bills, constitutional amendments, requests etc.)."
         columns:
           - name: "id"
             data_type: "bigint"
@@ -119,7 +119,7 @@ sources:
             data_type: "string"
 
       - name: proposicoes__sigla_tipo
-        description: "Tabela de domínio com siglas de tipos de proposição."
+        description: "Lookup table with proposition type acronyms."
         columns:
           - name: "cod"
             data_type: "string"
@@ -131,7 +131,7 @@ sources:
             data_type: "string"
 
       - name: proposicoes__situacoes_proposicao
-        description: "Tabela de domínio com situações possíveis de uma proposição."
+        description: "Lookup table with the possible statuses of a proposition."
         columns:
           - name: "cod"
             data_type: "string"
@@ -143,7 +143,7 @@ sources:
             data_type: "string"
 
       - name: proposicoes__tipos_autor
-        description: "Tabela de domínio com tipos de autor de proposições."
+        description: "Lookup table with proposition author types."
         columns:
           - name: "cod"
             data_type: "string"
@@ -155,7 +155,7 @@ sources:
             data_type: "string"
 
       - name: proposicoes__tipos_proposicao
-        description: "Tabela de domínio com tipos de proposição."
+        description: "Lookup table with proposition types."
         columns:
           - name: "cod"
             data_type: "string"
@@ -167,7 +167,7 @@ sources:
             data_type: "string"
 
       - name: proposicoes__tipos_tramitacao
-        description: "Tabela de domínio com tipos de tramitação."
+        description: "Lookup table with processing types."
         columns:
           - name: "cod"
             data_type: "string"

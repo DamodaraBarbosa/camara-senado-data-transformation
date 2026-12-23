@@ -4,7 +4,11 @@ with
         from {{ source('legislaturas', 'legislaturas__mesa') }}
     )
 
-    -- Mesma chave pode vir com data_fim diferente: prefere o registro em aberto e, depois, o de fim mais tardio
+    /*
+    Author: Damodara Barbosa
+    Date: 2026-12-23
+    The same key may come with different end dates: prefer the open record and then the latest end date
+    */
     , ranked_source as (
         select
             *

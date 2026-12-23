@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: stg_camara__votacoes_votos
-    description: "Staging dos votos individuais dos deputados (raw votacoes__votos), deduplicado por votação e deputado (mantém o registro com ingestion_date mais recente), com o struct deputado_ achatado em colunas."
+    description: "Staging model for individual deputy votes (raw votacoes__votos), deduplicated by vote and deputy (keeps the record with the latest ingestion_date), with the deputado_ struct flattened into columns."
     data_tests:
       - unique_combination:
           columns:
@@ -10,44 +10,44 @@ models:
             - "id_deputado"
     columns:
       - name: id_votacao
-        description: "Identificador da votação, para ligação com stg_camara__votacoes_ids."
+        description: "Vote identifier, to join with stg_camara__votacoes_ids."
         data_tests:
           - not_null
 
       - name: uri_votacao
-        description: "URI da votação na API da Câmara."
+        description: "Vote URI in the Chamber API."
 
       - name: tipo_voto
-        description: "Voto do deputado, por exemplo Sim."
+        description: "Deputy vote, for example Sim."
 
       - name: data_hora_registro_voto
-        description: "Data e hora de registro do voto."
+        description: "Date and time the vote was cast."
 
       - name: id_deputado
-        description: "Identificador do deputado (deputado_.id)."
+        description: "Deputy identifier (deputado_.id)."
         data_tests:
           - not_null
 
       - name: deputado_uri
-        description: "URI do deputado na API da Câmara (deputado_.uri)."
+        description: "Deputy URI in the Chamber API (deputado_.uri)."
 
       - name: deputado_nome
-        description: "Nome do deputado (deputado_.nome)."
+        description: "Deputy name (deputado_.nome)."
 
       - name: deputado_sigla_partido
-        description: "Sigla do partido do deputado (deputado_.siglaPartido)."
+        description: "Deputy party acronym (deputado_.siglaPartido)."
 
       - name: deputado_uri_partido
-        description: "URI do partido do deputado (deputado_.uriPartido)."
+        description: "Deputy party URI (deputado_.uriPartido)."
 
       - name: deputado_sigla_uf
-        description: "UF do deputado (deputado_.siglaUf)."
+        description: "Deputy state (deputado_.siglaUf)."
 
       - name: id_legislatura_deputado
-        description: "Legislatura do deputado (deputado_.idLegislatura)."
+        description: "Deputy legislature (deputado_.idLegislatura)."
 
       - name: deputado_url_foto
-        description: "URL da foto do deputado (deputado_.urlFoto)."
+        description: "Deputy photo URL (deputado_.urlFoto)."
 
       - name: ingestion_date
-        description: "Data de ingestão do registro na camada raw."
+        description: "Date the record was ingested into the raw layer."

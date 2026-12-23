@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: stg_camara__partidos_membros
-    description: "Staging dos parlamentares membros dos partidos da Câmara (raw partidos__membros), deduplicado por parlamentar e partido (mantém o registro com ingestion_date mais recente)."
+    description: "Staging model for the members of the Chamber parties (raw partidos__membros), deduplicated by member and party (keeps the record with the latest ingestion_date)."
     data_tests:
       - unique_combination:
           columns:
@@ -10,38 +10,38 @@ models:
             - "id_partido"
     columns:
       - name: id_deputado
-        description: "Identificador do parlamentar."
+        description: "Member identifier."
         data_tests:
           - not_null
 
       - name: uri
-        description: "URI do parlamentar na API da Câmara."
+        description: "Member URI in the Chamber API."
 
       - name: nome
-        description: "Nome do parlamentar."
+        description: "Member name."
 
       - name: sigla_partido
-        description: "Sigla do partido do parlamentar."
+        description: "Member party acronym."
 
       - name: uri_partido
-        description: "URI do partido do parlamentar."
+        description: "Member party URI."
 
       - name: sigla_uf
-        description: "UF do parlamentar."
+        description: "Member state."
 
       - name: id_legislatura
-        description: "Legislatura do parlamentar. Hoje vem nula na raw."
+        description: "Member legislature. Currently null in raw."
 
       - name: url_foto
-        description: "URL da foto do parlamentar."
+        description: "Member photo URL."
 
       - name: email
-        description: "E-mail do parlamentar."
+        description: "Member e-mail."
 
       - name: id_partido
-        description: "Identificador do partido, para ligação com stg_camara__partidos_ids."
+        description: "Party identifier, to join with stg_camara__partidos_ids."
         data_tests:
           - not_null
 
       - name: ingestion_date
-        description: "Data de ingestão do registro na camada raw."
+        description: "Date the record was ingested into the raw layer."

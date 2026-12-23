@@ -1,6 +1,10 @@
 with
-    -- Um arquivo de 2026-08-30 traz o registro inteiro aninhado em id, o que quebra a leitura da coluna
-    -- como bigint. Por isso id (igual a idgrupo) não é lido e as linhas sem idgrupo são descartadas
+    /*
+    Author: Damodara Barbosa
+    Date: 2026-12-23
+    One file from 2026-08-30 nests the whole record inside id, which breaks reading the column as
+    bigint. For that reason id (equal to idgrupo) is not read and rows without idgrupo are dropped
+    */
     source as (
         select
             nome

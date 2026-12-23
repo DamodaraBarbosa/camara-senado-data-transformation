@@ -16,7 +16,7 @@ version: 2
 
 models:
   - name: stg_camara__partidos_membros
-    description: "Staging dos parlamentares membros dos partidos (raw partidos__membros), deduplicado por id_deputado e id_partido (mantém o registro com ingestion_date mais recente)."
+    description: "Staging model for the members of the parties (raw partidos__membros), deduplicated by id_deputado and id_partido (keeps the record with the latest ingestion_date)."
     data_tests:
       - unique_combination:
           columns:
@@ -24,17 +24,17 @@ models:
             - "id_partido"
     columns:
       - name: id_deputado
-        description: "Identificador do parlamentar."
+        description: "Member identifier."
         data_tests:
           - not_null
 
       - name: ingestion_date
-        description: "Data de ingestão do registro na camada raw."
+        description: "Date the record was ingested into the raw layer."
 ```
 
-- Descriptions are written in Portuguese, quoted, on every column. The model description starts with "Staging" and names the raw table and the dedup key.
+- Descriptions are written in English, quoted, on every column. The model description starts with "Staging model" and names the raw table and the dedup key.
 - Columns are the same as in the SQL, in the same order, with a blank line between them.
-- The description matches the type: "Data e hora" only for `timestamp`, "Data" for `date`.
+- The description matches the type: "Date and time" only for `timestamp`, "Date" for `date`.
 
 ## Tests
 - Key columns: `not_null`, unless raw delivers the key empty (explain it in the description).
@@ -79,15 +79,15 @@ columns:
 ```yaml
 # DO
 - name: id_deputado
-  description: "Identificador do deputado, para ligação com stg_camara__deputados_ids."
+  description: "Deputy identifier, to join with stg_camara__deputados_ids."
 - name: data_inicio   # date
-  description: "Data de início no órgão."
+  description: "Start date in the body."
 
 # DON'T
 - name: id_deputado
-  description: id do deputado      # unquoted and says nothing new
+  description: deputy id      # unquoted and says nothing new
 - name: data_inicio   # date
-  description: "Data e hora de início no órgão."   # the type has no time
+  description: "Date and time the deputy started in the body."   # the type has no time
 ```
 
 ### Uniqueness tests
