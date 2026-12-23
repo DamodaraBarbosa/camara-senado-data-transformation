@@ -16,11 +16,18 @@ with
             , codlegislatura
             , file_path
             , row_number() over (
-                partition by ano, codlegislatura
-                order by max(ingestion_date) desc, max(file_modified_at) desc
+                partition by
+                    ano
+                    , codlegislatura
+                order by
+                    max(ingestion_date) desc
+                    , max(file_modified_at) desc
             ) as file_rank
         from source
-        group by ano, codlegislatura, file_path
+        group by
+            ano
+            , codlegislatura
+            , file_path
     )
 
     , dedup_source as (
@@ -35,7 +42,7 @@ with
 
     , stg_camara__deputados_despesas as (
         select
-            cast(deputadoid as bigint) as deputado_id
+            cast(deputadoid as bigint) as id_deputado
             , cast(nomeparlamentar as varchar) as nome_parlamentar
             , cast(ano as bigint) as ano
             , cast(mes as bigint) as mes
@@ -43,7 +50,7 @@ with
             , cast(coddocumento as bigint) as cod_documento
             , cast(tipodocumento as varchar) as tipo_documento
             , cast(codtipodocumento as bigint) as cod_tipo_documento
-            , try(cast(from_iso8601_timestamp(datadocumento) as timestamp)) as data_documento
+            , try(cast(from_iso8601_timestamp(datadocumento) as date)) as data_documento
             , cast(numdocumento as varchar) as num_documento
             , cast(valordocumento as double) as valor_documento
             , cast(valorglosa as double) as valor_glosa
@@ -58,12 +65,12 @@ with
             , cast(codespecificacaosubcota as bigint) as cod_especificacao_sub_cota
             , cast(siglauf as varchar) as sigla_uf
             , cast(siglapartido as varchar) as sigla_partido
-            , cast(idlegislatura as bigint) as id_legislatura
-            , cast(codlegislatura as bigint) as cod_legislatura
+            , cast(idlegislatura as bigint) as ano_inicio_legislatura
+            , cast(codlegislatura as bigint) as id_legislatura
             , cast(passageiro as varchar) as passageiro
             , cast(trecho as varchar) as trecho
             , cast(numressarcimento as varchar) as num_ressarcimento
-            , try(cast(from_iso8601_timestamp(datapagamentorestituicao) as timestamp)) as data_pagamento_restituicao
+            , try(cast(from_iso8601_timestamp(datapagamentorestituicao) as date)) as data_pagamento_restituicao
             , cast(valorrestituicao as double) as valor_restituicao
             , ingestion_date
         from dedup_source

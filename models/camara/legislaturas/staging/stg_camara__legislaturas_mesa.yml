@@ -3,8 +3,15 @@ version: 2
 models:
   - name: stg_camara__legislaturas_mesa
     description: "Staging dos membros da Mesa Diretora por legislatura (raw legislaturas__mesa), deduplicado por parlamentar, legislatura, código do título e data de início (mantém o registro com ingestion_date mais recente)."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_deputado"
+            - "id_legislatura"
+            - "cod_titulo"
+            - "data_inicio"
     columns:
-      - name: id
+      - name: id_deputado
         description: "Identificador do parlamentar na API da Câmara."
         data_tests:
           - not_null

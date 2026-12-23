@@ -8,7 +8,9 @@ with
         select
             *
             , row_number() over (
-                partition by id, idpartido
+                partition by
+                    id
+                    , idpartido
                 order by ingestion_date desc
             ) as row_num
         from source
@@ -22,7 +24,7 @@ with
 
     , stg_camara__partidos_membros as (
         select
-            cast(id as bigint) as id
+            cast(id as bigint) as id_deputado
             , cast(uri as varchar) as uri
             , cast(nome as varchar) as nome
             , cast(siglapartido as varchar) as sigla_partido

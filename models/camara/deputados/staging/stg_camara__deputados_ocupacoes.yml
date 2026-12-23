@@ -3,6 +3,16 @@ version: 2
 models:
   - name: stg_camara__deputados_ocupacoes
     description: "Staging das ocupações declaradas pelos deputados (raw deputados__ocupacoes). Mantém a lista da ingestion_date mais recente de cada deputado, sem linhas repetidas."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_deputado"
+            - "titulo"
+            - "entidade"
+            - "entidade_uf"
+            - "entidade_pais"
+            - "ano_inicio"
+            - "ano_fim"
     columns:
       - name: titulo
         description: "Título da ocupação. Nulo quando o deputado não declarou ocupação."
@@ -22,7 +32,7 @@ models:
       - name: ano_fim
         description: "Ano de fim da ocupação."
 
-      - name: deputado_id
+      - name: id_deputado
         description: "Identificador do deputado consultado, para ligação com stg_camara__deputados_ids."
         data_tests:
           - not_null

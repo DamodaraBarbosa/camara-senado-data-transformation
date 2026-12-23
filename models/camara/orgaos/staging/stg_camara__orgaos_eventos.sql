@@ -8,7 +8,9 @@ with
         select
             *
             , row_number() over (
-                partition by id, idorgao
+                partition by
+                    id
+                    , idorgao
                 order by ingestion_date desc
             ) as row_num
         from source
@@ -22,7 +24,7 @@ with
 
     , stg_camara__orgaos_eventos as (
         select
-            cast(id as bigint) as id
+            cast(id as bigint) as id_evento
             , cast(uri as varchar) as uri
             , try(cast(from_iso8601_timestamp(datahorainicio) as timestamp)) as data_hora_inicio
             , try(cast(from_iso8601_timestamp(datahorafim) as timestamp)) as data_hora_fim

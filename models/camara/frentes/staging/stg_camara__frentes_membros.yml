@@ -3,8 +3,15 @@ version: 2
 models:
   - name: stg_camara__frentes_membros
     description: "Staging dos membros das frentes parlamentares (raw frentes__membros), deduplicado por parlamentar, frente e código do título (mantém o registro com ingestion_date mais recente)."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_deputado"
+            - "id_frente"
+            - "cod_titulo"
+            - "case when id_deputado is null then nome end"
     columns:
-      - name: id
+      - name: id_deputado
         description: "Identificador do parlamentar. Nulo em parte dos coordenadores."
 
       - name: uri

@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: stg_camara__grupos_ids
-    description: "Staging do detalhe dos grupos parlamentares (raw grupos__ids), deduplicado por id (mantém o registro com ingestion_date mais recente), com o struct ultimoStatusID achatado em colunas."
+    description: "Staging do detalhe dos grupos parlamentares (raw grupos__ids), deduplicado por id_grupo (mantém o registro com ingestion_date mais recente), com o struct ultimoStatusID achatado em colunas."
     columns:
-      - name: id
+      - name: id_grupo
         description: "Identificador do grupo na API da Câmara."
         data_tests:
           - unique
@@ -46,11 +46,11 @@ models:
       - name: projeto_uri
         description: "URI do projeto de criação do grupo."
 
-      - name: ultimo_status_id_legislatura
+      - name: id_legislatura_ultimo_status
         description: "Legislatura do último status (ultimoStatusID.idLegislatura)."
 
       - name: ultimo_status_data_status
-        description: "Data e hora do último status (ultimoStatusID.dataStatus)."
+        description: "Data do último status (ultimoStatusID.dataStatus)."
 
       - name: ultimo_status_presidente_nome
         description: "Nome do presidente do grupo (ultimoStatusID.presidenteNome)."
@@ -77,10 +77,10 @@ models:
         description: "URI do autor do ofício (ultimoStatusID.oficioAutorUri)."
 
       - name: ultimo_status_oficio_data_apresentacao
-        description: "Data e hora de apresentação do ofício (ultimoStatusID.oficioDataApresentacao)."
+        description: "Data de apresentação do ofício (ultimoStatusID.oficioDataApresentacao)."
 
       - name: ultimo_status_oficio_data_publicacao
-        description: "Data e hora de publicação do ofício (ultimoStatusID.oficioDataPublicacao)."
+        description: "Data de publicação do ofício (ultimoStatusID.oficioDataPublicacao)."
 
       - name: ingestion_date
         description: "Data de ingestão do registro na camada raw."

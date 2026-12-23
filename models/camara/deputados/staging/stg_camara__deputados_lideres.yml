@@ -3,8 +3,15 @@ version: 2
 models:
   - name: stg_camara__deputados_lideres
     description: "Staging dos deputados em cargos de liderança (raw deputados__lideres), deduplicado por parlamentar, bancada, título e data de início (mantém o registro com ingestion_date mais recente), com os structs parlamentar e bancada achatados em colunas."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_deputado"
+            - "bancada_nome"
+            - "titulo"
+            - "data_inicio"
     columns:
-      - name: parlamentar_id
+      - name: id_deputado
         description: "Identificador do parlamentar (parlamentar.id)."
         data_tests:
           - not_null
@@ -24,7 +31,7 @@ models:
       - name: parlamentar_sigla_uf
         description: "UF do parlamentar (parlamentar.siglaUf)."
 
-      - name: parlamentar_id_legislatura
+      - name: id_legislatura_parlamentar
         description: "Legislatura do parlamentar (parlamentar.idLegislatura)."
 
       - name: parlamentar_email

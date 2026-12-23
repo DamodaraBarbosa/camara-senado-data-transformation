@@ -3,8 +3,13 @@ version: 2
 models:
   - name: stg_camara__eventos_orgaos
     description: "Staging dos órgãos responsáveis por cada evento (raw eventos__orgaos), deduplicado por órgão e evento (mantém o registro com ingestion_date mais recente)."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_orgao"
+            - "id_evento"
     columns:
-      - name: id
+      - name: id_orgao
         description: "Identificador do órgão na API da Câmara."
         data_tests:
           - not_null

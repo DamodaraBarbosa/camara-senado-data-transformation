@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: stg_camara__votacoes_votacoes
-    description: "Staging da listagem de votações da Câmara (raw votacoes__votacoes), deduplicado por id (mantém o registro com ingestion_date mais recente), com o struct ultimaApresentacaoProposicao achatado em colunas."
+    description: "Staging da listagem de votações da Câmara (raw votacoes__votacoes), deduplicado por id_votacao (mantém o registro com ingestion_date mais recente), com o struct ultimaApresentacaoProposicao achatado em colunas."
     columns:
-      - name: id
+      - name: id_votacao
         description: "Identificador da votação na API da Câmara."
         data_tests:
           - unique

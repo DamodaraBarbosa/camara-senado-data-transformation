@@ -3,6 +3,13 @@ version: 2
 models:
   - name: stg_camara__deputados_orgaos
     description: "Staging dos órgãos de que cada deputado participa (raw deputados__orgaos), deduplicado por deputado, órgão, código do título e data de início (mantém o registro com ingestion_date mais recente)."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_deputado"
+            - "id_orgao"
+            - "cod_titulo"
+            - "data_inicio"
     columns:
       - name: id_orgao
         description: "Identificador do órgão."
@@ -28,12 +35,12 @@ models:
         description: "Código do título no órgão."
 
       - name: data_inicio
-        description: "Data e hora de início no órgão. Nula quando ausente ou inválida."
+        description: "Data de início no órgão. Nula quando ausente ou inválida."
 
       - name: data_fim
-        description: "Data e hora de fim no órgão. Nula quando em aberto."
+        description: "Data de fim no órgão. Nula quando em aberto."
 
-      - name: deputado_id
+      - name: id_deputado
         description: "Identificador do deputado consultado, para ligação com stg_camara__deputados_ids."
         data_tests:
           - not_null

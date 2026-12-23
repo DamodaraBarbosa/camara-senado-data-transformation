@@ -8,7 +8,10 @@ with
         select
             *
             , row_number() over (
-                partition by deputado_id, datahorainicio, tipodiscurso
+                partition by
+                    deputado_id
+                    , datahorainicio
+                    , tipodiscurso
                 order by ingestion_date desc
             ) as row_num
         from source
@@ -33,7 +36,7 @@ with
             , cast(urlaudio as varchar) as url_audio
             , cast(urltexto as varchar) as url_texto
             , cast(urlvideo as varchar) as url_video
-            , cast(deputado_id as bigint) as deputado_id
+            , cast(deputado_id as bigint) as id_deputado
             , ingestion_date
         from dedup_source
     )

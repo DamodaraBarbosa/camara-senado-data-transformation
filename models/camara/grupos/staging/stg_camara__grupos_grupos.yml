@@ -2,9 +2,14 @@ version: 2
 
 models:
   - name: stg_camara__grupos_grupos
-    description: "Staging da listagem de grupos parlamentares (raw grupos__grupos), deduplicado por id e legislatura (mantém o registro com ingestion_date mais recente), com o struct ultimoStatus achatado em colunas."
+    description: "Staging da listagem de grupos parlamentares (raw grupos__grupos), deduplicado por id_grupo e legislatura (mantém o registro com ingestion_date mais recente), com o struct ultimoStatus achatado em colunas."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_grupo"
+            - "id_legislatura"
     columns:
-      - name: id
+      - name: id_grupo
         description: "Identificador do grupo na API da Câmara."
         data_tests:
           - not_null
@@ -36,11 +41,11 @@ models:
       - name: observacoes
         description: "Observações sobre o grupo."
 
-      - name: ultimo_status_id_legislatura
+      - name: id_legislatura_ultimo_status
         description: "Legislatura do último status (ultimoStatus.idLegislatura)."
 
       - name: ultimo_status_data_status
-        description: "Data e hora do último status (ultimoStatus.dataStatus)."
+        description: "Data do último status (ultimoStatus.dataStatus)."
 
       - name: ultimo_status_presidente_nome
         description: "Nome do presidente do grupo (ultimoStatus.presidenteNome)."

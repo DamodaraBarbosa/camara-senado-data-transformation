@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: stg_camara__proposicoes_ids
-    description: "Staging do detalhe das proposições legislativas (raw proposicoes__ids), deduplicado por id (mantém o registro com ingestion_date mais recente), com o struct statusProposicao achatado em colunas."
+    description: "Staging do detalhe das proposições legislativas (raw proposicoes__ids), deduplicado por id_proposicao (mantém o registro com ingestion_date mais recente), com o struct statusProposicao achatado em colunas."
     columns:
-      - name: id
+      - name: id_proposicao
         description: "Identificador da proposição na API da Câmara."
         data_tests:
           - unique
@@ -37,7 +37,7 @@ models:
       - name: keywords
         description: "Palavras-chave da proposição."
 
-      - name: data_apresentacao
+      - name: data_hora_apresentacao
         description: "Data e hora de apresentação da proposição."
 
       - name: uri_orgao_numerador
@@ -73,7 +73,7 @@ models:
       - name: status_proposicao_uri_orgao
         description: "URI do órgão da tramitação (statusProposicao.uriOrgao)."
 
-      - name: status_proposicao_id_orgao
+      - name: id_orgao_status_proposicao
         description: "Identificador do órgão da tramitação (statusProposicao.idOrgao)."
 
       - name: status_proposicao_uri_relator

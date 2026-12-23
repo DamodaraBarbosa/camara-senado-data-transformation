@@ -8,7 +8,12 @@ with
         select
             *
             , row_number() over (
-                partition by deputado_id, cargo, siglauf, municipio, anoinicio
+                partition by
+                    deputado_id
+                    , cargo
+                    , siglauf
+                    , municipio
+                    , anoinicio
                 order by ingestion_date desc
             ) as row_num
         from source
@@ -28,7 +33,7 @@ with
             , cast(siglauf as varchar) as sigla_uf
             , cast(municipio as varchar) as municipio
             , cast(siglapartidoeleicao as varchar) as sigla_partido_eleicao
-            , cast(deputado_id as bigint) as deputado_id
+            , cast(deputado_id as bigint) as id_deputado
             , ingestion_date
         from dedup_source
     )

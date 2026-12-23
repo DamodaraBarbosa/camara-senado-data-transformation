@@ -8,7 +8,10 @@ with
         select
             *
             , row_number() over (
-                partition by idgrupo, idlegislatura, datastatus
+                partition by
+                    idgrupo
+                    , idlegislatura
+                    , datastatus
                 order by ingestion_date desc
             ) as row_num
         from source
@@ -23,14 +26,14 @@ with
     , stg_camara__grupos_historico as (
         select
             try_cast(idlegislatura as bigint) as id_legislatura
-            , try(cast(from_iso8601_timestamp(datastatus) as timestamp)) as data_status
+            , try(cast(from_iso8601_timestamp(datastatus) as date)) as data_status
             , cast(documentosgm as varchar) as documento_sgm
             , cast(oficiotitulo as varchar) as oficio_titulo
             , cast(oficioautortipo as varchar) as oficio_autor_tipo
             , cast(oficioautor as varchar) as oficio_autor
             , cast(oficioautoruri as varchar) as oficio_autor_uri
-            , try(cast(from_iso8601_timestamp(oficiodataapresentacao) as timestamp)) as oficio_data_apresentacao
-            , try(cast(from_iso8601_timestamp(oficiodatapublicacao) as timestamp)) as oficio_data_publicacao
+            , try(cast(from_iso8601_timestamp(oficiodataapresentacao) as date)) as oficio_data_apresentacao
+            , try(cast(from_iso8601_timestamp(oficiodatapublicacao) as date)) as oficio_data_publicacao
             , cast(presidente as varchar) as presidente
             , cast(presidenteuri as varchar) as presidente_uri
             , cast(observacao as varchar) as observacao

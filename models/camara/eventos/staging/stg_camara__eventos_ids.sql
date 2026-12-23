@@ -25,7 +25,7 @@ with
             cast(urideputados as varchar) as uri_deputados
             , cast(uriconvidados as varchar) as uri_convidados
             , cast(fases as varchar) as fases
-            , cast(id as bigint) as id
+            , cast(id as bigint) as id_evento
             , cast(uri as varchar) as uri
             , try(cast(from_iso8601_timestamp(datahorainicio) as timestamp)) as data_hora_inicio
             , try(cast(from_iso8601_timestamp(datahorafim) as timestamp)) as data_hora_fim

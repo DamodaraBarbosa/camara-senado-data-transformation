@@ -8,7 +8,9 @@ with
         select
             *
             , row_number() over (
-                partition by votacao_id, siglabancada
+                partition by
+                    votacao_id
+                    , siglabancada
                 order by ingestion_date desc
             ) as row_num
         from source
@@ -22,7 +24,7 @@ with
 
     , stg_camara__votacoes_orientacoes as (
         select
-            cast(votacao_id as varchar) as votacao_id
+            cast(votacao_id as varchar) as id_votacao
             , cast(urivotacao as varchar) as uri_votacao
             , cast(siglaorgao as varchar) as sigla_orgao
             , cast(descricao as varchar) as descricao

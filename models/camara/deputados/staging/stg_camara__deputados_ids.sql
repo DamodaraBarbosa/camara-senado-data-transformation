@@ -22,16 +22,16 @@ with
 
     , stg_camara__deputados_ids as (
         select
-            cast(id as bigint) as id
+            cast(id as bigint) as id_deputado
             , cast(uri as varchar) as uri
             , cast(nomecivil as varchar) as nome_civil
-            , cast(ultimostatus.id as bigint) as ultimo_status_id
+            , cast(ultimostatus.id as bigint) as id_deputado_ultimo_status
             , cast(ultimostatus.uri as varchar) as ultimo_status_uri
             , cast(ultimostatus.nome as varchar) as ultimo_status_nome
             , cast(ultimostatus.siglapartido as varchar) as ultimo_status_sigla_partido
             , cast(ultimostatus.uripartido as varchar) as ultimo_status_uri_partido
             , cast(ultimostatus.siglauf as varchar) as ultimo_status_sigla_uf
-            , cast(ultimostatus.idlegislatura as bigint) as ultimo_status_id_legislatura
+            , cast(ultimostatus.idlegislatura as bigint) as id_legislatura_ultimo_status
             , cast(ultimostatus.urlfoto as varchar) as ultimo_status_url_foto
             , cast(ultimostatus.email as varchar) as ultimo_status_email
             , try(cast(ultimostatus.data as date)) as ultimo_status_data

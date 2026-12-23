@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: stg_camara__blocos_blocos
-    description: "Staging da listagem de blocos parlamentares da Câmara (raw blocos__blocos), deduplicado por id (mantém o registro com ingestion_date mais recente)."
+    description: "Staging da listagem de blocos parlamentares da Câmara (raw blocos__blocos), deduplicado por id_bloco (mantém o registro com ingestion_date mais recente)."
     columns:
-      - name: id
+      - name: id_bloco
         description: "Identificador do bloco na API da Câmara."
         data_tests:
           - unique

@@ -3,8 +3,15 @@ version: 2
 models:
   - name: stg_camara__orgaos_membros
     description: "Staging dos membros dos órgãos da Câmara (raw orgaos__membros), deduplicado por parlamentar, órgão, título e data de início (mantém o registro com ingestion_date mais recente)."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_deputado"
+            - "id_orgao"
+            - "titulo"
+            - "data_inicio"
     columns:
-      - name: id
+      - name: id_deputado
         description: "Identificador do parlamentar na API da Câmara."
         data_tests:
           - not_null

@@ -22,7 +22,7 @@ with
 
     , stg_camara__frentes_ids as (
         select
-            cast(id as bigint) as id
+            cast(id as bigint) as id_frente
             , cast(uri as varchar) as uri
             , cast(titulo as varchar) as titulo
             , cast(idlegislatura as bigint) as id_legislatura
@@ -33,13 +33,13 @@ with
             , cast(situacao as varchar) as situacao
             , cast(urlwebsite as varchar) as url_website
             , cast(urldocumento as varchar) as url_documento
-            , cast(coordenador.id as bigint) as coordenador_id
+            , cast(coordenador.id as bigint) as id_coordenador
             , cast(coordenador.uri as varchar) as coordenador_uri
             , cast(coordenador.nome as varchar) as coordenador_nome
             , cast(coordenador.siglapartido as varchar) as coordenador_sigla_partido
             , cast(coordenador.uripartido as varchar) as coordenador_uri_partido
             , cast(coordenador.siglauf as varchar) as coordenador_sigla_uf
-            , cast(coordenador.idlegislatura as bigint) as coordenador_id_legislatura
+            , cast(coordenador.idlegislatura as bigint) as id_legislatura_coordenador
             , cast(coordenador.urlfoto as varchar) as coordenador_url_foto
             , cast(coordenador.email as varchar) as coordenador_email
             , ingestion_date

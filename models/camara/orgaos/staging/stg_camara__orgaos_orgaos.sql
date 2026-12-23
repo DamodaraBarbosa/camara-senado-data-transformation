@@ -8,7 +8,9 @@ with
         select
             *
             , row_number() over (
-                partition by id, idlegislatura
+                partition by
+                    id
+                    , idlegislatura
                 order by ingestion_date desc
             ) as row_num
         from source
@@ -22,7 +24,7 @@ with
 
     , stg_camara__orgaos_orgaos as (
         select
-            cast(id as bigint) as id
+            cast(id as bigint) as id_orgao
             , cast(uri as varchar) as uri
             , cast(sigla as varchar) as sigla
             , cast(nome as varchar) as nome

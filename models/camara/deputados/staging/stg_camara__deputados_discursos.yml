@@ -3,6 +3,12 @@ version: 2
 models:
   - name: stg_camara__deputados_discursos
     description: "Staging dos discursos dos deputados (raw deputados__discursos), deduplicado por deputado, início e tipo do discurso (mantém o registro com ingestion_date mais recente). Raw ainda sem dados: chave e tipos seguem a documentação da API e precisam ser revalidados."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_deputado"
+            - "data_hora_inicio"
+            - "tipo_discurso"
     columns:
       - name: data_hora_inicio
         description: "Data e hora de início do discurso."
@@ -37,7 +43,7 @@ models:
       - name: url_video
         description: "URL do vídeo."
 
-      - name: deputado_id
+      - name: id_deputado
         description: "Identificador do deputado consultado, para ligação com stg_camara__deputados_ids."
         data_tests:
           - not_null

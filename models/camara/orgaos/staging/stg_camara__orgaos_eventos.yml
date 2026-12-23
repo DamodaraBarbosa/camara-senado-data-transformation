@@ -3,8 +3,13 @@ version: 2
 models:
   - name: stg_camara__orgaos_eventos
     description: "Staging dos eventos realizados por cada órgão (raw orgaos__eventos), deduplicado por evento e órgão (mantém o registro com ingestion_date mais recente), com o struct localCamara achatado em colunas."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_evento"
+            - "id_orgao"
     columns:
-      - name: id
+      - name: id_evento
         description: "Identificador do evento na API da Câmara."
         data_tests:
           - not_null
