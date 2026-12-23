@@ -35,3 +35,4 @@ with
 
 select *
 from stg_camara__deputados_mandatos_externos
+

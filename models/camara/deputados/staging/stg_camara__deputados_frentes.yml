@@ -25,3 +25,4 @@ models:
 
       - name: ingestion_date
         description: "Data de ingestão do registro na camada raw."
+
