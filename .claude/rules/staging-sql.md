@@ -85,20 +85,131 @@ from stg_camara__partidos_membros
 
 ## DO and DON'T
 
-**DO**
-- Cast every column explicitly, except `ingestion_date`.
-- Put one field per line, with a leading comma.
-- Name every identifier `id_<entity>`, after what the value identifies.
-- Dedup with `source` → `ranked_source` → `dedup_source`.
-- Comment why, when a dedup key or filter is unusual.
-- Check the raw values before choosing `date` or `timestamp`.
-- Verify that a refactor returns the same rows as before.
+### Commas and line breaks
+```sql
+-- DO
+partition by
+    id
+    , idpartido
+order by ingestion_date desc
 
-**DON'T**
-- Don't use trailing commas, or several fields on one line.
-- Don't use `id` or `<entity>_id` as a column name.
-- Don't use `select *` in the model's named CTE.
-- Don't add `config()` to the model.
-- Don't join other sources or models, or apply business rules. Joins and `group by` are only for deduplicating or unpacking the model's own source.
-- Don't leave a blank line at the end of the file (end it with a single newline).
-- Don't rename columns or change types without telling the user what breaks.
+-- DON'T: several fields on one line, or trailing commas
+partition by id, idpartido
+select
+    cast(nome as varchar) as nome,
+    cast(uri as varchar) as uri
+```
+
+### Explicit casts
+```sql
+-- DO: cast even when raw already has the type; ingestion_date is the exception
+cast(nome as varchar) as nome
+, try_cast(idlegislatura as bigint) as id_legislatura  -- raw is a string
+, ingestion_date
+
+-- DON'T
+nome
+, cast(idlegislatura as bigint) as id_legislatura  -- raw is a string: a bad value breaks the query
+```
+
+### ID names
+```sql
+-- DO (model partidos_membros: each row is a deputy)
+cast(id as bigint) as id_deputado
+, cast(idpartido as bigint) as id_partido
+, cast(deputado_.idlegislatura as bigint) as id_legislatura_deputado
+
+-- DON'T
+cast(id as bigint) as id                      -- which entity?
+, cast(id as bigint) as id_partido            -- named after the model, not after the value
+, cast(deputado_.id as bigint) as deputado_id -- entity before id
+```
+
+### Dates
+```sql
+-- DO
+try(cast(datainicio as date)) as data_inicio                                                -- only the day matters
+, try(cast(from_iso8601_timestamp(datahorainicio) as timestamp)) as data_hora_inicio        -- event start
+, try(cast(from_iso8601_timestamp(dataregistrovoto) as timestamp)) as data_hora_registro_voto  -- record metadata
+
+-- DON'T
+try(cast(from_iso8601_timestamp(datahorainicio) as date)) as data_hora_inicio  -- loses the time, name says otherwise
+, try(cast(from_iso8601_timestamp(dataregistrovoto) as timestamp)) as data_registro_voto  -- timestamp without data_hora
+```
+
+### Deduplication
+```sql
+-- DO: keep the latest version of each key
+, row_number() over (
+    partition by id
+    order by ingestion_date desc
+) as row_num
+
+-- DON'T: distinct keeps every version that differs in any column
+select distinct *
+from source
+```
+
+### Final CTE
+```sql
+-- DO: list every column
+, stg_camara__blocos_ids as (
+    select
+        cast(id as varchar) as id_bloco
+        , cast(nome as varchar) as nome
+        , ingestion_date
+    from dedup_source
+)
+
+-- DON'T: row_num and raw names leak into the table
+, stg_camara__blocos_ids as (
+    select *
+    from dedup_source
+)
+```
+
+### Scope of staging
+```sql
+-- DO: join only to pick rows of the model's own source
+select source.*
+from source
+inner join ranked_files
+    on source.file_path = ranked_files.file_path
+
+-- DON'T: enrich with another model or apply business rules
+select *
+from dedup_source
+left join {{ ref('stg_camara__partidos_ids') }} as partidos
+    on dedup_source.idpartido = partidos.id_partido
+where situacao = 'Exercício'
+```
+
+### Configuration
+```sql
+-- DON'T: materialization belongs in dbt_project.yml
+{{ config(materialized='table') }}
+```
+
+### Comments
+```sql
+-- DO: explain why, in Portuguese
+-- Parte dos registros vem sem id: nesses casos o nome entra na chave
+
+-- DON'T: repeat what the code says
+-- Remove duplicados
+```
+
+### Refactoring
+- **DO** compare row count and checksum before and after:
+  ```sql
+  select
+      count(*)
+      , checksum(row(id_bloco, nome, ingestion_date))
+  from stg_camara__blocos_ids
+  ```
+- **DO** tell the user what breaks when a column is renamed or changes type, e.g. "queries using `deputado_id` will fail".
+- **DON'T** treat a successful `dbt build` as proof that the data did not change.
+
+### End of file
+- **DO** end with exactly one newline: the editor shows one empty line.
+- **DON'T** leave an extra blank line (`\n\n`).

@@ -47,15 +47,78 @@ One per subject (`<subject>.yml`), with `name`, `schema` and `tables`. Each tabl
 
 ## DO and DON'T
 
-**DO**
-- Keep one YAML per model, with columns in the same order as the SQL.
-- Describe every model and column in Portuguese, between quotes.
-- Test composite keys with `unique_combination` and single keys with `unique`.
-- Update descriptions when a column is renamed or changes type.
+### One model per file
+```yaml
+# DO: stg_camara__blocos_ids.yml
+models:
+  - name: stg_camara__blocos_ids
 
-**DON'T**
-- Don't group several models in one YAML.
-- Don't list a column that the SQL doesn't return, or omit one it does.
-- Don't write "Data e hora" for a `date` column.
-- Don't drop or weaken a failing test to make the build pass.
-- Don't leave a blank line at the end of the file (end it with a single newline).
+# DON'T: blocos_models.yml
+models:
+  - name: stg_camara__blocos_ids
+  - name: stg_camara__blocos_partidos
+```
+
+### Columns match the SQL
+The SQL returns `id_bloco`, `nome`, `ingestion_date`:
+
+```yaml
+# DO: same names, same order
+columns:
+  - name: id_bloco
+  - name: nome
+  - name: ingestion_date
+
+# DON'T: old name, different order, missing column
+columns:
+  - name: nome
+  - name: id
+```
+
+### Descriptions
+```yaml
+# DO
+- name: id_deputado
+  description: "Identificador do deputado, para ligação com stg_camara__deputados_ids."
+- name: data_inicio   # date
+  description: "Data de início no órgão."
+
+# DON'T
+- name: id_deputado
+  description: id do deputado      # unquoted and says nothing new
+- name: data_inicio   # date
+  description: "Data e hora de início no órgão."   # the type has no time
+```
+
+### Uniqueness tests
+Key of `partidos_membros`: `id_deputado` + `id_partido`.
+
+```yaml
+# DO: test the combination on the model
+data_tests:
+  - unique_combination:
+      columns:
+        - "id_deputado"
+        - "id_partido"
+
+# DON'T: a deputy may appear in more than one party, so this fails on valid data
+- name: id_deputado
+  data_tests:
+    - unique
+```
+
+### Failing tests
+```yaml
+# DON'T: silence the test so the build passes
+- name: id_bloco
+  data_tests:
+    - unique:
+        config:
+          severity: warn
+```
+
+**DO** find the duplicated rows, fix the dedup key, or ask the user before changing the test.
+
+### End of file
+- **DO** end with exactly one newline.
+- **DON'T** leave an extra blank line.
