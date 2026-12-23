@@ -1,0 +1,75 @@
+version: 2
+
+sources:
+  - name: legislaturas
+    schema: "dataplatform-camara-prod-db-raw"
+    tables:
+      - name: legislaturas__ids
+        description: "Detalhes de cada legislatura (id, início e fim)."
+        columns:
+          - name: "id"
+            data_type: "bigint"
+          - name: "uri"
+            data_type: "string"
+          - name: "dataInicio"
+            data_type: "string"
+          - name: "dataFim"
+            data_type: "string"
+
+      - name: legislaturas__legislaturas
+        description: "Listagem das legislaturas da Câmara com período de vigência."
+        columns:
+          - name: "id"
+            data_type: "bigint"
+          - name: "uri"
+            data_type: "string"
+          - name: "dataInicio"
+            data_type: "string"
+          - name: "dataFim"
+            data_type: "string"
+
+      - name: legislaturas__lideres
+        description: "Líderes parlamentares em cada legislatura."
+        columns:
+          - name: "parlamentar"
+            data_type: "struct<id:bigint,uri:string,nome:string,siglaPartido:string,uriPartido:string,siglaUf:string,idLegislatura:bigint,email:string,urlFoto:string>"
+          - name: "titulo"
+            data_type: "string"
+          - name: "bancada"
+            data_type: "struct<tipo:string,nome:string,uri:string>"
+          - name: "dataInicio"
+            data_type: "string"
+          - name: "dataFim"
+            data_type: "string"
+          - name: "idLegislatura"
+            data_type: "bigint"
+
+      - name: legislaturas__mesa
+        description: "Membros da Mesa Diretora em cada legislatura."
+        columns:
+          - name: "id"
+            data_type: "bigint"
+          - name: "uri"
+            data_type: "string"
+          - name: "nome"
+            data_type: "string"
+          - name: "siglaPartido"
+            data_type: "string"
+          - name: "uriPartido"
+            data_type: "string"
+          - name: "siglaUf"
+            data_type: "string"
+          - name: "idLegislatura"
+            data_type: "bigint"
+          - name: "urlFoto"
+            data_type: "string"
+          - name: "email"
+            data_type: "string"
+          - name: "dataInicio"
+            data_type: "string"
+          - name: "dataFim"
+            data_type: "string"
+          - name: "titulo"
+            data_type: "string"
+          - name: "codTitulo"
+            data_type: "string"

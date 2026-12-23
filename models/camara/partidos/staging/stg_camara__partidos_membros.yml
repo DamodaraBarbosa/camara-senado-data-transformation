@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: stg_camara__partidos_membros
-    description: "Staging dos parlamentares membros dos partidos da Câmara (raw partidos__membros), deduplicado por parlamentar e partido (mantém o registro com menor ingestion_date)."
+    description: "Staging dos parlamentares membros dos partidos da Câmara (raw partidos__membros), deduplicado por parlamentar e partido (mantém o registro com ingestion_date mais recente)."
     columns:
       - name: id
         description: "Identificador do parlamentar."

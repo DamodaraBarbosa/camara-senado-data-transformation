@@ -1,0 +1,179 @@
+version: 2
+
+sources:
+  - name: proposicoes
+    schema: "dataplatform-camara-prod-db-raw"
+    tables:
+      - name: proposicoes__codigo_situacao
+        description: "Tabela de domínio com códigos de situação de proposições."
+        columns:
+          - name: "cod"
+            data_type: "string"
+          - name: "sigla"
+            data_type: "string"
+          - name: "nome"
+            data_type: "string"
+          - name: "descricao"
+            data_type: "string"
+
+      - name: proposicoes__codigo_tema
+        description: "Tabela de domínio com códigos de temas de proposições."
+        columns:
+          - name: "cod"
+            data_type: "string"
+          - name: "sigla"
+            data_type: "string"
+          - name: "nome"
+            data_type: "string"
+          - name: "descricao"
+            data_type: "string"
+
+      - name: proposicoes__codigo_tipo_autor
+        description: "Tabela de domínio com códigos de tipos de autor."
+        columns:
+          - name: "cod"
+            data_type: "string"
+          - name: "sigla"
+            data_type: "string"
+          - name: "nome"
+            data_type: "string"
+          - name: "descricao"
+            data_type: "string"
+
+      - name: proposicoes__codigo_tipo_tramitacao
+        description: "Tabela de domínio com códigos de tipos de tramitação."
+        columns:
+          - name: "cod"
+            data_type: "string"
+          - name: "sigla"
+            data_type: "string"
+          - name: "nome"
+            data_type: "string"
+          - name: "descricao"
+            data_type: "string"
+
+      - name: proposicoes__ids
+        description: "Detalhes de cada proposição (tipo, número, ano, ementa, situação)."
+        columns:
+          - name: "id"
+            data_type: "bigint"
+          - name: "uri"
+            data_type: "string"
+          - name: "siglaTipo"
+            data_type: "string"
+          - name: "codTipo"
+            data_type: "bigint"
+          - name: "numero"
+            data_type: "bigint"
+          - name: "ano"
+            data_type: "bigint"
+          - name: "descricaoTipo"
+            data_type: "string"
+          - name: "ementa"
+            data_type: "string"
+          - name: "ementaDetalhada"
+            data_type: "string"
+          - name: "keywords"
+            data_type: "string"
+          - name: "dataApresentacao"
+            data_type: "string"
+          - name: "uriOrgaoNumerador"
+            data_type: "string"
+          - name: "uriPropAnterior"
+            data_type: "string"
+          - name: "uriPropPrincipal"
+            data_type: "string"
+          - name: "uriPropPosterior"
+            data_type: "string"
+          - name: "urlInteiroTeor"
+            data_type: "string"
+          - name: "urnFinal"
+            data_type: "string"
+          - name: "uriAutores"
+            data_type: "string"
+          - name: "statusProposicao"
+            data_type: "struct<dataHora:string,sequencia:bigint,siglaOrgao:string,uriOrgao:string,idOrgao:bigint,uriRelator:string,regime:string,descricaoTramitacao:string,codTipoTramitacao:bigint,descricaoSituacao:string,codSituacao:bigint,despacho:string,apreciacao:string,url:string,ambito:string>"
+          - name: "justificativa"
+            data_type: "string"
+          - name: "texto"
+            data_type: "string"
+
+      - name: proposicoes__proposicoes
+        description: "Listagem de proposições legislativas (projetos, PECs, requerimentos etc.)."
+        columns:
+          - name: "id"
+            data_type: "bigint"
+          - name: "uri"
+            data_type: "string"
+          - name: "siglaTipo"
+            data_type: "string"
+          - name: "codTipo"
+            data_type: "bigint"
+          - name: "numero"
+            data_type: "bigint"
+          - name: "ano"
+            data_type: "bigint"
+          - name: "ementa"
+            data_type: "string"
+          - name: "dataApresentacao"
+            data_type: "string"
+
+      - name: proposicoes__sigla_tipo
+        description: "Tabela de domínio com siglas de tipos de proposição."
+        columns:
+          - name: "cod"
+            data_type: "string"
+          - name: "sigla"
+            data_type: "string"
+          - name: "nome"
+            data_type: "string"
+          - name: "descricao"
+            data_type: "string"
+
+      - name: proposicoes__situacoes_proposicao
+        description: "Tabela de domínio com situações possíveis de uma proposição."
+        columns:
+          - name: "cod"
+            data_type: "string"
+          - name: "sigla"
+            data_type: "string"
+          - name: "nome"
+            data_type: "string"
+          - name: "descricao"
+            data_type: "string"
+
+      - name: proposicoes__tipos_autor
+        description: "Tabela de domínio com tipos de autor de proposições."
+        columns:
+          - name: "cod"
+            data_type: "string"
+          - name: "sigla"
+            data_type: "string"
+          - name: "nome"
+            data_type: "string"
+          - name: "descricao"
+            data_type: "string"
+
+      - name: proposicoes__tipos_proposicao
+        description: "Tabela de domínio com tipos de proposição."
+        columns:
+          - name: "cod"
+            data_type: "string"
+          - name: "sigla"
+            data_type: "string"
+          - name: "nome"
+            data_type: "string"
+          - name: "descricao"
+            data_type: "string"
+
+      - name: proposicoes__tipos_tramitacao
+        description: "Tabela de domínio com tipos de tramitação."
+        columns:
+          - name: "cod"
+            data_type: "string"
+          - name: "sigla"
+            data_type: "string"
+          - name: "nome"
+            data_type: "string"
+          - name: "descricao"
+            data_type: "string"
