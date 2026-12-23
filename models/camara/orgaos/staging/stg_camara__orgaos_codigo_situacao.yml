@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: stg_camara__orgaos_codigo_situacao
+    description: "Staging dos códigos de situação de órgãos (raw orgaos__codigo_situacao), deduplicado por cod (mantém o registro com ingestion_date mais recente), com o JSON de payload aberto em uma linha por código."
+    columns:
+      - name: cod
+        description: "Código da situação."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: sigla
+        description: "Sigla da situação. Vazia nas amostras da raw."
+
+      - name: nome
+        description: "Nome da situação."
+
+      - name: descricao
+        description: "Descrição da situação. Vazia nas amostras da raw."
+
+      - name: ingestion_date
+        description: "Data de ingestão do registro na camada raw."

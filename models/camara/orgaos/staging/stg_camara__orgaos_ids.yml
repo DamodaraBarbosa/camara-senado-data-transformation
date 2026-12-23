@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: stg_camara__orgaos_ids
+    description: "Staging do detalhe dos órgãos da Câmara (raw orgaos__ids), deduplicado por id (mantém o registro com ingestion_date mais recente)."
+    columns:
+      - name: id
+        description: "Identificador do órgão na API da Câmara."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: uri
+        description: "URI do órgão na API da Câmara."
+
+      - name: sigla
+        description: "Sigla do órgão."
+
+      - name: nome
+        description: "Nome do órgão."
+
+      - name: apelido
+        description: "Apelido do órgão."
+
+      - name: cod_tipo_orgao
+        description: "Código do tipo do órgão."
+
+      - name: tipo_orgao
+        description: "Tipo do órgão, por exemplo Comissão Permanente."
+
+      - name: nome_publicacao
+        description: "Nome do órgão para publicação."
+
+      - name: nome_resumido
+        description: "Nome resumido do órgão."
+
+      - name: data_inicio
+        description: "Data e hora de início do órgão."
+
+      - name: data_instalacao
+        description: "Data e hora de instalação do órgão."
+
+      - name: data_fim
+        description: "Data e hora de fim do órgão. Nula quando em aberto."
+
+      - name: data_fim_original
+        description: "Data e hora de fim prevista originalmente."
+
+      - name: casa
+        description: "Casa legislativa do órgão. Hoje vem vazia na raw."
+
+      - name: sala
+        description: "Sala do órgão."
+
+      - name: url_website
+        description: "URL do site do órgão."
+
+      - name: ingestion_date
+        description: "Data de ingestão do registro na camada raw."

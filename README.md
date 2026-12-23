@@ -93,7 +93,7 @@ dbt run-operation create_raw_tables --args '{select: votacoes__votacoes}'   # um
 - `python scripts/check_sources.py` valida as sources contra o manifesto (`--allow-missing` durante a migração por bundle).
 - Todas as 60 tabelas do manifesto estão declaradas nos `<assunto>.yml`; o CI exige correspondência total.
 - Colunas que são array na API ficam como `string` (JSON texto): use `json_parse`/`try_cast` no staging. O SerDe devolve as chaves internas em minúsculas.
-- `orgaos__codigo_situacao` e `orgaos__situacoes_orgao` gravam um único array JSON por arquivo (não NDJSON). Elas usam `meta: {format: text}` e uma coluna `payload` com a linha inteira; faça `json_parse(payload)` no staging. Idealmente a ingestão passaria a gravar NDJSON.
+- `orgaos__codigo_situacao` e `orgaos__situacoes_orgao` usam `meta: {format: text}` e uma coluna `payload` com a linha inteira: até 2026-12-13 cada arquivo é um único array JSON, depois NDJSON. O staging abre os dois formatos.
 - `deputados__discursos`, `__eventos`, `__historico` e `__mandatos_externos` não tinham dados na migração: as colunas vêm da documentação da API (tudo `string`, exceto ids) e devem ser revalidadas com `infer_columns.py` quando houver dados.
 
 ---
