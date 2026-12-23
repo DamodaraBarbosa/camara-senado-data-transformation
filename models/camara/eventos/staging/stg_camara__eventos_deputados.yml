@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: stg_camara__eventos_deputados
+    description: "Staging dos deputados participantes de cada evento (raw eventos__deputados), deduplicado por parlamentar e evento (mantém o registro com ingestion_date mais recente)."
+    columns:
+      - name: id
+        description: "Identificador do parlamentar na API da Câmara."
+        data_tests:
+          - not_null
+
+      - name: uri
+        description: "URI do parlamentar na API da Câmara."
+
+      - name: nome
+        description: "Nome do parlamentar."
+
+      - name: sigla_partido
+        description: "Sigla do partido do parlamentar."
+
+      - name: uri_partido
+        description: "URI do partido do parlamentar."
+
+      - name: sigla_uf
+        description: "UF do parlamentar."
+
+      - name: id_legislatura
+        description: "Legislatura a que o registro se refere."
+
+      - name: url_foto
+        description: "URL da foto do parlamentar."
+
+      - name: email
+        description: "E-mail do parlamentar."
+
+      - name: id_evento
+        description: "Identificador do evento."
+        data_tests:
+          - not_null
+
+      - name: ingestion_date
+        description: "Data de ingestão do registro na camada raw."
