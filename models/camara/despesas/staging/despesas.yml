@@ -67,4 +67,3 @@ sources:
             data_type: "string"
           - name: "valorRestituicao"
             data_type: "double"
-

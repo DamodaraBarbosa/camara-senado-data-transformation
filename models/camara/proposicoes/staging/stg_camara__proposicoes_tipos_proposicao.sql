@@ -32,4 +32,3 @@ with
 
 select *
 from stg_camara__proposicoes_tipos_proposicao
-

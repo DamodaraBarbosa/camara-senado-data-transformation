@@ -41,4 +41,3 @@ with
 
 select *
 from stg_camara__grupos_historico
-

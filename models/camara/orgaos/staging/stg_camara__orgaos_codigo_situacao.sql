@@ -53,4 +53,3 @@ with
 
 select *
 from stg_camara__orgaos_codigo_situacao
-
