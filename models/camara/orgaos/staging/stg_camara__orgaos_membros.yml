@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: stg_camara__orgaos_membros
+    description: "Staging dos membros dos órgãos da Câmara (raw orgaos__membros), deduplicado por parlamentar, órgão, título e data de início (mantém o registro com ingestion_date mais recente)."
+    columns:
+      - name: id
+        description: "Identificador do parlamentar na API da Câmara."
+        data_tests:
+          - not_null
+
+      - name: uri
+        description: "URI do parlamentar na API da Câmara."
+
+      - name: nome
+        description: "Nome do parlamentar."
+
+      - name: sigla_partido
+        description: "Sigla do partido do parlamentar."
+
+      - name: sigla_uf
+        description: "UF do parlamentar."
+
+      - name: titulo
+        description: "Título do parlamentar no órgão, por exemplo Titular ou Suplente."
+        data_tests:
+          - not_null
+
+      - name: data_inicio
+        description: "Data de início no órgão. Nula quando ausente ou inválida."
+
+      - name: data_fim
+        description: "Data de fim no órgão. Nula quando em aberto."
+
+      - name: id_orgao
+        description: "Identificador do órgão."
+        data_tests:
+          - not_null
+
+      - name: id_legislatura
+        description: "Legislatura a que o registro se refere."
+
+      - name: uri_orgao
+        description: "URI do órgão na API da Câmara."
+
+      - name: sigla_orgao
+        description: "Sigla do órgão."
+
+      - name: nome_orgao
+        description: "Nome do órgão."
+
+      - name: nome_publicacao_orgao
+        description: "Nome do órgão para publicação."
+
+      - name: cod_titulo
+        description: "Código do título do cargo. Hoje vem nula na raw."
+
+      - name: uri_partido
+        description: "URI do partido do parlamentar. Hoje vem nula na raw."
+
+      - name: url_foto
+        description: "URL da foto do parlamentar. Hoje vem nula na raw."
+
+      - name: ingestion_date
+        description: "Data de ingestão do registro na camada raw."
+

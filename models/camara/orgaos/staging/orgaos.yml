@@ -5,7 +5,7 @@ sources:
     schema: "dataplatform-camara-prod-db-raw"
     tables:
       - name: orgaos__codigo_situacao
-        description: "Tabela de domínio com códigos de situação de órgãos. Cada arquivo contém um único array JSON (não NDJSON): a linha inteira é lida em payload (texto); faça json_parse(payload) no staging."
+        description: "Tabela de domínio com códigos de situação de órgãos. A linha inteira é lida em payload (texto): até 2026-12-13 cada arquivo é um único array JSON, depois NDJSON. O staging abre os dois formatos."
         meta:
           format: text
         columns:
@@ -143,7 +143,7 @@ sources:
             data_type: "bigint"
 
       - name: orgaos__situacoes_orgao
-        description: "Tabela de domínio com as situações possíveis de um órgão. Cada arquivo contém um único array JSON (não NDJSON): a linha inteira é lida em payload (texto); faça json_parse(payload) no staging."
+        description: "Tabela de domínio com as situações possíveis de um órgão. A linha inteira é lida em payload (texto): até 2026-12-13 cada arquivo é um único array JSON, depois NDJSON. O staging abre os dois formatos."
         meta:
           format: text
         columns:
@@ -189,3 +189,4 @@ sources:
             data_type: "struct<dataHoraRegistro:string,descricao:string,uriProposicaoCitada:string>"
           - name: "idLegislatura"
             data_type: "bigint"
+

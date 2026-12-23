@@ -1,0 +1,56 @@
+with
+    source as (
+        select *
+        from {{ source('orgaos', 'orgaos__situacoes_orgao') }}
+    )
+
+    , parsed_source as (
+        select
+            try(json_parse(payload)) as payload_json
+            , ingestion_date
+        from source
+    )
+
+    -- Até 2026-12-13 cada arquivo é um único array JSON; depois passou a NDJSON (um objeto por linha)
+    , unnested_source as (
+        select
+            json_extract_scalar(item, '$.cod') as cod
+            , json_extract_scalar(item, '$.sigla') as sigla
+            , json_extract_scalar(item, '$.nome') as nome
+            , json_extract_scalar(item, '$.descricao') as descricao
+            , ingestion_date
+        from parsed_source
+        cross join unnest(
+            coalesce(try(cast(payload_json as array(json))), array[payload_json])
+        ) as t (item)
+    )
+
+    , ranked_source as (
+        select
+            *
+            , row_number() over (
+                partition by cod
+                order by ingestion_date desc
+            ) as row_num
+        from unnested_source
+    )
+
+    , dedup_source as (
+        select *
+        from ranked_source
+        where row_num = 1
+    )
+
+    , stg_camara__orgaos_situacoes_orgao as (
+        select
+            cast(cod as varchar) as cod
+            , cast(sigla as varchar) as sigla
+            , cast(nome as varchar) as nome
+            , cast(descricao as varchar) as descricao
+            , ingestion_date
+        from dedup_source
+    )
+
+select *
+from stg_camara__orgaos_situacoes_orgao
+
