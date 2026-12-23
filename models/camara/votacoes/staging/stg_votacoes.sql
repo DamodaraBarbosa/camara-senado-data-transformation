@@ -7,7 +7,7 @@ with source as (
         *,
         "$path" as _file_path,
         "$file_modified_time" as _file_modified_at
-    from {{ source('raw', 'votacoes__votacoes') }}
+    from {{ source('votacoes', 'votacoes__votacoes') }}
 ),
 
 latest_file as (

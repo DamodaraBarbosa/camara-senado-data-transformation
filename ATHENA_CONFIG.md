@@ -31,10 +31,10 @@ Copie de `profiles.yml.example`. Cada target usa `database: awsdatacatalog` e `s
 
 ## Camada raw
 
-As tabelas Glue de `raw/` são criadas pelo dbt (`dbt run-operation create_raw_tables`) a partir de `models/sources/raw.yml`. Veja a seção "Catálogo Glue da camada raw" no `README.md`.
+As tabelas Glue de `raw/` são criadas pelo dbt (`dbt run-operation create_raw_tables`) a partir de `models/camara/<assunto>/staging/<assunto>.yml`. Veja a seção "Catálogo Glue da camada raw" no `README.md`.
 
 ## Notas
 
 1. Athena cobra por bytes escaneados.
-2. `create_raw_tables` faz `DROP`/`CREATE` de metadado: confira o target antes de rodar.
+2. `create_raw_tables` faz `DROP`/`CREATE` de metadado: só roda com target prod.
 3. Views não aceitam `"$file_modified_time"` no Athena; use `table` nos modelos que dependem dele.

@@ -9,7 +9,7 @@ with
             *
             , row_number() over (
                 partition by id, idpartido, codtitulo, datainicio
-                order by ingestion_date
+                order by ingestion_date desc
             ) as row_num
         from source
     )

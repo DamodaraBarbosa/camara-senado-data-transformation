@@ -1,0 +1,47 @@
+version: 2
+
+sources:
+  - name: blocos
+    schema: "dataplatform-camara-prod-db-raw"
+    tables:
+      - name: blocos__blocos
+        description: "Blocos parlamentares da Câmara dos Deputados (id, nome, legislatura e se é federação)."
+        columns:
+          - name: "id"
+            data_type: "string"
+          - name: "uri"
+            data_type: "string"
+          - name: "nome"
+            data_type: "string"
+          - name: "idLegislatura"
+            data_type: "bigint"
+          - name: "federacao"
+            data_type: "boolean"
+
+      - name: blocos__ids
+        description: "Identificadores e dados básicos dos blocos parlamentares, listagem base para detalhamento."
+        columns:
+          - name: "id"
+            data_type: "string"
+          - name: "uri"
+            data_type: "string"
+          - name: "nome"
+            data_type: "string"
+          - name: "idLegislatura"
+            data_type: "string"
+          - name: "federacao"
+            data_type: "boolean"
+
+      - name: blocos__partidos
+        description: "Partidos que compõem cada bloco parlamentar."
+        columns:
+          - name: "id"
+            data_type: "bigint"
+          - name: "sigla"
+            data_type: "string"
+          - name: "nome"
+            data_type: "string"
+          - name: "uri"
+            data_type: "string"
+          - name: "idBloco"
+            data_type: "string"

@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: stg_camara__partidos_ids
-    description: "Staging dos partidos da Câmara (raw partidos__ids), deduplicado por id (mantém o registro com menor ingestion_date), com o struct status e o líder (status.lider) achatados em colunas."
+    description: "Staging dos partidos da Câmara (raw partidos__ids), deduplicado por id (mantém o registro com ingestion_date mais recente), com o struct status e o líder (status.lider) achatados em colunas."
     columns:
       - name: id
         description: "Identificador do partido na API da Câmara."

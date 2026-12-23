@@ -33,11 +33,11 @@ aws s3api put-object --bucket dataplatform-camara-dev-db --key athena-results/
 ### "Table not found" em uma source raw
 A tabela ainda não foi criada no Glue:
 ```bash
-dbt run-operation create_raw_tables --args '{select: votacoes__votacoes}'
+dbt run-operation create_raw_tables --target prod --args '{select: votacoes__votacoes}'
 ```
 
 ### "Source sem colunas" / "sem data_type"
-Toda tabela em `models/sources/raw.yml` precisa de `columns` com `data_type`. Gere um rascunho com `python scripts/infer_columns.py amostra.json`.
+Toda tabela em `models/camara/<assunto>/staging/<assunto>.yml` precisa de `columns` com `data_type`. Gere um rascunho com `python scripts/infer_columns.py amostra.json`.
 
 ### Teste de frescor falhando
 `assert_raw_votacoes_fresh` falha se a última partição tiver mais de 8 dias. Em dev isso é esperado quando não há ingestão recente.
@@ -52,7 +52,7 @@ dbt build --select stg_votacoes
 
 ## Estrutura de modelos
 
-`models/camara/<assunto>/{staging,intermediate,marts}/`, com os 10 assuntos: blocos, deputados, eventos, frentes, grupos, legislaturas, orgaos, partidos, proposicoes, votacoes. Todos materializados como `table`.
+`models/camara/<assunto>/{staging,intermediate,marts}/`, com os 11 assuntos: blocos, deputados, despesas, eventos, frentes, grupos, legislaturas, orgaos, partidos, proposicoes, votacoes. Todos materializados como `table`.
 
 ```bash
 dbt run --select tag:votacoes

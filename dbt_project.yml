@@ -53,6 +53,10 @@ models:
       deputados:
         +tags: ["camara", "deputados"]
 
+      # Despesas models
+      despesas:
+        +tags: ["camara", "despesas"]
+
       # Blocos models
       blocos:
         +tags: ["camara", "blocos"]

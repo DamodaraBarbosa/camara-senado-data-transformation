@@ -44,15 +44,14 @@ Você deve ver uma mensagem de sucesso indicando que a conexão com Athena está
 ├── models/
 │   └── camara/                          → Modelos por assunto
 │       ├── votacoes/
-│       │   ├── staging/                 → Views iniciais
+│       │   ├── staging/                 → Sources raw (<assunto>.yml) e modelos stg_*
 │       │   ├── intermediate/            → Tables de transformação
 │       │   └── marts/                   → Tables finais (fatos/dimensões)
 │       ├── frentes/
 │       │   ├── staging/
 │       │   ├── intermediate/
 │       │   └── marts/
-│       └── deputados/ ... (10 assuntos, mesma estrutura)
-├── models/sources/raw.yml               → Declaração das tabelas raw (colunas e tipos)
+│       └── deputados/ ... (11 assuntos, mesma estrutura)
 ├── catalog/raw_tables.json              → Manifesto das tabelas raw (cópia do repo de ingestão)
 ├── scripts/                             → check_sources.py, infer_columns.py
 ├── tests/                               → Testes de qualidade de dados
@@ -66,7 +65,7 @@ Você deve ver uma mensagem de sucesso indicando que a conexão com Athena está
 ```
 
 **Lógica de organização:**
-- **Por Assunto (Subject)**: 10 temas (blocos, deputados, eventos, frentes, grupos, legislaturas, orgaos, partidos, proposicoes, votacoes)
+- **Por Assunto (Subject)**: 11 temas (blocos, deputados, despesas, eventos, frentes, grupos, legislaturas, orgaos, partidos, proposicoes, votacoes)
 - **Por Layer**: staging → intermediate → marts (todas materializadas como table)
 
 ---
@@ -76,7 +75,8 @@ Você deve ver uma mensagem de sucesso indicando que a conexão com Athena está
 O repositório dbt cria e versiona as tabelas Glue de `raw/` (tabelas externas JSON com *partition projection* por `ingestion_date`). A ingestão não tem etapa de catálogo.
 
 ```bash
-# Cria/recria as tabelas raw declaradas em models/sources/raw.yml (DROP + CREATE; só metadado)
+# Cria/recria as tabelas raw declaradas em models/camara/<assunto>/staging/<assunto>.yml (DROP + CREATE; só metadado)
+# Só roda com target prod: as sources raw apontam para o database raw de prod
 dbt run-operation create_raw_tables                                 # todas
 dbt run-operation create_raw_tables --args '{select: votacoes__votacoes}'   # uma
 ```
@@ -84,14 +84,14 @@ dbt run-operation create_raw_tables --args '{select: votacoes__votacoes}'   # um
 | Evento | Ação |
 |---|---|
 | Nova ingestão semanal (partição nova) | Nenhuma (partition projection) |
-| Extractor novo/removido | Atualizar `catalog/raw_tables.json` e `raw.yml` |
-| Coluna nova/removida/tipo alterado | Atualizar `raw.yml` e rodar `create_raw_tables` |
+| Extractor novo/removido | Atualizar `catalog/raw_tables.json` e o `<assunto>.yml` |
+| Coluna nova/removida/tipo alterado | Atualizar o `<assunto>.yml` e rodar `create_raw_tables` em prod |
 
 - Nome da tabela: `{bundle}__{name}`; dados em `raw/{bundle}/{name}/ingestion_date=YYYY-MM-DD/*.json` (NDJSON).
 - O bucket é derivado do target (macro `raw_bucket()` → `dataplatform-camara-<target>-db`).
 - `python scripts/infer_columns.py amostra.json` gera um rascunho de colunas; revise antes de commitar.
-- `python scripts/check_sources.py` valida `raw.yml` contra o manifesto (`--allow-missing` durante a migração por bundle).
-- Todas as 60 tabelas do manifesto estão declaradas em `raw.yml`; o CI exige correspondência total.
+- `python scripts/check_sources.py` valida as sources contra o manifesto (`--allow-missing` durante a migração por bundle).
+- Todas as 60 tabelas do manifesto estão declaradas nos `<assunto>.yml`; o CI exige correspondência total.
 - Colunas que são array na API ficam como `string` (JSON texto): use `json_parse`/`try_cast` no staging. O SerDe devolve as chaves internas em minúsculas.
 - `orgaos__codigo_situacao` e `orgaos__situacoes_orgao` gravam um único array JSON por arquivo (não NDJSON). Elas usam `meta: {format: text}` e uma coluna `payload` com a linha inteira; faça `json_parse(payload)` no staging. Idealmente a ingestão passaria a gravar NDJSON.
 - `deputados__discursos`, `__eventos`, `__historico` e `__mandatos_externos` não tinham dados na migração: as colunas vêm da documentação da API (tudo `string`, exceto ids) e devem ser revalidadas com `infer_columns.py` quando houver dados.
@@ -110,7 +110,7 @@ Variáveis em `.env` (gitignored): `DBT_DEFAULT_TARGET`, `DEV_BUCKET`, `PROD_BUC
 - Bucket: `dataplatform-camara-prod-db`
 - Databases: `dataplatform-camara-prod-db-{raw,staging,intermediate,marts}`
 
-O schema padrão do target é o database `-staging`. `create_raw_tables` faz `DROP`/`CREATE` de tabelas: confira o target antes de rodar.
+O schema padrão do target é o database `-staging`. As sources raw apontam para prod nos dois targets, então dev precisa de leitura no database raw e no bucket de prod. `create_raw_tables` faz `DROP`/`CREATE` de tabelas e aborta se o target não for prod.
 
 **Para alternar ambiente:**
 ```bash
@@ -172,7 +172,7 @@ dbt docs serve
 
 | Tipo | Padrão | Exemplo | Localização |
 |------|--------|---------|-------------|
-| Staging Models | `stg_<entidade>` | `stg_votos` | `models/camara/votacoes/staging/` |
+| Staging Models | `stg_camara__<bundle>_<name>` | `stg_camara__partidos_ids` | `models/camara/partidos/staging/` |
 | Intermediate | `int_<transformação>` | `int_votos_agregados` | `models/camara/votacoes/intermediate/` |
 | Marts | `fato_<entidade>` / `dim_<entidade>` | `fato_votos`, `dim_deputados` | `models/camara/votacoes/marts/` |
 | Tests | Descritivo em snake_case | `test_id_nunca_null` | `tests/` |
@@ -181,6 +181,7 @@ dbt docs serve
 **Organização de Assuntos (Subjects):**
 - `models/camara/blocos/` - Blocos parlamentares
 - `models/camara/deputados/` - Dados dos deputados
+- `models/camara/despesas/` - Despesas da cota parlamentar
 - `models/camara/eventos/` - Eventos parlamentares
 - `models/camara/frentes/` - Frentes parlamentares
 - `models/camara/grupos/` - Grupos parlamentares
@@ -227,9 +228,8 @@ SELECT * FROM ...
 
 ## 🤝 Próximos Passos
 
-1. Migrar os demais bundles para `models/sources/raw.yml` (um por PR) e criar seus `stg_*`
-2. Remover `--allow-missing` do CI ao concluir
-3. Configurar `+schema` de intermediate e marts quando houver modelos
+1. Criar os `stg_*` dos demais assuntos (um PR por assunto)
+2. Configurar `+schema` de intermediate e marts quando houver modelos
 
 ---
 
