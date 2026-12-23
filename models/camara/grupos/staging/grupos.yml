@@ -105,4 +105,3 @@ sources:
             data_type: "string"
           - name: "idGrupo"
             data_type: "bigint"
-

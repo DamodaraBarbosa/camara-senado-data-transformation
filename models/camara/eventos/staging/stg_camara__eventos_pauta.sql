@@ -79,4 +79,3 @@ with
 
 select *
 from stg_camara__eventos_pauta
-

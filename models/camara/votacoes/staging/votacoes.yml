@@ -125,4 +125,3 @@ sources:
             data_type: "string"
           - name: "deputado_"
             data_type: "struct<id:bigint,uri:string,nome:string,siglaPartido:string,uriPartido:string,siglaUf:string,idLegislatura:bigint,urlFoto:string>"
-

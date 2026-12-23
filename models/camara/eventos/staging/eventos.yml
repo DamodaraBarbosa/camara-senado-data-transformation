@@ -171,4 +171,3 @@ sources:
             data_type: "bigint"
           - name: "idEvento"
             data_type: "bigint"
-
