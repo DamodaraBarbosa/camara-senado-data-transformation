@@ -25,7 +25,11 @@ with
         select
             *
             , row_number() over (
-                partition by idevento, ordem, urivotacao, proposicaorelacionada_.id
+                partition by
+                    idevento
+                    , ordem
+                    , urivotacao
+                    , proposicaorelacionada_.id
                 order by ingestion_date desc
             ) as row_num
         from latest_snapshot

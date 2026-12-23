@@ -9,8 +9,13 @@ with
         select
             *
             , row_number() over (
-                partition by id, idorgao, titulo, datainicio
-                order by ingestion_date desc
+                partition by
+                    id
+                    , idorgao
+                    , titulo
+                    , datainicio
+                order by
+                    ingestion_date desc
                     , datafim desc nulls first
             ) as row_num
         from source

@@ -8,7 +8,9 @@ with
         select
             *
             , row_number() over (
-                partition by votacao_id, deputado_.id
+                partition by
+                    votacao_id
+                    , deputado_.id
                 order by ingestion_date desc
             ) as row_num
         from source

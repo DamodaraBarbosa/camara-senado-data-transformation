@@ -3,10 +3,13 @@
 -- Falha se a combinação de colunas (chave composta) se repetir
 select
     {% for column in columns %}
-    {{ column }} as key_{{ loop.index }}{{ "," if not loop.last }}
+    {{ "," if not loop.first }} {{ column }} as key_{{ loop.index }}
     {% endfor %}
 from {{ model }}
-group by {% for column in columns %}{{ loop.index }}{{ ", " if not loop.last }}{% endfor %}
+group by
+    {% for column in columns %}
+    {{ "," if not loop.first }} {{ loop.index }}
+    {% endfor %}
 
 having count(*) > 1
 

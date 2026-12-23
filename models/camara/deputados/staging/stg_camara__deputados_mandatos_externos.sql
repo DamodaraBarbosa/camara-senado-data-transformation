@@ -8,7 +8,12 @@ with
         select
             *
             , row_number() over (
-                partition by deputado_id, cargo, siglauf, municipio, anoinicio
+                partition by
+                    deputado_id
+                    , cargo
+                    , siglauf
+                    , municipio
+                    , anoinicio
                 order by ingestion_date desc
             ) as row_num
         from source

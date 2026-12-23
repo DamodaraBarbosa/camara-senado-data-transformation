@@ -9,7 +9,11 @@ with
         select
             *
             , row_number() over (
-                partition by id, idfrente, codtitulo, case when id is null then nome end
+                partition by
+                    id
+                    , idfrente
+                    , codtitulo
+                    , case when id is null then nome end
                 order by ingestion_date desc
             ) as row_num
         from source

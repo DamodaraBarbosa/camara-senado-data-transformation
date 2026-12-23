@@ -16,11 +16,18 @@ with
             , codlegislatura
             , file_path
             , row_number() over (
-                partition by ano, codlegislatura
-                order by max(ingestion_date) desc, max(file_modified_at) desc
+                partition by
+                    ano
+                    , codlegislatura
+                order by
+                    max(ingestion_date) desc
+                    , max(file_modified_at) desc
             ) as file_rank
         from source
-        group by ano, codlegislatura, file_path
+        group by
+            ano
+            , codlegislatura
+            , file_path
     )
 
     , dedup_source as (

@@ -9,8 +9,14 @@ with
         select
             *
             , row_number() over (
-                partition by parlamentar.id, idlegislatura, bancada.nome, titulo, datainicio
-                order by ingestion_date desc
+                partition by
+                    parlamentar.id
+                    , idlegislatura
+                    , bancada.nome
+                    , titulo
+                    , datainicio
+                order by
+                    ingestion_date desc
                     , datafim desc nulls first
             ) as row_num
         from source
