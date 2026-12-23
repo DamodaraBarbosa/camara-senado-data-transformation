@@ -82,3 +82,23 @@ from stg_camara__partidos_membros
 - `timestamp` for record metadata (when something was registered, opened or updated) and for times that are part of the information (event start and end, proposition submission). The name contains `data_hora`.
 - Everything else is `date`, named `data_*` (or `<prefix>_data_*`).
 - If converting to `date` would drop filled-in times, tell the user.
+
+## DO and DON'T
+
+**DO**
+- Cast every column explicitly, except `ingestion_date`.
+- Put one field per line, with a leading comma.
+- Name every identifier `id_<entity>`, after what the value identifies.
+- Dedup with `source` → `ranked_source` → `dedup_source`.
+- Comment why, when a dedup key or filter is unusual.
+- Check the raw values before choosing `date` or `timestamp`.
+- Verify that a refactor returns the same rows as before.
+
+**DON'T**
+- Don't use trailing commas, or several fields on one line.
+- Don't use `id` or `<entity>_id` as a column name.
+- Don't use `select *` in the model's named CTE.
+- Don't add `config()` to the model.
+- Don't join other sources or models, or apply business rules. Joins and `group by` are only for deduplicating or unpacking the model's own source.
+- Don't leave a blank line at the end of the file (end it with a single newline).
+- Don't rename columns or change types without telling the user what breaks.
