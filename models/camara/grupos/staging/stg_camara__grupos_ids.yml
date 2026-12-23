@@ -1,0 +1,87 @@
+version: 2
+
+models:
+  - name: stg_camara__grupos_ids
+    description: "Staging do detalhe dos grupos parlamentares (raw grupos__ids), deduplicado por id (mantém o registro com ingestion_date mais recente), com o struct ultimoStatusID achatado em colunas."
+    columns:
+      - name: id
+        description: "Identificador do grupo na API da Câmara."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: uri
+        description: "URI do grupo na API da Câmara."
+
+      - name: nome
+        description: "Nome do grupo."
+
+      - name: ano_criacao
+        description: "Ano de criação do grupo."
+
+      - name: resolucao_titulo
+        description: "Título da resolução de criação do grupo."
+
+      - name: resolucao_uri
+        description: "URI da resolução de criação do grupo. Hoje vem nula na raw."
+
+      - name: subvencionado
+        description: "Indicador de grupo subvencionado, como informado pela API."
+
+      - name: grupo_misto
+        description: "Indicador de grupo misto, como informado pela API."
+
+      - name: ativo
+        description: "Indicador de grupo ativo, como informado pela API."
+
+      - name: observacoes
+        description: "Observações sobre o grupo."
+
+      - name: ultimo_status
+        description: "Último status do grupo na forma original da API. Os dados estão nas colunas ultimo_status_*. Hoje vem nula na raw."
+
+      - name: projeto_titulo
+        description: "Título do projeto de criação do grupo."
+
+      - name: projeto_uri
+        description: "URI do projeto de criação do grupo."
+
+      - name: ultimo_status_id_legislatura
+        description: "Legislatura do último status (ultimoStatusID.idLegislatura)."
+
+      - name: ultimo_status_data_status
+        description: "Data e hora do último status (ultimoStatusID.dataStatus)."
+
+      - name: ultimo_status_presidente_nome
+        description: "Nome do presidente do grupo (ultimoStatusID.presidenteNome)."
+
+      - name: ultimo_status_presidente_uri
+        description: "URI do presidente do grupo (ultimoStatusID.presidenteUri)."
+
+      - name: ultimo_status_oficio_titulo
+        description: "Título do ofício (ultimoStatusID.oficioTitulo)."
+
+      - name: ultimo_status_oficio_uri
+        description: "URI do ofício (ultimoStatusID.oficioUri). Hoje vem nula na raw."
+
+      - name: ultimo_status_documento
+        description: "Documento do último status (ultimoStatusID.documento)."
+
+      - name: ultimo_status_oficio_autor_tipo
+        description: "Tipo do autor do ofício (ultimoStatusID.oficioAutorTipo)."
+
+      - name: ultimo_status_oficio_autor_nome
+        description: "Nome do autor do ofício (ultimoStatusID.oficioAutorNome)."
+
+      - name: ultimo_status_oficio_autor_uri
+        description: "URI do autor do ofício (ultimoStatusID.oficioAutorUri)."
+
+      - name: ultimo_status_oficio_data_apresentacao
+        description: "Data e hora de apresentação do ofício (ultimoStatusID.oficioDataApresentacao)."
+
+      - name: ultimo_status_oficio_data_publicacao
+        description: "Data e hora de publicação do ofício (ultimoStatusID.oficioDataPublicacao)."
+
+      - name: ingestion_date
+        description: "Data de ingestão do registro na camada raw."
+
