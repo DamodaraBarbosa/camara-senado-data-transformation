@@ -1,0 +1,80 @@
+version: 2
+
+models:
+  - name: stg_camara__votacoes_ids
+    description: "Staging do detalhe das votações da Câmara (raw votacoes__ids), deduplicado por id (mantém o registro com ingestion_date mais recente), com o struct ultimaApresentacaoProposicao achatado em colunas."
+    columns:
+      - name: id
+        description: "Identificador da votação na API da Câmara."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: uri
+        description: "URI da votação na API da Câmara."
+
+      - name: data
+        description: "Data da votação."
+
+      - name: data_hora_registro
+        description: "Data e hora de registro da votação."
+
+      - name: id_orgao
+        description: "Identificador do órgão."
+
+      - name: uri_orgao
+        description: "URI do órgão na API da Câmara."
+
+      - name: sigla_orgao
+        description: "Sigla do órgão."
+
+      - name: id_evento
+        description: "Identificador do evento."
+
+      - name: uri_evento
+        description: "URI do evento na API da Câmara."
+
+      - name: aprovacao
+        description: "Indicador de aprovação informado pela API (1 para aprovada, 0 para rejeitada). Nulo quando não informado."
+
+      - name: descricao
+        description: "Descrição da votação."
+
+      - name: votos_sim
+        description: "Total de votos sim."
+
+      - name: votos_nao
+        description: "Total de votos não."
+
+      - name: votos_outros
+        description: "Total de outros votos."
+
+      - name: data_hora_ultima_abertura_votacao
+        description: "Data e hora da última abertura de votação."
+
+      - name: desc_ultima_abertura_votacao
+        description: "Descrição da última abertura de votação."
+
+      - name: ultima_apresentacao_proposicao_data_hora_registro
+        description: "Data e hora de registro da última apresentação de proposição (ultimaApresentacaoProposicao.dataHoraRegistro)."
+
+      - name: ultima_apresentacao_proposicao_descricao
+        description: "Descrição da última apresentação de proposição (ultimaApresentacaoProposicao.descricao)."
+
+      - name: ultima_apresentacao_proposicao_uri_proposicao_citada
+        description: "URI da proposição citada na última apresentação (ultimaApresentacaoProposicao.uriProposicaoCitada)."
+
+      - name: id_legislatura
+        description: "Legislatura a que o registro se refere."
+
+      - name: objetos_possiveis
+        description: "Proposições que podem ser objeto da votação, em JSON texto."
+
+      - name: proposicoes_afetadas
+        description: "Proposições afetadas pela votação, em JSON texto."
+
+      - name: efeitos_registrados
+        description: "Efeitos registrados da votação, em JSON texto."
+
+      - name: ingestion_date
+        description: "Data de ingestão do registro na camada raw."

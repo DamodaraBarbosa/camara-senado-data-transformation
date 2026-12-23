@@ -47,7 +47,7 @@ Toda tabela em `models/camara/<assunto>/staging/<assunto>.yml` precisa de `colum
 ```bash
 dbt debug
 dbt ls
-dbt build --select stg_votacoes
+dbt build --select stg_camara__votacoes_votacoes
 ```
 
 ## Estrutura de modelos
