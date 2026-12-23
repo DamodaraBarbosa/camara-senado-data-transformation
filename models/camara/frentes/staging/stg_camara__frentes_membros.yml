@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: stg_camara__frentes_membros
+    description: "Staging dos membros das frentes parlamentares (raw frentes__membros), deduplicado por parlamentar, frente e código do título (mantém o registro com ingestion_date mais recente)."
+    columns:
+      - name: id
+        description: "Identificador do parlamentar. Nulo em parte dos coordenadores."
+
+      - name: uri
+        description: "URI do parlamentar na API da Câmara."
+
+      - name: nome
+        description: "Nome do parlamentar."
+        data_tests:
+          - not_null
+
+      - name: sigla_partido
+        description: "Sigla do partido do parlamentar. Hoje vem nula na raw."
+
+      - name: uri_partido
+        description: "URI do partido do parlamentar."
+
+      - name: sigla_uf
+        description: "UF do parlamentar."
+
+      - name: id_legislatura
+        description: "Legislatura a que o registro se refere."
+
+      - name: url_foto
+        description: "URL da foto do parlamentar."
+
+      - name: cod_titulo
+        description: "Código do título na frente."
+
+      - name: titulo
+        description: "Título do parlamentar na frente, por exemplo Coordenador ou Membro."
+
+      - name: data_inicio
+        description: "Data de início. Nula quando ausente ou inválida. Hoje vem nula na raw."
+
+      - name: data_fim
+        description: "Data de fim. Nula quando em aberto. Hoje vem nula na raw."
+
+      - name: id_frente
+        description: "Identificador da frente, para ligação com stg_camara__frentes_ids."
+        data_tests:
+          - not_null
+
+      - name: titulo_frente
+        description: "Título da frente."
+
+      - name: ingestion_date
+        description: "Data de ingestão do registro na camada raw."
+

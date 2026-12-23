@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: stg_camara__frentes_ids
+    description: "Staging do detalhe das frentes parlamentares (raw frentes__ids), deduplicado por id (mantém o registro com ingestion_date mais recente), com o struct coordenador achatado em colunas."
+    columns:
+      - name: id
+        description: "Identificador da frente na API da Câmara."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: uri
+        description: "URI da frente na API da Câmara."
+
+      - name: titulo
+        description: "Título da frente."
+
+      - name: id_legislatura
+        description: "Legislatura a que o registro se refere."
+
+      - name: telefone
+        description: "Telefone de contato da frente."
+
+      - name: email
+        description: "E-mail de contato da frente."
+
+      - name: keywords
+        description: "Palavras-chave da frente. Hoje vem nula na raw."
+
+      - name: id_situacao
+        description: "Identificador da situação da frente. Hoje vem nula na raw."
+
+      - name: situacao
+        description: "Situação da frente."
+
+      - name: url_website
+        description: "URL do site da frente. Hoje vem nula na raw."
+
+      - name: url_documento
+        description: "URL do documento de registro da frente."
+
+      - name: coordenador_id
+        description: "Identificador do coordenador da frente (coordenador.id)."
+
+      - name: coordenador_uri
+        description: "URI do coordenador da frente na API da Câmara (coordenador.uri)."
+
+      - name: coordenador_nome
+        description: "Nome do coordenador da frente (coordenador.nome)."
+
+      - name: coordenador_sigla_partido
+        description: "Sigla do partido do coordenador da frente (coordenador.siglaPartido)."
+
+      - name: coordenador_uri_partido
+        description: "URI do partido do coordenador da frente (coordenador.uriPartido)."
+
+      - name: coordenador_sigla_uf
+        description: "UF do coordenador da frente (coordenador.siglaUf)."
+
+      - name: coordenador_id_legislatura
+        description: "Legislatura do coordenador da frente (coordenador.idLegislatura)."
+
+      - name: coordenador_url_foto
+        description: "URL da foto do coordenador da frente (coordenador.urlFoto)."
+
+      - name: coordenador_email
+        description: "E-mail do coordenador da frente (coordenador.email)."
+
+      - name: ingestion_date
+        description: "Data de ingestão do registro na camada raw."
+

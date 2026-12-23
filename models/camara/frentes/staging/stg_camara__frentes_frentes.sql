@@ -1,0 +1,35 @@
+with
+    source as (
+        select *
+        from {{ source('frentes', 'frentes__frentes') }}
+    )
+
+    , ranked_source as (
+        select
+            *
+            , row_number() over (
+                partition by id
+                order by ingestion_date desc
+            ) as row_num
+        from source
+    )
+
+    , dedup_source as (
+        select *
+        from ranked_source
+        where row_num = 1
+    )
+
+    , stg_camara__frentes_frentes as (
+        select
+            cast(id as bigint) as id
+            , cast(uri as varchar) as uri
+            , cast(titulo as varchar) as titulo
+            , cast(idlegislatura as bigint) as id_legislatura
+            , ingestion_date
+        from dedup_source
+    )
+
+select *
+from stg_camara__frentes_frentes
+
