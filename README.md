@@ -98,6 +98,18 @@ dbt run-operation create_raw_tables --args '{select: votacoes__votacoes}'   # on
 
 ---
 
+## 🪫 Reading a sample outside prod
+
+Every target reads the prod raw, which keeps one almost complete snapshot per week. Outside prod, staging reads only the partitions of the last `raw_sample_days` days (14 by default, macro `raw_sample_filter`), so dev and CI tables do not hold the whole history. To read everything:
+
+```bash
+dbt build --select stg_camara__<subject>_<name> --vars '{raw_sample_days: 0}'
+```
+
+If the ingestion stops for longer than that window, the dev tables come out empty. A push to `develop` builds only what changed since the last successful deploy; `main` and the weekly schedule build everything.
+
+---
+
 ## 🔁 CI on pull requests
 
 Pull requests to `develop` run the `build` job, which builds only what changed:

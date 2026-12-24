@@ -2,6 +2,7 @@ with
     source as (
         select *
         from {{ source('grupos', 'grupos__historico') }}
+        {{ raw_sample_filter() }}
     )
 
     , ranked_source as (

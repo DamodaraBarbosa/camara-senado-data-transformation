@@ -2,6 +2,7 @@ with
     source as (
         select *
         from {{ source('votacoes', 'votacoes__votos') }}
+        {{ raw_sample_filter() }}
     )
 
     , ranked_source as (

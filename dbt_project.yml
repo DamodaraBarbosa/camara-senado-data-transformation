@@ -28,6 +28,8 @@ clean-targets:         # directories to be removed by `dbt clean`
 
 vars:
   raw_start_date: "2026-07-01"
+  # Outside prod, staging reads only the raw partitions of the last N days (0 reads everything)
+  raw_sample_days: 14
 
 # Configuring models
 # Full documentation: https://docs.getdbt.com/docs/configuring-models

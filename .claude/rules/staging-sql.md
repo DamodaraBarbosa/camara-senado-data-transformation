@@ -22,6 +22,7 @@ with
     source as (
         select *
         from {{ source('partidos', 'partidos__membros') }}
+        {{ raw_sample_filter() }}
     )
 
     , ranked_source as (
@@ -55,6 +56,7 @@ select *
 from stg_camara__partidos_membros
 ```
 
+- `source` ends with `{{ raw_sample_filter() }}`, or `{{ raw_sample_filter('and') }}` after an existing `where`: outside prod only recent partitions are read.
 - Dedup keeps the record with the latest `ingestion_date`. Extra CTEs (unpacking JSON, picking the latest snapshot) go before `ranked_source`.
 
 ## Final CTE

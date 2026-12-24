@@ -2,6 +2,7 @@ with
     source as (
         select *
         from {{ source('deputados', 'deputados__profissoes') }}
+        {{ raw_sample_filter() }}
     )
 
     , ranked_source as (

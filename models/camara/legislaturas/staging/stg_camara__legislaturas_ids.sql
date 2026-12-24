@@ -2,6 +2,7 @@ with
     source as (
         select *
         from {{ source('legislaturas', 'legislaturas__ids') }}
+        {{ raw_sample_filter() }}
     )
 
     , ranked_source as (

@@ -2,6 +2,7 @@ with
     source as (
         select *
         from {{ source('blocos', 'blocos__blocos') }}
+        {{ raw_sample_filter() }}
     )
 
     , ranked_source as (

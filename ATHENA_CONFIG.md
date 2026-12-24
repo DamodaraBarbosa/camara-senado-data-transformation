@@ -15,7 +15,7 @@
 export DBT_DEFAULT_TARGET=dev
 export DEV_BUCKET=dataplatform-camara-dev-db
 export DEV_REGION=us-east-1
-export DEV_WORKGROUP=primary
+export DEV_WORKGROUP=dataplatform-dbt-dev
 export PROD_BUCKET=dataplatform-camara-prod-db
 export PROD_REGION=us-east-1
 export PROD_WORKGROUP=primary

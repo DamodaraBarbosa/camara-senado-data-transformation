@@ -2,6 +2,7 @@ with
     source as (
         select *
         from {{ source('orgaos', 'orgaos__votacoes') }}
+        {{ raw_sample_filter() }}
     )
 
     , ranked_source as (

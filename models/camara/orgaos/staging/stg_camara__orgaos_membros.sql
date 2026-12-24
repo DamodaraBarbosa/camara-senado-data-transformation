@@ -2,6 +2,7 @@ with
     source as (
         select *
         from {{ source('orgaos', 'orgaos__membros') }}
+        {{ raw_sample_filter() }}
     )
 
     /*
