@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: stg_camara__frentes_membros
+    description: "Staging model for parliamentary front members (raw frentes__membros), deduplicated by member, front and title code (keeps the record with the latest ingestion_date)."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_deputado"
+            - "id_frente"
+            - "cod_titulo"
+            - "case when id_deputado is null then nome end"
+    columns:
+      - name: id_deputado
+        description: "Member identifier. Null for some coordinators."
+
+      - name: uri
+        description: "Member URI in the Chamber API."
+
+      - name: nome
+        description: "Member name."
+        data_tests:
+          - not_null
+
+      - name: sigla_partido
+        description: "Member party acronym. Currently null in raw."
+
+      - name: uri_partido
+        description: "Member party URI."
+
+      - name: sigla_uf
+        description: "Member state."
+
+      - name: id_legislatura
+        description: "Legislature the record refers to."
+
+      - name: url_foto
+        description: "Member photo URL."
+
+      - name: cod_titulo
+        description: "Title code in the front."
+
+      - name: titulo
+        description: "Member title in the front, for example Coordenador or Membro."
+
+      - name: data_inicio
+        description: "Start date. Null when missing or invalid. Currently null in raw."
+
+      - name: data_fim
+        description: "End date. Null while open. Currently null in raw."
+
+      - name: id_frente
+        description: "Front identifier, to join with stg_camara__frentes_ids."
+        data_tests:
+          - not_null
+
+      - name: titulo_frente
+        description: "Front title."
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."

@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: stg_camara__orgaos_eventos
+    description: "Staging model for the events held by each body (raw orgaos__eventos), deduplicated by event and body (keeps the record with the latest ingestion_date), with the localCamara struct flattened into columns."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_evento"
+            - "id_orgao"
+    columns:
+      - name: id_evento
+        description: "Event identifier in the Chamber API."
+        data_tests:
+          - not_null
+
+      - name: uri
+        description: "Event URI in the Chamber API."
+
+      - name: data_hora_inicio
+        description: "Date and time the event started."
+
+      - name: data_hora_fim
+        description: "Date and time the event ended. Null when missing."
+
+      - name: situacao
+        description: "Event status."
+
+      - name: descricao_tipo
+        description: "Event type description."
+
+      - name: descricao
+        description: "Event description."
+
+      - name: local_externo
+        description: "Event venue when outside the Chamber."
+
+      - name: url_documento_pauta
+        description: "URL of the event agenda document."
+
+      - name: local_camara_nome
+        description: "Venue name in the Chamber (localCamara.nome)."
+
+      - name: local_camara_predio
+        description: "Venue building in the Chamber (localCamara.predio). Currently null in raw."
+
+      - name: local_camara_sala
+        description: "Venue room in the Chamber (localCamara.sala). Currently null in raw."
+
+      - name: local_camara_andar
+        description: "Venue floor in the Chamber (localCamara.andar). Currently null in raw."
+
+      - name: id_orgao
+        description: "Body identifier."
+        data_tests:
+          - not_null
+
+      - name: uri_orgao
+        description: "Body URI in the Chamber API."
+
+      - name: sigla_orgao
+        description: "Body acronym."
+
+      - name: id_legislatura
+        description: "Legislature the record refers to."
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."

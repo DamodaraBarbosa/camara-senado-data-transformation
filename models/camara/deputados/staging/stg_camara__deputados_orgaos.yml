@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: stg_camara__deputados_orgaos
+    description: "Staging model for the bodies each deputy takes part in (raw deputados__orgaos), deduplicated by deputy, body, title code and start date (keeps the record with the latest ingestion_date)."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_deputado"
+            - "id_orgao"
+            - "cod_titulo"
+            - "data_inicio"
+    columns:
+      - name: id_orgao
+        description: "Body identifier."
+        data_tests:
+          - not_null
+
+      - name: uri_orgao
+        description: "Body URI in the Chamber API."
+
+      - name: sigla_orgao
+        description: "Body acronym."
+
+      - name: nome_orgao
+        description: "Body name."
+
+      - name: nome_publicacao
+        description: "Body publication name."
+
+      - name: titulo
+        description: "Deputy title in the body, for example Titular or Suplente."
+
+      - name: cod_titulo
+        description: "Title code in the body."
+
+      - name: data_inicio
+        description: "Start date in the body. Null when missing or invalid."
+
+      - name: data_fim
+        description: "End date in the body. Null while open."
+
+      - name: id_deputado
+        description: "Identifier of the queried deputy, to join with stg_camara__deputados_ids."
+        data_tests:
+          - not_null
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."

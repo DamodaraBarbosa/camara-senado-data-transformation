@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: stg_camara__partidos_membros
+    description: "Staging model for the members of the Chamber parties (raw partidos__membros), deduplicated by member and party (keeps the record with the latest ingestion_date)."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_deputado"
+            - "id_partido"
+    columns:
+      - name: id_deputado
+        description: "Member identifier."
+        data_tests:
+          - not_null
+
+      - name: uri
+        description: "Member URI in the Chamber API."
+
+      - name: nome
+        description: "Member name."
+
+      - name: sigla_partido
+        description: "Member party acronym."
+
+      - name: uri_partido
+        description: "Member party URI."
+
+      - name: sigla_uf
+        description: "Member state."
+
+      - name: id_legislatura
+        description: "Member legislature. Currently null in raw."
+
+      - name: url_foto
+        description: "Member photo URL."
+
+      - name: email
+        description: "Member e-mail."
+
+      - name: id_partido
+        description: "Party identifier, to join with stg_camara__partidos_ids."
+        data_tests:
+          - not_null
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."

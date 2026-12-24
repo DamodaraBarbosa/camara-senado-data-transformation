@@ -1,0 +1,104 @@
+version: 2
+
+models:
+  - name: stg_camara__deputados_despesas
+    description: "Staging model for parliamentary quota expenses (raw deputados__despesas). There is no stable key (reversals repeat the document), so each competence year and legislature comes from the latest file that contains it; history is preserved when ingestion moves to the next legislature."
+    columns:
+      - name: id_deputado
+        description: "Deputy identifier, to join with stg_camara__deputados_ids. Null for leadership expenses."
+
+      - name: nome_parlamentar
+        description: "Name of the member or leadership that incurred the expense."
+
+      - name: ano
+        description: "Competence year of the expense."
+        data_tests:
+          - not_null
+
+      - name: mes
+        description: "Competence month of the expense."
+        data_tests:
+          - not_null
+
+      - name: tipo_despesa
+        description: "Expense type."
+
+      - name: cod_documento
+        description: "Document code. Not unique: reversals repeat the code and some come as zero."
+
+      - name: tipo_documento
+        description: "Fiscal document type."
+
+      - name: cod_tipo_documento
+        description: "Fiscal document type code."
+
+      - name: data_documento
+        description: "Document issue date. Null when missing or invalid."
+
+      - name: num_documento
+        description: "Document number."
+
+      - name: valor_documento
+        description: "Document amount. Negative for reversals."
+
+      - name: valor_glosa
+        description: "Disallowed amount."
+
+      - name: valor_liquido
+        description: "Net expense amount. Negative for reversals."
+        data_tests:
+          - not_null
+
+      - name: nome_fornecedor
+        description: "Supplier name."
+
+      - name: cnpj_cpf_fornecedor
+        description: "Supplier CNPJ or CPF, digits only."
+
+      - name: cnpj_cpf_fornecedor_formatado
+        description: "Supplier CNPJ or CPF as formatted at the source."
+
+      - name: cod_lote
+        description: "Batch code."
+
+      - name: parcela
+        description: "Installment number."
+
+      - name: url_documento
+        description: "URL of the scanned document."
+
+      - name: cod_sub_cota
+        description: "Sub-quota code."
+
+      - name: cod_especificacao_sub_cota
+        description: "Sub-quota specification code."
+
+      - name: sigla_uf
+        description: "Member state."
+
+      - name: sigla_partido
+        description: "Member party acronym."
+
+      - name: ano_inicio_legislatura
+        description: "Start year of the legislature (e.g. 2019, 2023). Comes from the raw field idLegislatura, which despite its name is not the identifier."
+
+      - name: id_legislatura
+        description: "Legislature identifier (number) (e.g. 56, 57), to join with stg_camara__legislaturas_ids. Comes from codLegislatura in raw."
+
+      - name: passageiro
+        description: "Passenger name, for ticket expenses."
+
+      - name: trecho
+        description: "Trip leg, for ticket expenses."
+
+      - name: num_ressarcimento
+        description: "Reimbursement number."
+
+      - name: data_pagamento_restituicao
+        description: "Refund payment date."
+
+      - name: valor_restituicao
+        description: "Refunded amount."
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."

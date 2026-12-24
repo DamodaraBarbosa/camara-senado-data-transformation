@@ -1,0 +1,47 @@
+version: 2
+
+sources:
+  - name: blocos
+    schema: "dataplatform-camara-prod-db-raw"
+    tables:
+      - name: blocos__blocos
+        description: "Parliamentary blocs of the Chamber of Deputies (id, name, legislature and whether it is a federation)."
+        columns:
+          - name: "id"
+            data_type: "string"
+          - name: "uri"
+            data_type: "string"
+          - name: "nome"
+            data_type: "string"
+          - name: "idLegislatura"
+            data_type: "bigint"
+          - name: "federacao"
+            data_type: "boolean"
+
+      - name: blocos__ids
+        description: "Identifiers and basic data of the parliamentary blocs, base listing for the details."
+        columns:
+          - name: "id"
+            data_type: "string"
+          - name: "uri"
+            data_type: "string"
+          - name: "nome"
+            data_type: "string"
+          - name: "idLegislatura"
+            data_type: "string"
+          - name: "federacao"
+            data_type: "boolean"
+
+      - name: blocos__partidos
+        description: "Parties that make up each parliamentary bloc."
+        columns:
+          - name: "id"
+            data_type: "bigint"
+          - name: "sigla"
+            data_type: "string"
+          - name: "nome"
+            data_type: "string"
+          - name: "uri"
+            data_type: "string"
+          - name: "idBloco"
+            data_type: "string"

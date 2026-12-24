@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: stg_camara__deputados_historico
+    description: "Staging model for the status history of deputies (raw deputados__historico), deduplicated by deputy and status date (keeps the record with the latest ingestion_date). Raw has no data yet: key and types follow the API documentation and must be revalidated."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_deputado"
+            - "data_hora"
+    columns:
+      - name: id_deputado_registro
+        description: "Member identifier reported in the record itself (raw field id). The key uses id_deputado."
+
+      - name: uri
+        description: "Member URI in the Chamber API."
+
+      - name: nome
+        description: "Member name."
+
+      - name: nome_eleitoral
+        description: "Member electoral name."
+
+      - name: sigla_partido
+        description: "Member party acronym."
+
+      - name: sigla_uf
+        description: "Member state."
+
+      - name: id_legislatura
+        description: "Legislature the record refers to."
+
+      - name: url_foto
+        description: "Member photo URL."
+
+      - name: email
+        description: "Member e-mail."
+
+      - name: data_hora
+        description: "Date and time of the status."
+
+      - name: situacao
+        description: "Mandate status."
+
+      - name: condicao_eleitoral
+        description: "Electoral condition, for example Titular or Suplente."
+
+      - name: descricao_status
+        description: "Status description."
+
+      - name: id_deputado
+        description: "Identifier of the queried deputy, to join with stg_camara__deputados_ids."
+        data_tests:
+          - not_null
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."

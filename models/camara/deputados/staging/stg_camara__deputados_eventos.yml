@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: stg_camara__deputados_eventos
+    description: "Staging model for the events each deputy took part in (raw deputados__eventos), deduplicated by event and deputy (keeps the record with the latest ingestion_date). Raw has no data yet: key and types follow the API documentation and must be revalidated."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_evento"
+            - "id_deputado"
+    columns:
+      - name: id_evento
+        description: "Event identifier in the Chamber API."
+        data_tests:
+          - not_null
+
+      - name: uri
+        description: "Event URI in the Chamber API."
+
+      - name: data_hora_inicio
+        description: "Date and time the event started."
+
+      - name: data_hora_fim
+        description: "Date and time the event ended. Null when missing."
+
+      - name: situacao
+        description: "Event status."
+
+      - name: descricao_tipo
+        description: "Event type description."
+
+      - name: descricao
+        description: "Event description."
+
+      - name: local_externo
+        description: "Event venue when outside the Chamber."
+
+      - name: orgaos
+        description: "Bodies responsible for the event, as JSON text."
+
+      - name: local_camara
+        description: "Event venue in the Chamber."
+
+      - name: url_registro
+        description: "URL of the event video recording."
+
+      - name: id_deputado
+        description: "Identifier of the queried deputy, to join with stg_camara__deputados_ids."
+        data_tests:
+          - not_null
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."

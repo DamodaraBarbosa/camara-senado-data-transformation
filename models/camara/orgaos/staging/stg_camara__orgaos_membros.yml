@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: stg_camara__orgaos_membros
+    description: "Staging model for Chamber body members (raw orgaos__membros), deduplicated by member, body, title and start date (keeps the record with the latest ingestion_date)."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_deputado"
+            - "id_orgao"
+            - "titulo"
+            - "data_inicio"
+    columns:
+      - name: id_deputado
+        description: "Member identifier in the Chamber API."
+        data_tests:
+          - not_null
+
+      - name: uri
+        description: "Member URI in the Chamber API."
+
+      - name: nome
+        description: "Member name."
+
+      - name: sigla_partido
+        description: "Member party acronym."
+
+      - name: sigla_uf
+        description: "Member state."
+
+      - name: titulo
+        description: "Member title in the body, for example Titular or Suplente."
+        data_tests:
+          - not_null
+
+      - name: data_inicio
+        description: "Start date in the body. Null when missing or invalid."
+
+      - name: data_fim
+        description: "End date in the body. Null while open."
+
+      - name: id_orgao
+        description: "Body identifier."
+        data_tests:
+          - not_null
+
+      - name: id_legislatura
+        description: "Legislature the record refers to."
+
+      - name: uri_orgao
+        description: "Body URI in the Chamber API."
+
+      - name: sigla_orgao
+        description: "Body acronym."
+
+      - name: nome_orgao
+        description: "Body name."
+
+      - name: nome_publicacao_orgao
+        description: "Body publication name."
+
+      - name: cod_titulo
+        description: "Position title code. Currently null in raw."
+
+      - name: uri_partido
+        description: "Member party URI. Currently null in raw."
+
+      - name: url_foto
+        description: "Member photo URL. Currently null in raw."
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."

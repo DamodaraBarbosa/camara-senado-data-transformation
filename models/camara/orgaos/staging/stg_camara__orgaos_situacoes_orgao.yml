@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: stg_camara__orgaos_situacoes_orgao
+    description: "Staging model for the possible statuses of a body (raw orgaos__situacoes_orgao), deduplicated by cod (keeps the record with the latest ingestion_date), with the payload JSON expanded into one row per code."
+    columns:
+      - name: cod
+        description: "Status code."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: sigla
+        description: "Status acronym. Empty in the raw samples."
+
+      - name: nome
+        description: "Status name."
+
+      - name: descricao
+        description: "Status description. Empty in the raw samples."
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."

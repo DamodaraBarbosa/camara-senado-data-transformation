@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: stg_camara__blocos_blocos
+    description: "Staging model for the list of parliamentary blocs of the Chamber (raw blocos__blocos), deduplicated by id_bloco (keeps the record with the latest ingestion_date)."
+    columns:
+      - name: id_bloco
+        description: "Bloc identifier in the Chamber API."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: uri
+        description: "Bloc URI in the Chamber API."
+
+      - name: nome
+        description: "Bloc name."
+
+      - name: id_legislatura
+        description: "Legislature the record refers to."
+
+      - name: federacao
+        description: "Whether the bloc is a party federation."
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."

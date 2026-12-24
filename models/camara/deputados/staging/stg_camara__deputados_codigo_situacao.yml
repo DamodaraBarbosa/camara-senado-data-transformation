@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: stg_camara__deputados_codigo_situacao
+    description: "Staging model for the status codes of deputy mandates (raw deputados__codigo_situacao), deduplicated by sigla (cod is empty in raw) (keeps the record with the latest ingestion_date)."
+    columns:
+      - name: cod
+        description: "Status code. Currently empty in raw: use sigla."
+
+      - name: sigla
+        description: "Status acronym."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: nome
+        description: "Status name."
+
+      - name: descricao
+        description: "Status description. Currently empty in raw."
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."

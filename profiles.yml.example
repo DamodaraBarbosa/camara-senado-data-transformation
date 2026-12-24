@@ -6,7 +6,7 @@
 # 3. Run dbt: dbt debug
 #
 # NOTE: profiles.yml is gitignored - keep your real configuration there only locally
-# <BUCKET> segue o padrão dataplatform-camara-<env>-db (ex.: DEV_BUCKET=dataplatform-camara-dev-db)
+# <BUCKET> follows the pattern dataplatform-camara-<env>-db (e.g. DEV_BUCKET=dataplatform-camara-dev-db)
 
 camara-senado-data-transformation:
   target: "{{ env_var('DBT_DEFAULT_TARGET', 'dev') }}"
@@ -18,7 +18,7 @@ camara-senado-data-transformation:
       schema: "{{ env_var('DEV_BUCKET') }}-staging"
       s3_staging_dir: "s3://{{ env_var('DEV_BUCKET') }}/athena-results/"
       s3_data_dir: "s3://{{ env_var('DEV_BUCKET') }}/dbt/"
-      work_group: "{{ env_var('DEV_WORKGROUP', 'primary') }}"
+      work_group: "{{ env_var('DEV_WORKGROUP', 'dataplatform-dbt-dev') }}"
       threads: 4
 
     prod:
@@ -29,4 +29,15 @@ camara-senado-data-transformation:
       s3_staging_dir: "s3://{{ env_var('PROD_BUCKET') }}/athena-results/"
       s3_data_dir: "s3://{{ env_var('PROD_BUCKET') }}/dbt/"
       work_group: "{{ env_var('PROD_WORKGROUP', 'primary') }}"
+      threads: 4
+
+    ci:
+      # Pull request builds: one throwaway database and S3 prefix per PR, removed by drop_ci_schema
+      type: athena
+      region_name: "{{ env_var('DEV_REGION', 'us-east-1') }}"
+      database: awsdatacatalog
+      schema: "{{ env_var('DEV_BUCKET') }}-ci-pr-{{ env_var('CI_PR_NUMBER') }}"
+      s3_staging_dir: "s3://{{ env_var('DEV_BUCKET') }}/athena-results/"
+      s3_data_dir: "s3://{{ env_var('DEV_BUCKET') }}/dbt/ci/pr-{{ env_var('CI_PR_NUMBER') }}/"
+      work_group: "{{ env_var('DEV_WORKGROUP', 'dataplatform-dbt-dev') }}"
       threads: 4

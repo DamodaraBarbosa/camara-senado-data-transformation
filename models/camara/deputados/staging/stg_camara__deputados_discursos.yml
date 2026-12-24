@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_camara__deputados_discursos
+    description: "Staging model for the deputies' speeches (raw deputados__discursos), deduplicated by deputy, start and speech type (keeps the record with the latest ingestion_date). Raw has no data yet: key and types follow the API documentation and must be revalidated."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_deputado"
+            - "data_hora_inicio"
+            - "tipo_discurso"
+    columns:
+      - name: data_hora_inicio
+        description: "Date and time the speech started."
+
+      - name: data_hora_fim
+        description: "Date and time the speech ended. Null when missing."
+
+      - name: fase_evento
+        description: "Event phase in which the speech took place."
+
+      - name: keywords
+        description: "Speech keywords."
+
+      - name: sumario
+        description: "Speech summary."
+
+      - name: tipo_discurso
+        description: "Speech type."
+
+      - name: transcricao
+        description: "Speech transcript."
+
+      - name: uri_evento
+        description: "Event URI in the Chamber API."
+
+      - name: url_audio
+        description: "Audio URL."
+
+      - name: url_texto
+        description: "Text URL."
+
+      - name: url_video
+        description: "Video URL."
+
+      - name: id_deputado
+        description: "Identifier of the queried deputy, to join with stg_camara__deputados_ids."
+        data_tests:
+          - not_null
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."

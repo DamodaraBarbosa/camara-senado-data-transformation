@@ -1,0 +1,121 @@
+version: 2
+
+models:
+  - name: stg_camara__eventos_pauta
+    description: "Staging model for event agenda items (raw eventos__pauta). Keeps the agenda from the latest ingestion_date of each event, deduplicated by order, vote and related proposition, with the proposition and rapporteur structs flattened into columns. An item with several votes produces several rows."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_evento"
+            - "ordem"
+            - "uri_votacao"
+            - "id_proposicao_relacionada"
+    columns:
+      - name: ordem
+        description: "Item order in the agenda."
+        data_tests:
+          - not_null
+
+      - name: topico
+        description: "Agenda topic under which the item appears."
+
+      - name: regime
+        description: "Processing regime of the item."
+
+      - name: cod_regime
+        description: "Processing regime code."
+
+      - name: titulo
+        description: "Agenda item title."
+
+      - name: id_proposicao
+        description: "Proposition identifier (proposicao_.id)."
+
+      - name: proposicao_uri
+        description: "Proposition URI in the Chamber API (proposicao_.uri)."
+
+      - name: proposicao_sigla_tipo
+        description: "Proposition type acronym (proposicao_.siglaTipo)."
+
+      - name: proposicao_cod_tipo
+        description: "Proposition type code (proposicao_.codTipo)."
+
+      - name: proposicao_numero
+        description: "Proposition number (proposicao_.numero)."
+
+      - name: proposicao_ano
+        description: "Proposition year (proposicao_.ano)."
+
+      - name: proposicao_ementa
+        description: "Proposition summary (proposicao_.ementa)."
+
+      - name: proposicao_data_hora_apresentacao
+        description: "Date and time the proposition was submitted (proposicao_.dataApresentacao)."
+
+      - name: id_relator
+        description: "Rapporteur identifier (relator.id)."
+
+      - name: relator_uri
+        description: "Rapporteur URI in the Chamber API (relator.uri)."
+
+      - name: relator_nome
+        description: "Rapporteur name (relator.nome)."
+
+      - name: relator_sigla_partido
+        description: "Rapporteur party acronym (relator.siglaPartido)."
+
+      - name: relator_uri_partido
+        description: "Rapporteur party URI (relator.uriPartido)."
+
+      - name: relator_sigla_uf
+        description: "Rapporteur state (relator.siglaUf)."
+
+      - name: id_legislatura_relator
+        description: "Rapporteur legislature (relator.idLegislatura)."
+
+      - name: relator_url_foto
+        description: "Rapporteur photo URL (relator.urlFoto)."
+
+      - name: relator_email
+        description: "Rapporteur e-mail (relator.email)."
+
+      - name: texto_parecer
+        description: "Opinion text."
+
+      - name: id_proposicao_relacionada
+        description: "Related proposition identifier (proposicaoRelacionada_.id)."
+
+      - name: proposicao_relacionada_uri
+        description: "Related proposition URI in the Chamber API (proposicaoRelacionada_.uri)."
+
+      - name: proposicao_relacionada_sigla_tipo
+        description: "Related proposition type acronym (proposicaoRelacionada_.siglaTipo)."
+
+      - name: proposicao_relacionada_cod_tipo
+        description: "Related proposition type code (proposicaoRelacionada_.codTipo)."
+
+      - name: proposicao_relacionada_numero
+        description: "Related proposition number (proposicaoRelacionada_.numero)."
+
+      - name: proposicao_relacionada_ano
+        description: "Related proposition year (proposicaoRelacionada_.ano)."
+
+      - name: proposicao_relacionada_ementa
+        description: "Related proposition summary (proposicaoRelacionada_.ementa)."
+
+      - name: proposicao_relacionada_data_hora_apresentacao
+        description: "Date and time the related proposition was submitted (proposicaoRelacionada_.dataApresentacao). Currently null in raw."
+
+      - name: uri_votacao
+        description: "URI of the item vote. Null when there was no vote."
+
+      - name: situacao_item
+        description: "Item status in the agenda."
+
+      - name: id_evento
+        description: "Event identifier."
+        data_tests:
+          - not_null
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."

@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: stg_camara__proposicoes_sigla_tipo
+    description: "Staging model for proposition type acronyms (raw proposicoes__sigla_tipo), deduplicated by cod (keeps the record with the latest ingestion_date)."
+    columns:
+      - name: cod
+        description: "Proposition type code."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: sigla
+        description: "Proposition type acronym."
+
+      - name: nome
+        description: "Proposition type name."
+
+      - name: descricao
+        description: "Proposition type description."
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."

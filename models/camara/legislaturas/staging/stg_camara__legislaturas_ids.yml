@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: stg_camara__legislaturas_ids
+    description: "Staging model for the Chamber legislature details (raw legislaturas__ids), deduplicated by id_legislatura (keeps the record with the latest ingestion_date)."
+    columns:
+      - name: id_legislatura
+        description: "Legislature identifier in the Chamber API."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: uri
+        description: "Legislature URI in the Chamber API."
+
+      - name: data_inicio
+        description: "Start date. Null when missing or invalid."
+
+      - name: data_fim
+        description: "End date. Null while open."
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."

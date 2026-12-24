@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: stg_camara__orgaos_votacoes
+    description: "Staging model for the votes held in each body (raw orgaos__votacoes), deduplicated by id_votacao (keeps the record with the latest ingestion_date), with the ultimaApresentacaoProposicao struct flattened into columns."
+    columns:
+      - name: id_votacao
+        description: "Vote identifier in the Chamber API."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: uri
+        description: "Vote URI in the Chamber API."
+
+      - name: data
+        description: "Vote date."
+
+      - name: data_hora_registro
+        description: "Date and time the vote was registered."
+
+      - name: id_orgao
+        description: "Body identifier."
+        data_tests:
+          - not_null
+
+      - name: uri_orgao
+        description: "Body URI in the Chamber API."
+
+      - name: sigla_orgao
+        description: "Body acronym."
+
+      - name: id_evento
+        description: "Event identifier."
+
+      - name: uri_evento
+        description: "Event URI in the Chamber API."
+
+      - name: aprovacao
+        description: "Approval flag reported by the API (1 for approved, 0 for rejected). Null when not reported."
+
+      - name: descricao
+        description: "Vote description."
+
+      - name: votos_sim
+        description: "Total yes votes."
+
+      - name: votos_nao
+        description: "Total no votes."
+
+      - name: votos_outros
+        description: "Total of other votes."
+
+      - name: data_hora_ultima_abertura_votacao
+        description: "Date and time voting was last opened."
+
+      - name: desc_ultima_abertura_votacao
+        description: "Description of the last voting opening."
+
+      - name: ultima_apresentacao_proposicao_data_hora_registro
+        description: "Date and time the last proposition submission was registered (ultimaApresentacaoProposicao.dataHoraRegistro)."
+
+      - name: ultima_apresentacao_proposicao_descricao
+        description: "Description of the last proposition submission (ultimaApresentacaoProposicao.descricao)."
+
+      - name: ultima_apresentacao_proposicao_uri_proposicao_citada
+        description: "URI of the proposition cited in the last submission (ultimaApresentacaoProposicao.uriProposicaoCitada)."
+
+      - name: id_legislatura
+        description: "Legislature the record refers to."
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."

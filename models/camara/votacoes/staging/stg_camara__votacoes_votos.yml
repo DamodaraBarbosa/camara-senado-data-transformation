@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: stg_camara__votacoes_votos
+    description: "Staging model for individual deputy votes (raw votacoes__votos), deduplicated by vote and deputy (keeps the record with the latest ingestion_date), with the deputado_ struct flattened into columns."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_votacao"
+            - "id_deputado"
+    columns:
+      - name: id_votacao
+        description: "Vote identifier, to join with stg_camara__votacoes_ids."
+        data_tests:
+          - not_null
+
+      - name: uri_votacao
+        description: "Vote URI in the Chamber API."
+
+      - name: tipo_voto
+        description: "Deputy vote, for example Sim."
+
+      - name: data_hora_registro_voto
+        description: "Date and time the vote was cast."
+
+      - name: id_deputado
+        description: "Deputy identifier (deputado_.id)."
+        data_tests:
+          - not_null
+
+      - name: deputado_uri
+        description: "Deputy URI in the Chamber API (deputado_.uri)."
+
+      - name: deputado_nome
+        description: "Deputy name (deputado_.nome)."
+
+      - name: deputado_sigla_partido
+        description: "Deputy party acronym (deputado_.siglaPartido)."
+
+      - name: deputado_uri_partido
+        description: "Deputy party URI (deputado_.uriPartido)."
+
+      - name: deputado_sigla_uf
+        description: "Deputy state (deputado_.siglaUf)."
+
+      - name: id_legislatura_deputado
+        description: "Deputy legislature (deputado_.idLegislatura)."
+
+      - name: deputado_url_foto
+        description: "Deputy photo URL (deputado_.urlFoto)."
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."

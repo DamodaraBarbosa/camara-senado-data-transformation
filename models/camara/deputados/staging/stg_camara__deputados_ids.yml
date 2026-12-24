@@ -1,0 +1,107 @@
+version: 2
+
+models:
+  - name: stg_camara__deputados_ids
+    description: "Staging model for the deputy details (raw deputados__ids), deduplicated by id_deputado (keeps the record with the latest ingestion_date), with the ultimoStatus and gabinete structs flattened into columns."
+    columns:
+      - name: id_deputado
+        description: "Member identifier in the Chamber API."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: uri
+        description: "Member URI in the Chamber API."
+
+      - name: nome_civil
+        description: "Member civil name."
+
+      - name: id_deputado_ultimo_status
+        description: "Member identifier in the latest status (ultimoStatus.id)."
+
+      - name: ultimo_status_uri
+        description: "Member URI in the latest status in the Chamber API (ultimoStatus.uri)."
+
+      - name: ultimo_status_nome
+        description: "Member name in the latest status (ultimoStatus.nome)."
+
+      - name: ultimo_status_sigla_partido
+        description: "Member party acronym in the latest status (ultimoStatus.siglaPartido)."
+
+      - name: ultimo_status_uri_partido
+        description: "Member party URI in the latest status (ultimoStatus.uriPartido). Currently null in raw."
+
+      - name: ultimo_status_sigla_uf
+        description: "Member state in the latest status (ultimoStatus.siglaUf)."
+
+      - name: id_legislatura_ultimo_status
+        description: "Member legislature in the latest status (ultimoStatus.idLegislatura)."
+
+      - name: ultimo_status_url_foto
+        description: "Member photo URL in the latest status (ultimoStatus.urlFoto)."
+
+      - name: ultimo_status_email
+        description: "Member e-mail in the latest status (ultimoStatus.email). Currently null in raw."
+
+      - name: ultimo_status_data
+        description: "Date of the latest status (ultimoStatus.data)."
+
+      - name: ultimo_status_nome_eleitoral
+        description: "Member electoral name (ultimoStatus.nomeEleitoral)."
+
+      - name: gabinete_nome
+        description: "Office name (ultimoStatus.gabinete.nome)."
+
+      - name: gabinete_predio
+        description: "Office building (ultimoStatus.gabinete.predio)."
+
+      - name: gabinete_sala
+        description: "Office room (ultimoStatus.gabinete.sala)."
+
+      - name: gabinete_andar
+        description: "Office floor (ultimoStatus.gabinete.andar)."
+
+      - name: gabinete_telefone
+        description: "Office phone (ultimoStatus.gabinete.telefone)."
+
+      - name: gabinete_email
+        description: "Office e-mail (ultimoStatus.gabinete.email)."
+
+      - name: ultimo_status_situacao
+        description: "Mandate status, for example Exercício or Licença (ultimoStatus.situacao)."
+
+      - name: ultimo_status_condicao_eleitoral
+        description: "Electoral condition, for example Titular or Suplente (ultimoStatus.condicaoEleitoral)."
+
+      - name: ultimo_status_descricao_status
+        description: "Description of the latest status (ultimoStatus.descricaoStatus)."
+
+      - name: cpf
+        description: "Member CPF (Brazilian taxpayer id)."
+
+      - name: sexo
+        description: "Member sex."
+
+      - name: url_website
+        description: "Member website URL."
+
+      - name: rede_social
+        description: "Member social media, as JSON text."
+
+      - name: data_nascimento
+        description: "Birth date."
+
+      - name: data_falecimento
+        description: "Death date. Null when not applicable."
+
+      - name: uf_nascimento
+        description: "State of birth."
+
+      - name: municipio_nascimento
+        description: "City of birth."
+
+      - name: escolaridade
+        description: "Member education level."
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."

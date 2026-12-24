@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: stg_camara__deputados_mandatos_externos
+    description: "Staging model for offices held outside the Chamber (raw deputados__mandatos_externos), deduplicated by deputy, position, state, city and start year (keeps the record with the latest ingestion_date). Raw has no data yet: key and types follow the API documentation and must be revalidated."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_deputado"
+            - "cargo"
+            - "sigla_uf"
+            - "municipio"
+            - "ano_inicio"
+    columns:
+      - name: ano_inicio
+        description: "Term start year."
+
+      - name: ano_fim
+        description: "Term end year."
+
+      - name: cargo
+        description: "Position held."
+
+      - name: sigla_uf
+        description: "Term state."
+
+      - name: municipio
+        description: "Term city."
+
+      - name: sigla_partido_eleicao
+        description: "Acronym of the party under which the member was elected."
+
+      - name: id_deputado
+        description: "Identifier of the queried deputy, to join with stg_camara__deputados_ids."
+        data_tests:
+          - not_null
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."

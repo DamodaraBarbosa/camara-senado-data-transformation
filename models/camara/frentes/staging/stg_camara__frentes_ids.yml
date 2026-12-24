@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: stg_camara__frentes_ids
+    description: "Staging model for the parliamentary front details (raw frentes__ids), deduplicated by id_frente (keeps the record with the latest ingestion_date), with the coordenador struct flattened into columns."
+    columns:
+      - name: id_frente
+        description: "Front identifier in the Chamber API."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: uri
+        description: "Front URI in the Chamber API."
+
+      - name: titulo
+        description: "Front title."
+
+      - name: id_legislatura
+        description: "Legislature the record refers to."
+
+      - name: telefone
+        description: "Front contact phone."
+
+      - name: email
+        description: "Front contact e-mail."
+
+      - name: keywords
+        description: "Front keywords. Currently null in raw."
+
+      - name: id_situacao
+        description: "Front status identifier. Currently null in raw."
+
+      - name: situacao
+        description: "Front status."
+
+      - name: url_website
+        description: "Front website URL. Currently null in raw."
+
+      - name: url_documento
+        description: "URL of the front registration document."
+
+      - name: id_coordenador
+        description: "Front coordinator identifier (coordenador.id)."
+
+      - name: coordenador_uri
+        description: "Front coordinator URI in the Chamber API (coordenador.uri)."
+
+      - name: coordenador_nome
+        description: "Front coordinator name (coordenador.nome)."
+
+      - name: coordenador_sigla_partido
+        description: "Front coordinator party acronym (coordenador.siglaPartido)."
+
+      - name: coordenador_uri_partido
+        description: "Front coordinator party URI (coordenador.uriPartido)."
+
+      - name: coordenador_sigla_uf
+        description: "Front coordinator state (coordenador.siglaUf)."
+
+      - name: id_legislatura_coordenador
+        description: "Front coordinator legislature (coordenador.idLegislatura)."
+
+      - name: coordenador_url_foto
+        description: "Front coordinator photo URL (coordenador.urlFoto)."
+
+      - name: coordenador_email
+        description: "Front coordinator e-mail (coordenador.email)."
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."

@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_camara__deputados_ocupacoes
+    description: "Staging model for the occupations declared by deputies (raw deputados__ocupacoes). Keeps the list from the latest ingestion_date of each deputy, without repeated rows."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_deputado"
+            - "titulo"
+            - "entidade"
+            - "entidade_uf"
+            - "entidade_pais"
+            - "ano_inicio"
+            - "ano_fim"
+    columns:
+      - name: titulo
+        description: "Occupation title. Null when the deputy declared no occupation."
+
+      - name: entidade
+        description: "Organization where the occupation was held."
+
+      - name: entidade_uf
+        description: "Organization state."
+
+      - name: entidade_pais
+        description: "Organization country."
+
+      - name: ano_inicio
+        description: "Occupation start year."
+
+      - name: ano_fim
+        description: "Occupation end year."
+
+      - name: id_deputado
+        description: "Identifier of the queried deputy, to join with stg_camara__deputados_ids."
+        data_tests:
+          - not_null
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."

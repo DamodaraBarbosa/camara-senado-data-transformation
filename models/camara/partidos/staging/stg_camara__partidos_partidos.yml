@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: stg_camara__partidos_partidos
+    description: "Staging model for the list of Chamber parties (raw partidos__partidos), deduplicated by id_partido (keeps the record with the latest ingestion_date)."
+    columns:
+      - name: id_partido
+        description: "Party identifier in the Chamber API."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: sigla
+        description: "Party acronym."
+
+      - name: nome
+        description: "Party name."
+
+      - name: uri
+        description: "Party URI in the Chamber API."
+
+      - name: id_legislatura
+        description: "Legislature queried in the listing. Currently null in raw."
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."

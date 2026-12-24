@@ -5,12 +5,14 @@ on:
   push:
     branches: [develop, main]
   schedule:
-    # Semanal, com folga após a ingestão de prod (domingo 06:00 UTC); sem create_raw_tables
+    # Weekly, with slack after the prod ingestion (Sunday 06:00 UTC); no create_raw_tables
     - cron: "0 14 * * 0"
 
 permissions:
   id-token: write
   contents: read
+  # To find the last successful deploy of develop
+  actions: read
 
 env:
   DEV_BUCKET: dataplatform-camara-dev-db
@@ -46,21 +48,73 @@ jobs:
             "https://raw.githubusercontent.com/${{ github.repository_owner }}/camara-senado-data-ingestion/${INGESTION_BRANCH}/catalog/raw_tables.json"
           diff "$RUNNER_TEMP/upstream.json" catalog/raw_tables.json
 
-  # Gate de aprovação manual para prod. Fica em job separado porque `environment:` no job de
-  # deploy mudaria o `sub` do token OIDC e quebraria a trust policy da role (ref:refs/heads/main).
+  build:
+    # Slim CI: builds only what the pull request changed. Forks are left out:
+    # their code must not reach the AWS role.
+    if: >-
+      github.event_name == 'pull_request' && github.base_ref == 'develop'
+      && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    # The ci environment requires a reviewer and is the only subject the role trusts
+    environment: ci
+    concurrency:
+      group: dbt-ci-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    env:
+      DBT_DEFAULT_TARGET: ci
+      CI_PR_NUMBER: ${{ github.event.pull_request.number }}
+      BASE_DIR: ${{ github.workspace }}/.base
+      STATE_DIR: ${{ github.workspace }}/.base/target
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: cp profiles.yml.example profiles.yml
+      # HEAD is the merge commit of the pull request, so HEAD^1 is the exact base it was merged with
+      - name: Build the state of the base branch
+        run: |
+          git worktree add --detach "$BASE_DIR" HEAD^1
+          dbt parse --target dev --project-dir "$BASE_DIR" --profiles-dir "$PWD"
+      - name: List what changed
+        run: dbt ls --select state:modified+ --state "$STATE_DIR" --resource-type model test
+      - uses: aws-actions/configure-aws-credentials@v4
+        id: aws
+        with:
+          aws-region: us-east-1
+          role-to-assume: ${{ vars.AWS_ROLE_ARN_CI }}
+      # Unchanged parents are read from the dev tables (--defer)
+      - name: Build what changed
+        run: dbt build --select state:modified+ --defer --state "$STATE_DIR"
+      - name: Explain a failure caused by a new raw source
+        if: failure()
+        run: |
+          new_sources=$(dbt ls --quiet --resource-type source --select state:new --state "$STATE_DIR" || true)
+          if [ -n "$new_sources" ]; then
+            echo "::error::New raw sources are only created in prod on merge to main, so their models cannot be built yet: $(echo $new_sources)"
+          fi
+      - name: Drop the pull request schema
+        if: always() && steps.aws.outcome == 'success'
+        run: dbt run-operation drop_ci_schema
+
+  # Manual approval gate for prod. It is a separate job because `environment:` on the deploy
+  # job would change the OIDC token `sub` and break the role trust policy (ref:refs/heads/main).
   approve-prod:
     if: (github.event_name == 'push' || github.event_name == 'schedule') && github.ref_name == 'main'
     runs-on: ubuntu-latest
     environment: prod
     steps:
-      - run: echo "Deploy de prod aprovado"
+      - run: echo "Prod deploy approved"
 
   deploy:
     needs: [approve-prod]
-    # approve-prod é pulado fora da main (dev); só bloqueia se foi rejeitado ou falhou
+    # approve-prod is skipped outside main (dev); it only blocks when rejected or failed
     if: ${{ !cancelled() && needs.approve-prod.result != 'failure' && (github.event_name == 'push' || github.event_name == 'schedule') }}
     runs-on: ubuntu-latest
-    # Push e cron no mesmo ambiente não podem se sobrepor: create_raw_tables faz DROP/CREATE
+    # Push and cron on the same environment must not overlap: create_raw_tables runs DROP/CREATE
     concurrency:
       group: dbt-deploy-${{ github.ref_name == 'main' && 'prod' || 'dev' }}
       cancel-in-progress: false
@@ -68,6 +122,8 @@ jobs:
       DBT_DEFAULT_TARGET: ${{ github.ref_name == 'main' && 'prod' || 'dev' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -77,7 +133,23 @@ jobs:
           aws-region: us-east-1
           role-to-assume: ${{ github.ref_name == 'main' && vars.AWS_ROLE_ARN_PROD || vars.AWS_ROLE_ARN_DEV }}
       - run: cp profiles.yml.example profiles.yml
-      - name: Criar tabelas raw (apenas em merge)
-        if: github.event_name == 'push'
+      # Raw sources point at prod: only the main deploy recreates the catalog
+      - name: Criar tabelas raw (apenas em merge na main)
+        if: github.event_name == 'push' && github.ref_name == 'main'
         run: dbt run-operation create_raw_tables
-      - run: dbt build
+      # On develop only what changed is built. The base is the last successful deploy, not the
+      # previous commit: a queued run can be cancelled and a failed one must be retried.
+      # Without a base (first run, rewritten history) everything is built
+      - name: Build the state of the last deployed commit
+        if: github.event_name == 'push' && github.ref_name == 'develop'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha=$(gh run list --workflow ci.yml --branch develop --event push --status success \
+            --limit 1 --json headSha --jq '.[0].headSha // empty')
+          if [ -n "$sha" ] && git cat-file -e "$sha^{commit}"; then
+            git worktree add --detach "$RUNNER_TEMP/base" "$sha"
+            dbt parse --target dev --project-dir "$RUNNER_TEMP/base" --profiles-dir "$PWD"
+            echo "STATE_DIR=$RUNNER_TEMP/base/target" >> "$GITHUB_ENV"
+          fi
+      - run: dbt build ${STATE_DIR:+--select state:modified+ --defer --state "$STATE_DIR"}

@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_camara__votacoes_orientacoes
+    description: "Staging model for caucus voting guidance (raw votacoes__orientacoes), deduplicated by vote and caucus (keeps the record with the latest ingestion_date)."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_votacao"
+            - "sigla_bancada"
+    columns:
+      - name: id_votacao
+        description: "Vote identifier, to join with stg_camara__votacoes_ids."
+        data_tests:
+          - not_null
+
+      - name: uri_votacao
+        description: "Vote URI in the Chamber API."
+
+      - name: sigla_orgao
+        description: "Body acronym."
+
+      - name: descricao
+        description: "Vote description."
+
+      - name: sigla_bancada
+        description: "Caucus acronym or name."
+        data_tests:
+          - not_null
+
+      - name: uri_bancada
+        description: "Caucus URI. Null for some records."
+
+      - name: orientacao
+        description: "Caucus voting guidance, for example Sim. Null when not reported."
+
+      - name: cod_tipo_lideranca
+        description: "Leadership type code. Currently null in raw."
+
+      - name: uri_partido
+        description: "Caucus party URI. Currently null in raw."
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."

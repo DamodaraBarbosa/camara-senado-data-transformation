@@ -1,10 +1,30 @@
+/*
+Author: Damodara Barbosa
+Date: 2026-12-23
+
+Why source columns have data_type:
+The raw tables are external tables (JSON/NDJSON on S3) and Glue/Athena does
+not infer the schema on its own. This macro reads each column's name and
+data_type (models/camara/<group>/staging/<group>.yml) to generate the CREATE
+EXTERNAL TABLE statement; without an explicit type the DDL cannot be built and
+the macro fails. The types also pin the raw contract for the stg_* models,
+avoiding silent type changes.
+
+Why it only runs on prod:
+Every raw source points at the prod raw database, while the table location
+comes from the target bucket. On any other target the macro would drop the
+prod tables and recreate them over the wrong bucket.
+*/
 {% macro create_raw_tables(select=none, recreate=true) %}
   {% if execute %}
+    {% if target.name != 'prod' %}
+      {{ exceptions.raise_compiler_error('create_raw_tables only runs on the prod target (current target: ' ~ target.name ~ ')') }}
+    {% endif %}
     {% set ns = namespace(count=0) %}
-    {% for src in graph.sources.values() if src.source_name == 'raw' %}
+    {% for src in graph.sources.values() if src.schema.endswith('-db-raw') %}
       {% if select is none or src.name == select %}
         {% if not src.columns %}
-          {{ exceptions.raise_compiler_error('Source sem colunas: ' ~ src.name) }}
+          {{ exceptions.raise_compiler_error('Source without columns: ' ~ src.name) }}
         {% endif %}
 
         {% set parts = src.name.split('__') %}
@@ -14,7 +34,7 @@
         {% set cols = [] %}
         {% for col in src.columns.values() %}
           {% if not col.data_type %}
-            {{ exceptions.raise_compiler_error(src.name ~ '.' ~ col.name ~ ' sem data_type') }}
+            {{ exceptions.raise_compiler_error(src.name ~ '.' ~ col.name ~ ' has no data_type') }}
           {% endif %}
           {% do cols.append('`' ~ col.name ~ '` ' ~ col.data_type) %}
         {% endfor %}
@@ -41,12 +61,12 @@ TBLPROPERTIES (
         {% endset %}
 
         {% do run_query(ddl) %}
-        {% do log('tabela raw aplicada: ' ~ src.name, info=true) %}
+        {% do log('raw table applied: ' ~ src.name, info=true) %}
         {% set ns.count = ns.count + 1 %}
       {% endif %}
     {% endfor %}
     {% if ns.count == 0 %}
-      {{ exceptions.raise_compiler_error('Nenhuma source raw selecionada') }}
+      {{ exceptions.raise_compiler_error('No raw source selected') }}
     {% endif %}
   {% endif %}
 {% endmacro %}

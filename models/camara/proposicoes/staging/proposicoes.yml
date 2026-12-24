@@ -1,0 +1,179 @@
+version: 2
+
+sources:
+  - name: proposicoes
+    schema: "dataplatform-camara-prod-db-raw"
+    tables:
+      - name: proposicoes__codigo_situacao
+        description: "Lookup table with proposition status codes."
+        columns:
+          - name: "cod"
+            data_type: "string"
+          - name: "sigla"
+            data_type: "string"
+          - name: "nome"
+            data_type: "string"
+          - name: "descricao"
+            data_type: "string"
+
+      - name: proposicoes__codigo_tema
+        description: "Lookup table with proposition topic codes."
+        columns:
+          - name: "cod"
+            data_type: "string"
+          - name: "sigla"
+            data_type: "string"
+          - name: "nome"
+            data_type: "string"
+          - name: "descricao"
+            data_type: "string"
+
+      - name: proposicoes__codigo_tipo_autor
+        description: "Lookup table with author type codes."
+        columns:
+          - name: "cod"
+            data_type: "string"
+          - name: "sigla"
+            data_type: "string"
+          - name: "nome"
+            data_type: "string"
+          - name: "descricao"
+            data_type: "string"
+
+      - name: proposicoes__codigo_tipo_tramitacao
+        description: "Lookup table with processing type codes."
+        columns:
+          - name: "cod"
+            data_type: "string"
+          - name: "sigla"
+            data_type: "string"
+          - name: "nome"
+            data_type: "string"
+          - name: "descricao"
+            data_type: "string"
+
+      - name: proposicoes__ids
+        description: "Details of each proposition (type, number, year, summary, status)."
+        columns:
+          - name: "id"
+            data_type: "bigint"
+          - name: "uri"
+            data_type: "string"
+          - name: "siglaTipo"
+            data_type: "string"
+          - name: "codTipo"
+            data_type: "bigint"
+          - name: "numero"
+            data_type: "bigint"
+          - name: "ano"
+            data_type: "bigint"
+          - name: "descricaoTipo"
+            data_type: "string"
+          - name: "ementa"
+            data_type: "string"
+          - name: "ementaDetalhada"
+            data_type: "string"
+          - name: "keywords"
+            data_type: "string"
+          - name: "dataApresentacao"
+            data_type: "string"
+          - name: "uriOrgaoNumerador"
+            data_type: "string"
+          - name: "uriPropAnterior"
+            data_type: "string"
+          - name: "uriPropPrincipal"
+            data_type: "string"
+          - name: "uriPropPosterior"
+            data_type: "string"
+          - name: "urlInteiroTeor"
+            data_type: "string"
+          - name: "urnFinal"
+            data_type: "string"
+          - name: "uriAutores"
+            data_type: "string"
+          - name: "statusProposicao"
+            data_type: "struct<dataHora:string,sequencia:bigint,siglaOrgao:string,uriOrgao:string,idOrgao:bigint,uriRelator:string,regime:string,descricaoTramitacao:string,codTipoTramitacao:bigint,descricaoSituacao:string,codSituacao:bigint,despacho:string,apreciacao:string,url:string,ambito:string>"
+          - name: "justificativa"
+            data_type: "string"
+          - name: "texto"
+            data_type: "string"
+
+      - name: proposicoes__proposicoes
+        description: "List of legislative propositions (bills, constitutional amendments, requests etc.)."
+        columns:
+          - name: "id"
+            data_type: "bigint"
+          - name: "uri"
+            data_type: "string"
+          - name: "siglaTipo"
+            data_type: "string"
+          - name: "codTipo"
+            data_type: "bigint"
+          - name: "numero"
+            data_type: "bigint"
+          - name: "ano"
+            data_type: "bigint"
+          - name: "ementa"
+            data_type: "string"
+          - name: "dataApresentacao"
+            data_type: "string"
+
+      - name: proposicoes__sigla_tipo
+        description: "Lookup table with proposition type acronyms."
+        columns:
+          - name: "cod"
+            data_type: "string"
+          - name: "sigla"
+            data_type: "string"
+          - name: "nome"
+            data_type: "string"
+          - name: "descricao"
+            data_type: "string"
+
+      - name: proposicoes__situacoes_proposicao
+        description: "Lookup table with the possible statuses of a proposition."
+        columns:
+          - name: "cod"
+            data_type: "string"
+          - name: "sigla"
+            data_type: "string"
+          - name: "nome"
+            data_type: "string"
+          - name: "descricao"
+            data_type: "string"
+
+      - name: proposicoes__tipos_autor
+        description: "Lookup table with proposition author types."
+        columns:
+          - name: "cod"
+            data_type: "string"
+          - name: "sigla"
+            data_type: "string"
+          - name: "nome"
+            data_type: "string"
+          - name: "descricao"
+            data_type: "string"
+
+      - name: proposicoes__tipos_proposicao
+        description: "Lookup table with proposition types."
+        columns:
+          - name: "cod"
+            data_type: "string"
+          - name: "sigla"
+            data_type: "string"
+          - name: "nome"
+            data_type: "string"
+          - name: "descricao"
+            data_type: "string"
+
+      - name: proposicoes__tipos_tramitacao
+        description: "Lookup table with processing types."
+        columns:
+          - name: "cod"
+            data_type: "string"
+          - name: "sigla"
+            data_type: "string"
+          - name: "nome"
+            data_type: "string"
+          - name: "descricao"
+            data_type: "string"

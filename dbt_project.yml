@@ -28,11 +28,13 @@ clean-targets:         # directories to be removed by `dbt clean`
 
 vars:
   raw_start_date: "2026-07-01"
+  # Outside prod, staging reads only the raw partitions of the last N days (0 reads everything)
+  raw_sample_days: 14
 
 # Configuring models
 # Full documentation: https://docs.getdbt.com/docs/configuring-models
 
-# Models organized by subject (assunto) → then by layer (staging, intermediate, marts)
+# Models organized by subject → then by layer (staging, intermediate, marts)
 # Tags are defined at the model level (subject), not at the layer level
 # All layers materialized as tables
 models:
@@ -41,42 +43,46 @@ models:
     materialized: table
 
     camara:
-      # Votações models
+      # Voting models
       votacoes:
         +tags: ["camara", "votacoes"]
 
-      # Frentes models
+      # Fronts models
       frentes:
         +tags: ["camara", "frentes"]
 
-      # Deputados models
+      # Deputies models
       deputados:
         +tags: ["camara", "deputados"]
 
-      # Blocos models
+      # Expenses models
+      despesas:
+        +tags: ["camara", "despesas"]
+
+      # Blocs models
       blocos:
         +tags: ["camara", "blocos"]
 
-      # Eventos models
+      # Events models
       eventos:
         +tags: ["camara", "eventos"]
 
-      # Grupos models
+      # Groups models
       grupos:
         +tags: ["camara", "grupos"]
 
-      # Legislaturas models
+      # Legislatures models
       legislaturas:
         +tags: ["camara", "legislaturas"]
 
-      # Órgãos models
+      # Bodies models
       orgaos:
         +tags: ["camara", "orgaos"]
 
-      # Partidos models
+      # Parties models
       partidos:
         +tags: ["camara", "partidos"]
 
-      # Proposições models
+      # Propositions models
       proposicoes:
         +tags: ["camara", "proposicoes"]

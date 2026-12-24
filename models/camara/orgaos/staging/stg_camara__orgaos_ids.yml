@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: stg_camara__orgaos_ids
+    description: "Staging model for the Chamber body details (raw orgaos__ids), deduplicated by id_orgao (keeps the record with the latest ingestion_date)."
+    columns:
+      - name: id_orgao
+        description: "Body identifier in the Chamber API."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: uri
+        description: "Body URI in the Chamber API."
+
+      - name: sigla
+        description: "Body acronym."
+
+      - name: nome
+        description: "Body name."
+
+      - name: apelido
+        description: "Body nickname."
+
+      - name: cod_tipo_orgao
+        description: "Body type code."
+
+      - name: tipo_orgao
+        description: "Body type, for example Comissão Permanente."
+
+      - name: nome_publicacao
+        description: "Body publication name."
+
+      - name: nome_resumido
+        description: "Short body name."
+
+      - name: data_inicio
+        description: "Body start date."
+
+      - name: data_instalacao
+        description: "Body installation date."
+
+      - name: data_fim
+        description: "Body end date. Null while open."
+
+      - name: data_fim_original
+        description: "Originally planned end date."
+
+      - name: casa
+        description: "Legislative house of the body. Currently empty in raw."
+
+      - name: sala
+        description: "Body room."
+
+      - name: url_website
+        description: "Body website URL."
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."

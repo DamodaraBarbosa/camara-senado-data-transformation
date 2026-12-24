@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_camara__deputados_frentes
+    description: "Staging model for the parliamentary fronts of each deputy (raw deputados__frentes), deduplicated by front and deputy (keeps the record with the latest ingestion_date)."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_frente"
+            - "id_deputado"
+    columns:
+      - name: id_frente
+        description: "Front identifier in the Chamber API."
+        data_tests:
+          - not_null
+
+      - name: uri
+        description: "Front URI in the Chamber API."
+
+      - name: titulo
+        description: "Front title."
+
+      - name: id_legislatura
+        description: "Legislature the record refers to."
+
+      - name: id_deputado
+        description: "Identifier of the queried deputy, to join with stg_camara__deputados_ids."
+        data_tests:
+          - not_null
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."

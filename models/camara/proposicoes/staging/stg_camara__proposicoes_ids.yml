@@ -1,0 +1,116 @@
+version: 2
+
+models:
+  - name: stg_camara__proposicoes_ids
+    description: "Staging model for the legislative proposition details (raw proposicoes__ids), deduplicated by id_proposicao (keeps the record with the latest ingestion_date), with the statusProposicao struct flattened into columns."
+    columns:
+      - name: id_proposicao
+        description: "Proposition identifier in the Chamber API."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: uri
+        description: "Proposition URI in the Chamber API."
+
+      - name: sigla_tipo
+        description: "Proposition type acronym, for example PL or PEC."
+
+      - name: cod_tipo
+        description: "Proposition type code."
+
+      - name: numero
+        description: "Proposition number."
+
+      - name: ano
+        description: "Proposition year."
+
+      - name: descricao_tipo
+        description: "Proposition type description."
+
+      - name: ementa
+        description: "Proposition summary."
+
+      - name: ementa_detalhada
+        description: "Detailed proposition summary."
+
+      - name: keywords
+        description: "Proposition keywords."
+
+      - name: data_hora_apresentacao
+        description: "Date and time the proposition was submitted."
+
+      - name: uri_orgao_numerador
+        description: "URI of the numbering body."
+
+      - name: uri_prop_anterior
+        description: "URI of the previous proposition. Currently null in raw."
+
+      - name: uri_prop_principal
+        description: "URI of the main proposition, when attached to another."
+
+      - name: uri_prop_posterior
+        description: "URI of the later proposition."
+
+      - name: url_inteiro_teor
+        description: "URL of the full text."
+
+      - name: urn_final
+        description: "Final URN of the proposition. Currently null in raw."
+
+      - name: uri_autores
+        description: "URI of the author list."
+
+      - name: status_proposicao_data_hora
+        description: "Date and time of the latest processing step (statusProposicao.dataHora)."
+
+      - name: status_proposicao_sequencia
+        description: "Processing sequence (statusProposicao.sequencia)."
+
+      - name: status_proposicao_sigla_orgao
+        description: "Acronym of the processing body (statusProposicao.siglaOrgao)."
+
+      - name: status_proposicao_uri_orgao
+        description: "URI of the processing body (statusProposicao.uriOrgao)."
+
+      - name: id_orgao_status_proposicao
+        description: "Identifier of the processing body (statusProposicao.idOrgao)."
+
+      - name: status_proposicao_uri_relator
+        description: "Rapporteur URI (statusProposicao.uriRelator)."
+
+      - name: status_proposicao_regime
+        description: "Processing regime (statusProposicao.regime)."
+
+      - name: status_proposicao_descricao_tramitacao
+        description: "Processing description (statusProposicao.descricaoTramitacao)."
+
+      - name: status_proposicao_cod_tipo_tramitacao
+        description: "Processing type code (statusProposicao.codTipoTramitacao)."
+
+      - name: status_proposicao_descricao_situacao
+        description: "Description of the proposition status (statusProposicao.descricaoSituacao)."
+
+      - name: status_proposicao_cod_situacao
+        description: "Proposition status code (statusProposicao.codSituacao)."
+
+      - name: status_proposicao_despacho
+        description: "Order text (statusProposicao.despacho)."
+
+      - name: status_proposicao_apreciacao
+        description: "Form of review (statusProposicao.apreciacao)."
+
+      - name: status_proposicao_url
+        description: "URL of the processing document (statusProposicao.url)."
+
+      - name: status_proposicao_ambito
+        description: "Processing scope (statusProposicao.ambito). Currently null in raw."
+
+      - name: justificativa
+        description: "Proposition justification. Currently null in raw."
+
+      - name: texto
+        description: "Proposition text. Currently null in raw."
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."

@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: stg_camara__legislaturas_lideres
+    description: "Staging model for parliamentary leaders per legislature (raw legislaturas__lideres), deduplicated by member, legislature, caucus, title and start date (keeps the record with the latest ingestion_date), with the parlamentar and bancada structs flattened into columns."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_deputado"
+            - "id_legislatura"
+            - "bancada_nome"
+            - "titulo"
+            - "data_inicio"
+    columns:
+      - name: id_deputado
+        description: "Member identifier (parlamentar.id)."
+        data_tests:
+          - not_null
+
+      - name: parlamentar_uri
+        description: "Member URI in the Chamber API (parlamentar.uri)."
+
+      - name: parlamentar_nome
+        description: "Member name (parlamentar.nome)."
+
+      - name: parlamentar_sigla_partido
+        description: "Member party acronym (parlamentar.siglaPartido)."
+
+      - name: parlamentar_uri_partido
+        description: "Member party URI (parlamentar.uriPartido)."
+
+      - name: parlamentar_sigla_uf
+        description: "Member state (parlamentar.siglaUf)."
+
+      - name: id_legislatura_parlamentar
+        description: "Member legislature (parlamentar.idLegislatura)."
+
+      - name: parlamentar_email
+        description: "Member e-mail (parlamentar.email)."
+
+      - name: parlamentar_url_foto
+        description: "Member photo URL (parlamentar.urlFoto)."
+
+      - name: titulo
+        description: "Leadership position title, for example Líder or Vice-Líder."
+        data_tests:
+          - not_null
+
+      - name: bancada_tipo
+        description: "Caucus type (bancada.tipo)."
+
+      - name: bancada_nome
+        description: "Caucus name (bancada.nome)."
+
+      - name: bancada_uri
+        description: "Caucus URI in the Chamber API (bancada.uri)."
+
+      - name: data_inicio
+        description: "Leadership start date. Null when missing or invalid."
+
+      - name: data_fim
+        description: "Leadership end date. Null while in office."
+
+      - name: id_legislatura
+        description: "Legislature the record refers to."
+        data_tests:
+          - not_null
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."

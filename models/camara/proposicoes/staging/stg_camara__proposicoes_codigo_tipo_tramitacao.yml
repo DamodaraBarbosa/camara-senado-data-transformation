@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: stg_camara__proposicoes_codigo_tipo_tramitacao
+    description: "Staging model for processing type codes (raw proposicoes__codigo_tipo_tramitacao), deduplicated by cod (keeps the record with the latest ingestion_date)."
+    columns:
+      - name: cod
+        description: "Processing type code."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: sigla
+        description: "Acronym. Currently empty in raw."
+
+      - name: nome
+        description: "Processing type name."
+
+      - name: descricao
+        description: "Description. Currently empty in raw."
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."
