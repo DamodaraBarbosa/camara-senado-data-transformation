@@ -2,6 +2,7 @@ with
     source as (
         select *
         from {{ source('eventos', 'eventos__pauta') }}
+        {{ raw_sample_filter() }}
     )
 
     /*

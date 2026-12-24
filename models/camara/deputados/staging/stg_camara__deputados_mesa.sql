@@ -2,6 +2,7 @@ with
     source as (
         select *
         from {{ source('deputados', 'deputados__mesa') }}
+        {{ raw_sample_filter() }}
     )
 
     /*

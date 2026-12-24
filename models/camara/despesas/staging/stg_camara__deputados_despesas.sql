@@ -5,6 +5,7 @@ with
             , "$path" as file_path
             , "$file_modified_time" as file_modified_at
         from {{ source('despesas', 'deputados__despesas') }}
+        {{ raw_sample_filter() }}
     )
 
     /*

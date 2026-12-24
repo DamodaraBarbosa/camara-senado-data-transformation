@@ -13,6 +13,7 @@ with
             , ingestion_date
         from {{ source('grupos', 'grupos__membros') }}
         where idgrupo is not null
+            {{ raw_sample_filter('and') }}
     )
 
     , ranked_source as (

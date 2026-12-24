@@ -2,6 +2,7 @@ with
     source as (
         select *
         from {{ source('deputados', 'deputados__mandatos_externos') }}
+        {{ raw_sample_filter() }}
     )
 
     , ranked_source as (

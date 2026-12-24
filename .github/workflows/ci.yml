@@ -11,6 +11,8 @@ on:
 permissions:
   id-token: write
   contents: read
+  # To find the last successful deploy of develop
+  actions: read
 
 env:
   DEV_BUCKET: dataplatform-camara-dev-db
@@ -120,6 +122,8 @@ jobs:
       DBT_DEFAULT_TARGET: ${{ github.ref_name == 'main' && 'prod' || 'dev' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -133,4 +137,19 @@ jobs:
       - name: Criar tabelas raw (apenas em merge na main)
         if: github.event_name == 'push' && github.ref_name == 'main'
         run: dbt run-operation create_raw_tables
-      - run: dbt build
+      # On develop only what changed is built. The base is the last successful deploy, not the
+      # previous commit: a queued run can be cancelled and a failed one must be retried.
+      # Without a base (first run, rewritten history) everything is built
+      - name: Build the state of the last deployed commit
+        if: github.event_name == 'push' && github.ref_name == 'develop'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha=$(gh run list --workflow ci.yml --branch develop --event push --status success \
+            --limit 1 --json headSha --jq '.[0].headSha // empty')
+          if [ -n "$sha" ] && git cat-file -e "$sha^{commit}"; then
+            git worktree add --detach "$RUNNER_TEMP/base" "$sha"
+            dbt parse --target dev --project-dir "$RUNNER_TEMP/base" --profiles-dir "$PWD"
+            echo "STATE_DIR=$RUNNER_TEMP/base/target" >> "$GITHUB_ENV"
+          fi
+      - run: dbt build ${STATE_DIR:+--select state:modified+ --defer --state "$STATE_DIR"}

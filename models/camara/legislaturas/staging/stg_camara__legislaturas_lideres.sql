@@ -2,6 +2,7 @@ with
     source as (
         select *
         from {{ source('legislaturas', 'legislaturas__lideres') }}
+        {{ raw_sample_filter() }}
     )
 
     /*

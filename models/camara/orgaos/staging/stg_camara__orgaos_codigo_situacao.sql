@@ -2,6 +2,7 @@ with
     source as (
         select *
         from {{ source('orgaos', 'orgaos__codigo_situacao') }}
+        {{ raw_sample_filter() }}
     )
 
     , parsed_source as (

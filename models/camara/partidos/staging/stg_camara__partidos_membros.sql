@@ -2,6 +2,7 @@ with
     source as (
         select *
         from {{ source('partidos', 'partidos__membros') }}
+        {{ raw_sample_filter() }}
     )
 
     , ranked_source as (
