@@ -10,39 +10,51 @@ with
 
     /*
     Author: Damodara Barbosa
-    Date: 2026-12-23
+    Date: 2026-12-24
     There is no stable key (reversals repeat the document): each file brings full years, so each
     year/legislature comes from the latest file that contains it. The legislature is part of the
-    grain because a turnover year has two of them (January belongs to the previous one)
+    grain because a turnover year has two of them (January belongs to the previous one).
+    Window functions instead of a join so the raw is read only once
     */
-    , ranked_files as (
+    , keyed_source as (
         select
-            ano
-            , codlegislatura
-            , file_path
-            , row_number() over (
+            *
+            , max(ingestion_date) over (
+                partition by
+                    ano
+                    , codlegislatura
+                    , file_path
+            ) as file_ingestion_date
+            , max(file_modified_at) over (
+                partition by
+                    ano
+                    , codlegislatura
+                    , file_path
+            ) as file_last_modified_at
+        from source
+        where ano is not null
+            and codlegislatura is not null
+    )
+
+    , ranked_source as (
+        select
+            *
+            , dense_rank() over (
                 partition by
                     ano
                     , codlegislatura
                 order by
-                    max(ingestion_date) desc
-                    , max(file_modified_at) desc
+                    file_ingestion_date desc
+                    , file_last_modified_at desc
+                    , file_path
             ) as file_rank
-        from source
-        group by
-            ano
-            , codlegislatura
-            , file_path
+        from keyed_source
     )
 
     , dedup_source as (
-        select source.*
-        from source
-        inner join ranked_files
-            on source.file_path = ranked_files.file_path
-            and source.ano = ranked_files.ano
-            and source.codlegislatura = ranked_files.codlegislatura
-        where ranked_files.file_rank = 1
+        select *
+        from ranked_source
+        where file_rank = 1
     )
 
     , stg_camara__deputados_despesas as (
