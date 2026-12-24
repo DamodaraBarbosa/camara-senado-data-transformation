@@ -98,8 +98,19 @@ jobs:
         if: always() && steps.aws.outcome == 'success'
         run: dbt run-operation drop_ci_schema
 
+  # Manual approval gate for prod. It is a separate job because `environment:` on the deploy
+  # job would change the OIDC token `sub` and break the role trust policy (ref:refs/heads/main).
+  approve-prod:
+    if: (github.event_name == 'push' || github.event_name == 'schedule') && github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - run: echo "Prod deploy approved"
+
   deploy:
-    if: github.event_name == 'push' || github.event_name == 'schedule'
+    needs: [approve-prod]
+    # approve-prod is skipped outside main (dev); it only blocks when rejected or failed
+    if: ${{ !cancelled() && needs.approve-prod.result != 'failure' && (github.event_name == 'push' || github.event_name == 'schedule') }}
     runs-on: ubuntu-latest
     # Push and cron on the same environment must not overlap: create_raw_tables runs DROP/CREATE
     concurrency:
