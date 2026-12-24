@@ -34,6 +34,7 @@ models:
         description: "Legislature queried in the listing."
         data_tests:
           - not_null
+          - unique
 
       - name: url_foto
         description: "Member photo URL."

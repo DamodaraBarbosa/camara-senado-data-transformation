@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: stg_camara__partidos_ids
-    description: "Staging model for the Chamber parties (raw partidos__ids), deduplicated by id_partido (keeps the record with the latest ingestion_date), with the status struct and the leader (status.lider) flattened into columns."
+    description: "CI check. Staging model for the Chamber parties (raw partidos__ids), deduplicated by id_partido (keeps the record with the latest ingestion_date), with the status struct and the leader (status.lider) flattened into columns."
     columns:
       - name: id_partido
         description: "Party identifier in the Chamber API."
