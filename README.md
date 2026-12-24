@@ -98,6 +98,36 @@ dbt run-operation create_raw_tables --args '{select: votacoes__votacoes}'   # on
 
 ---
 
+## 🔁 CI on pull requests
+
+Pull requests to `develop` run the `build` job, which builds only what changed:
+
+1. Parses the base branch to get the "before" manifest.
+2. Runs `dbt build --select state:modified+ --defer`: changed nodes and their children, reading unchanged parents from the dev tables.
+3. Writes to a throwaway database (`dataplatform-camara-dev-db-ci-pr-<number>`) and drops it at the end.
+
+The job waits for approval in the `ci` GitHub Environment. Pull requests from forks and to `main` do not run it.
+
+| Change | What runs |
+|---|---|
+| Model SQL (comments included) | The model, its tests and its children |
+| Test added or changed | The test only |
+| Macro used by models or tests | Everything that uses it |
+| `description` only | Nothing |
+
+Not detected by dbt: changes to `generate_schema_name`, to a `var`, or to the `data_type` of a source column. A new raw source fails the job, because its table is only created in prod on merge to `main`.
+
+To see locally what a branch would build:
+
+```bash
+git worktree add .base origin/develop
+dbt parse --target dev --project-dir .base --profiles-dir "$PWD"
+dbt ls --select state:modified+ --state .base/target --resource-type model test
+git worktree remove --force .base
+```
+
+---
+
 ## ⚙️ Environment Configuration
 
 Variables in `.env` (gitignored): `DBT_DEFAULT_TARGET`, `DEV_BUCKET`, `PROD_BUCKET` (and optionally `*_REGION`, `*_WORKGROUP`).

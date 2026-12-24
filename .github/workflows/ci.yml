@@ -46,6 +46,58 @@ jobs:
             "https://raw.githubusercontent.com/${{ github.repository_owner }}/camara-senado-data-ingestion/${INGESTION_BRANCH}/catalog/raw_tables.json"
           diff "$RUNNER_TEMP/upstream.json" catalog/raw_tables.json
 
+  build:
+    # Slim CI: builds only what the pull request changed. Forks are left out:
+    # their code must not reach the AWS role.
+    if: >-
+      github.event_name == 'pull_request' && github.base_ref == 'develop'
+      && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    # The ci environment requires a reviewer and is the only subject the role trusts
+    environment: ci
+    concurrency:
+      group: dbt-ci-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    env:
+      DBT_DEFAULT_TARGET: ci
+      CI_PR_NUMBER: ${{ github.event.pull_request.number }}
+      BASE_DIR: ${{ github.workspace }}/.base
+      STATE_DIR: ${{ github.workspace }}/.base/target
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: cp profiles.yml.example profiles.yml
+      # HEAD is the merge commit of the pull request, so HEAD^1 is the exact base it was merged with
+      - name: Build the state of the base branch
+        run: |
+          git worktree add --detach "$BASE_DIR" HEAD^1
+          dbt parse --target dev --project-dir "$BASE_DIR" --profiles-dir "$PWD"
+      - name: List what changed
+        run: dbt ls --select state:modified+ --state "$STATE_DIR" --resource-type model test
+      - uses: aws-actions/configure-aws-credentials@v4
+        id: aws
+        with:
+          aws-region: us-east-1
+          role-to-assume: ${{ vars.AWS_ROLE_ARN_CI }}
+      # Unchanged parents are read from the dev tables (--defer)
+      - name: Build what changed
+        run: dbt build --select state:modified+ --defer --state "$STATE_DIR"
+      - name: Explain a failure caused by a new raw source
+        if: failure()
+        run: |
+          new_sources=$(dbt ls --quiet --resource-type source --select state:new --state "$STATE_DIR" || true)
+          if [ -n "$new_sources" ]; then
+            echo "::error::New raw sources are only created in prod on merge to main, so their models cannot be built yet: $(echo $new_sources)"
+          fi
+      - name: Drop the pull request schema
+        if: always() && steps.aws.outcome == 'success'
+        run: dbt run-operation drop_ci_schema
+
   deploy:
     if: github.event_name == 'push' || github.event_name == 'schedule'
     runs-on: ubuntu-latest
