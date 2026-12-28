@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: int_camara__comum_ufs
+    description: "Intermediate model for the states: seed_ufs with the surrogate key, one row per state. stg_camara__deputados_deputados only gives the ingestion date."
+    columns:
+      - name: sk_uf
+        description: "Surrogate key of the state, generated from sigla_uf with dbt_utils.generate_surrogate_key."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: sigla_uf
+        description: "State abbreviation."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: regiao
+        description: "Geographic region of the state."
+        data_tests:
+          - not_null
+
+      - name: ingestion_date
+        description: "Latest ingestion date of the deputies of the state."

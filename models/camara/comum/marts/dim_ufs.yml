@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: dim_ufs
+    description: "State dimension, built from int_camara__comum_ufs, one row per state."
+    columns:
+      - name: sk_uf
+        description: "Surrogate key of the state, generated from sigla_uf with dbt_utils.generate_surrogate_key."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: sigla_uf
+        description: "State abbreviation."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: regiao
+        description: "Geographic region of the state."
+        data_tests:
+          - not_null
+
+      - name: ingestion_date
+        description: "Latest ingestion date of the deputies of the state."

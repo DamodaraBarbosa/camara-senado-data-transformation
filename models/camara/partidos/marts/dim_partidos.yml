@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: dim_partidos
+    description: "Party dimension of the Chamber, built from int_camara__partidos_partidos, one row per party."
+    columns:
+      - name: sk_partido
+        description: "Surrogate key of the party, generated from id_partido with dbt_utils.generate_surrogate_key."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: id_partido
+        description: "Party identifier in the Chamber API."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: sigla
+        description: "Party acronym."
+
+      - name: nome
+        description: "Party name."
+
+      - name: id_legislatura_status
+        description: "Legislature the status refers to (status.idLegislatura)."
+
+      - name: status_situacao
+        description: "Party situation in the status, for example Ativo or Extinto (status.situacao)."
+
+      - name: lider_nome
+        description: "Party leader name (status.lider.nome)."
+
+      - name: lider_url_foto
+        description: "Leader photo URL (status.lider.urlFoto)."
+
+      - name: url_logo
+        description: "Party logo URL."
+
+      - name: federacao
+        description: "Name of the party federation the party belongs to. Null when it is in none."
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."

@@ -20,6 +20,7 @@ source .venv/bin/activate
 
 ```bash
 pip install -r requirements.txt
+dbt deps
 ```
 
 ### 3. Load the environment variables
@@ -51,6 +52,7 @@ You should see a success message showing that the connection to Athena works.
 │       │   ├── staging/
 │       │   ├── intermediate/
 │       │   └── marts/
+│       ├── comum/                       → Dimensions shared by all subjects (no staging)
 │       └── deputados/ ... (11 subjects, same structure)
 ├── catalog/raw_tables.json              → Manifest of the raw tables (copy from the ingestion repo)
 ├── scripts/                             → check_sources.py, infer_columns.py
@@ -106,7 +108,9 @@ Every target reads the prod raw, which keeps one almost complete snapshot per we
 dbt build --select stg_camara__<subject>_<name> --vars '{raw_sample_days: 0}'
 ```
 
-If the ingestion stops for longer than that window, the dev tables come out empty. A push to `develop` builds only what changed since the last successful deploy; `main` and the weekly schedule build everything.
+If the ingestion stops for longer than that window, the dev tables come out empty. A push to `develop` or `main` builds only what changed since the last successful deploy of that branch, reading unchanged parents from the same environment; the weekly schedule builds everything.
+
+A merge to `main` therefore does not reload unchanged models, and a change that dbt does not detect (see below) only reaches prod on the next schedule. If the weekly run fails, re-run it: a later merge does not rebuild what it left behind.
 
 ---
 
@@ -133,6 +137,7 @@ To see locally what a branch would build:
 
 ```bash
 git worktree add .base origin/develop
+dbt deps --project-dir .base
 dbt parse --target dev --project-dir .base --profiles-dir "$PWD"
 dbt ls --select state:modified+ --state .base/target --resource-type model test
 git worktree remove --force .base
@@ -215,10 +220,12 @@ dbt docs serve
 | Type | Pattern | Example | Location |
 |------|---------|---------|----------|
 | Staging Models | `stg_camara__<bundle>_<name>` | `stg_camara__partidos_ids` | `models/camara/partidos/staging/` |
-| Intermediate | `int_<transformation>` | `int_votos_agregados` | `models/camara/votacoes/intermediate/` |
-| Marts | `fato_<entity>` / `dim_<entity>` | `fato_votos`, `dim_deputados` | `models/camara/votacoes/marts/` |
+| Intermediate | `int_camara__<subject>_<entity>` | `int_camara__votacoes_votos` | `models/camara/votacoes/intermediate/` |
+| Marts | `fact_<events>` / `dim_<entities>` (plural) | `fact_votos`, `dim_deputados` | `models/camara/votacoes/marts/` |
 | Tests | Descriptive snake_case | `test_id_nunca_null` | `tests/` |
 | Seeds | `seed_<name>` | `seed_municipios.csv` | `seeds/` |
+
+The rules for each layer are in `.claude/rules/`.
 
 **Subjects:**
 - `models/camara/blocos/` - Parliamentary blocs
@@ -237,16 +244,15 @@ dbt docs serve
 
 ## 🗄️ Database/Schema Configuration
 
-Each model can be materialized in a different database with:
+Each layer is written to its own database, set in `dbt_project.yml` (never with `config()` in a model):
 
-```sql
-{{ config(
-    schema='dataplatform-camara-dev-db-intermediate',
-    materialized='table'
-) }}
+| Layer | Database on `dev` and `prod` | Database on `ci` |
+|-------|------------------------------|------------------|
+| staging and seeds | `dataplatform-camara-<env>-db-staging` | `dataplatform-camara-dev-db-ci-pr-<number>` |
+| intermediate | `dataplatform-camara-<env>-db-intermediate` | same as above |
+| marts | `dataplatform-camara-<env>-db-marts` | same as above |
 
-SELECT * FROM ...
-```
+`macros/generate_schema_name.sql` replaces the `-staging` suffix of the target schema with the layer.
 
 ---
 
@@ -271,8 +277,8 @@ SELECT * FROM ...
 ## 🤝 Next Steps
 
 1. Create the `stg_*` models for the remaining subjects (one PR per subject)
-2. Configure `+schema` for intermediate and marts once there are models
+2. Build the intermediate and marts models of the dimensional model
 
 ---
 
-**Last updated**: 2026-12-23
+**Last updated**: 2026-12-28

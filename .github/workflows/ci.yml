@@ -30,6 +30,7 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt
+      - run: dbt deps
       - run: python scripts/check_sources.py
       - run: cp profiles.yml.example profiles.yml && dbt parse
         env:
@@ -73,11 +74,13 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt
+      - run: dbt deps
       - run: cp profiles.yml.example profiles.yml
       # HEAD is the merge commit of the pull request, so HEAD^1 is the exact base it was merged with
       - name: Build the state of the base branch
         run: |
           git worktree add --detach "$BASE_DIR" HEAD^1
+          dbt deps --project-dir "$BASE_DIR"
           dbt parse --target dev --project-dir "$BASE_DIR" --profiles-dir "$PWD"
       - name: List what changed
         run: dbt ls --select state:modified+ --state "$STATE_DIR" --resource-type model test
@@ -128,6 +131,7 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt
+      - run: dbt deps
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           aws-region: us-east-1
@@ -137,19 +141,22 @@ jobs:
       - name: Criar tabelas raw (apenas em merge na main)
         if: github.event_name == 'push' && github.ref_name == 'main'
         run: dbt run-operation create_raw_tables
-      # On develop only what changed is built. The base is the last successful deploy, not the
+      # On a push only what changed is built, and the unchanged parents are read from the same
+      # environment (--defer). The base is the last successful deploy of the branch, not the
       # previous commit: a queued run can be cancelled and a failed one must be retried.
-      # Without a base (first run, rewritten history) everything is built
+      # Without a base (first run, rewritten history) everything is built. The weekly schedule
+      # has no base either: it is what reloads the unchanged models with the new raw data
       - name: Build the state of the last deployed commit
-        if: github.event_name == 'push' && github.ref_name == 'develop'
+        if: github.event_name == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          sha=$(gh run list --workflow ci.yml --branch develop --event push --status success \
+          sha=$(gh run list --workflow ci.yml --branch "$GITHUB_REF_NAME" --event push --status success \
             --limit 1 --json headSha --jq '.[0].headSha // empty')
           if [ -n "$sha" ] && git cat-file -e "$sha^{commit}"; then
             git worktree add --detach "$RUNNER_TEMP/base" "$sha"
-            dbt parse --target dev --project-dir "$RUNNER_TEMP/base" --profiles-dir "$PWD"
+            dbt deps --project-dir "$RUNNER_TEMP/base"
+            dbt parse --target "$DBT_DEFAULT_TARGET" --project-dir "$RUNNER_TEMP/base" --profiles-dir "$PWD"
             echo "STATE_DIR=$RUNNER_TEMP/base/target" >> "$GITHUB_ENV"
           fi
       - run: dbt build ${STATE_DIR:+--select state:modified+ --defer --state "$STATE_DIR"}

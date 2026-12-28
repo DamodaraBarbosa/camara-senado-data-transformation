@@ -41,8 +41,9 @@ The target defines the bucket (`dataplatform-camara-<target>-db`) and the defaul
 
 ## Conventions
 
-- `stg_<entity>`, `int_<transformation>`, `fato_<entity>` / `dim_<entity>`
+- `stg_camara__<bundle>_<name>`, `int_camara__<subject>_<entity>`, `fact_<events>` / `dim_<entities>` (plural)
 - Always `source()` for raw data and `ref()` for other models
-- `unique`/`not_null` tests on the key of each staging model
+- `unique`/`not_null` tests on the key of each model
+- Rules for each layer in `.claude/rules/`
 
 More details: `README.md`, `SETUP.md`, `ATHENA_CONFIG.md`.

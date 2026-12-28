@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: int_camara__despesas_tipos_despesa
+    description: "Intermediate model for the expense types of stg_camara__deputados_despesas, one row per quota code (cod_sub_cota)."
+    columns:
+      - name: sk_tipo_despesa
+        description: "Surrogate key of the expense type, generated from cod_sub_cota with dbt_utils.generate_surrogate_key."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: cod_sub_cota
+        description: "Code of the quota the expense belongs to."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: descricao
+        description: "Description of the expense type, as in the source."
+        data_tests:
+          - not_null
+
+      - name: passagem_aerea
+        description: "True for the air ticket types, whose description starts with PASSAGEM AÉREA."
+        data_tests:
+          - not_null
+
+      - name: ingestion_date
+        description: "Latest ingestion date of the expenses of the type."

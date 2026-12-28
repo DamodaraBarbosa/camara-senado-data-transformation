@@ -1,0 +1,18 @@
+version: 2
+
+seeds:
+  - name: seed_ufs
+    description: "Brazilian states and their geographic region, maintained by hand: the source has no region."
+    columns:
+      - name: sigla_uf
+        description: "State abbreviation."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: regiao
+        description: "Geographic region of the state."
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ["Norte", "Nordeste", "Centro-Oeste", "Sudeste", "Sul"]

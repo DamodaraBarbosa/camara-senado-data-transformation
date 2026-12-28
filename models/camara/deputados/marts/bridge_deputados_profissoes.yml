@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: bridge_deputados_profissoes
+    description: "Fact-like bridge between deputies and professions, built from int_camara__deputados_deputados_profissoes, one row per deputy, title and type."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_deputado"
+            - "titulo"
+            - "tipo"
+    columns:
+      - name: sk_deputado_profissao
+        description: "Surrogate key, generated from id_deputado, the lowercase title and the type."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: sk_deputado
+        description: "Surrogate key of the deputy. Null when the deputy is not found."
+        data_tests:
+          - relationships:
+              to: ref('dim_deputados')
+              field: sk_deputado
+
+      - name: id_deputado
+        description: "Deputy identifier in the Chamber API."
+        data_tests:
+          - not_null
+
+      - name: sk_profissao
+        description: "Surrogate key of the profession or occupation."
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_profissoes')
+              field: sk_profissao
+
+      - name: titulo
+        description: "Title of the profession or occupation, as in the dimension."
+        data_tests:
+          - not_null
+
+      - name: tipo
+        description: "Whether the title is a profession or an occupation."
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ["Profissão", "Ocupação"]
+
+      - name: ingestion_date
+        description: "Latest ingestion date of the records of the deputy with the title."
