@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: int_camara__partidos_partidos
-    description: "Intermediate model for the Chamber parties: the records of stg_camara__partidos_ids with the surrogate key sk_partido, one row per party."
+    description: "Intermediate model for the Chamber parties: selected columns of stg_camara__partidos_ids with the surrogate key sk_partido, one row per party."
     columns:
       - name: sk_partido
         description: "Surrogate key of the party, generated from id_partido with dbt_utils.generate_surrogate_key."
@@ -22,59 +22,20 @@ models:
       - name: nome
         description: "Party name."
 
-      - name: uri
-        description: "Party URI in the Chamber API."
-
-      - name: status_data_hora
-        description: "Date and time of the latest party status (status.data). Null when missing or invalid."
-
       - name: id_legislatura_status
         description: "Legislature the status refers to (status.idLegislatura)."
 
       - name: status_situacao
         description: "Party situation in the status, for example Ativo or Extinto (status.situacao)."
 
-      - name: status_total_posse
-        description: "Total members who took office for the party (status.totalPosse)."
-
-      - name: status_total_membros
-        description: "Total party members in the status (status.totalMembros)."
-
-      - name: status_uri_membros
-        description: "URI of the party member list (status.uriMembros)."
-
-      - name: lider_uri
-        description: "URI of the party leader (status.lider.uri)."
-
       - name: lider_nome
         description: "Party leader name (status.lider.nome)."
-
-      - name: lider_sigla_partido
-        description: "Leader party acronym (status.lider.siglaPartido)."
-
-      - name: lider_uri_partido
-        description: "Leader party URI (status.lider.uriPartido)."
-
-      - name: lider_uf
-        description: "Leader state (status.lider.uf)."
-
-      - name: id_legislatura_lider
-        description: "Leader legislature (status.lider.idLegislatura)."
 
       - name: lider_url_foto
         description: "Leader photo URL (status.lider.urlFoto)."
 
-      - name: numero_eleitoral
-        description: "Party electoral number."
-
       - name: url_logo
         description: "Party logo URL."
-
-      - name: url_website
-        description: "Party website URL."
-
-      - name: url_facebook
-        description: "URL of the party Facebook page."
 
       - name: ingestion_date
         description: "Date the record was ingested into the raw layer."
