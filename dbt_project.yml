@@ -37,52 +37,106 @@ vars:
 # Models organized by subject → then by layer (staging, intermediate, marts)
 # Tags are defined at the model level (subject), not at the layer level
 # All layers materialized as tables
+# Staging keeps the target schema; intermediate and marts have their own database
+# (see macros/generate_schema_name.sql)
 models:
   camara_senado_data_transformation:
     # Default: tables for all layers
     materialized: table
 
     camara:
+      # Conformed dimensions that belong to no single subject
+      comum:
+        +tags: ["camara", "comum"]
+        intermediate:
+          +schema: intermediate
+        marts:
+          +schema: marts
+
       # Voting models
       votacoes:
         +tags: ["camara", "votacoes"]
+        intermediate:
+          +schema: intermediate
+        marts:
+          +schema: marts
 
       # Fronts models
       frentes:
         +tags: ["camara", "frentes"]
+        intermediate:
+          +schema: intermediate
+        marts:
+          +schema: marts
 
       # Deputies models
       deputados:
         +tags: ["camara", "deputados"]
+        intermediate:
+          +schema: intermediate
+        marts:
+          +schema: marts
 
       # Expenses models
       despesas:
         +tags: ["camara", "despesas"]
+        intermediate:
+          +schema: intermediate
+        marts:
+          +schema: marts
 
       # Blocs models
       blocos:
         +tags: ["camara", "blocos"]
+        intermediate:
+          +schema: intermediate
+        marts:
+          +schema: marts
 
       # Events models
       eventos:
         +tags: ["camara", "eventos"]
+        intermediate:
+          +schema: intermediate
+        marts:
+          +schema: marts
 
       # Groups models
       grupos:
         +tags: ["camara", "grupos"]
+        intermediate:
+          +schema: intermediate
+        marts:
+          +schema: marts
 
       # Legislatures models
       legislaturas:
         +tags: ["camara", "legislaturas"]
+        intermediate:
+          +schema: intermediate
+        marts:
+          +schema: marts
 
       # Bodies models
       orgaos:
         +tags: ["camara", "orgaos"]
+        intermediate:
+          +schema: intermediate
+        marts:
+          +schema: marts
 
       # Parties models
       partidos:
         +tags: ["camara", "partidos"]
+        intermediate:
+          +schema: intermediate
+        marts:
+          +schema: marts
 
       # Propositions models
       proposicoes:
         +tags: ["camara", "proposicoes"]
+        intermediate:
+          +schema: intermediate
+        marts:
+          +schema: marts

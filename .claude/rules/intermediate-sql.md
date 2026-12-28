@@ -9,11 +9,12 @@ paths:
 - Every mart has an intermediate model behind it: `stg` → `int` → `marts`, even when there is little logic.
 - Business rules and heavy transformations live here: joins, aggregations, unpivots, derived columns.
 - Surrogate keys are always generated here, never in staging or marts.
-- Reads only `ref()` of staging or other intermediate models, never `source()` or marts.
+- Reads only `ref()` of staging models, other intermediate models or seeds, never `source()` or marts. Seeds hold mappings maintained by hand that the source does not have, such as the region of a state.
 
 ## Names and location
 - `int_camara__<subject>_<entity>` (`int_camara__partidos_partidos`), in `models/camara/<subject>/intermediate/`.
-- The database is `dataplatform-camara-{env}-db-intermediate`. `+schema` is not configured in `dbt_project.yml` yet: do not work around it with `config()` in the model.
+- The database is `dataplatform-camara-{env}-db-intermediate`, set by `+schema: intermediate` for each subject in `dbt_project.yml`: a new subject folder needs the entry there, never `config()` in the model. On the `ci` target every layer goes to the pull request database.
+- Dimensions that belong to no single subject (calendar, state) go in `models/camara/comum/`, and `comum` is their `<subject>`.
 
 ## Formatting
 - Same as staging (`staging-sql.md`): lowercase, 4 spaces, one field per line with leading commas, no `config()`, one newline at the end.
