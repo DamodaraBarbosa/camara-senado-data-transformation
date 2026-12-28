@@ -4,7 +4,7 @@ with
         from {{ ref("int_camara__partidos_partidos") }}
     )
 
-    , dim_partido as (
+    , dim_partidos as (
         select
             sk_partido
             , id_partido
@@ -20,4 +20,4 @@ with
     )
 
 select *
-from dim_partido
+from dim_partidos

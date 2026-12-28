@@ -217,10 +217,12 @@ dbt docs serve
 | Type | Pattern | Example | Location |
 |------|---------|---------|----------|
 | Staging Models | `stg_camara__<bundle>_<name>` | `stg_camara__partidos_ids` | `models/camara/partidos/staging/` |
-| Intermediate | `int_<transformation>` | `int_votos_agregados` | `models/camara/votacoes/intermediate/` |
-| Marts | `fato_<entity>` / `dim_<entity>` | `fato_votos`, `dim_deputados` | `models/camara/votacoes/marts/` |
+| Intermediate | `int_camara__<subject>_<entity>` | `int_camara__votacoes_votos` | `models/camara/votacoes/intermediate/` |
+| Marts | `fact_<events>` / `dim_<entities>` (plural) | `fact_votos`, `dim_deputados` | `models/camara/votacoes/marts/` |
 | Tests | Descriptive snake_case | `test_id_nunca_null` | `tests/` |
 | Seeds | `seed_<name>` | `seed_municipios.csv` | `seeds/` |
+
+The rules for each layer are in `.claude/rules/`.
 
 **Subjects:**
 - `models/camara/blocos/` - Parliamentary blocs
