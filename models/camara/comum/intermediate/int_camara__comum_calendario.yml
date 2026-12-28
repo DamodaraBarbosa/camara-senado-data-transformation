@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: int_camara__comum_calendario
+    description: "Intermediate model for the calendar: generated dates from 1991-01-01 to the end of the fourth year after the current one, one row per date. The last month with data comes from stg_camara__deputados_despesas."
+    columns:
+      - name: sk_data
+        description: "Surrogate key of the date, generated from data with dbt_utils.generate_surrogate_key."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: data
+        description: "Calendar date."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: ano
+        description: "Year of the date."
+        data_tests:
+          - not_null
+
+      - name: mes
+        description: "Month number, from 1 to 12."
+        data_tests:
+          - not_null
+
+      - name: nome_mes
+        description: "Month name in Portuguese."
+
+      - name: dia_semana
+        description: "Weekday name in Portuguese."
+
+      - name: ano_eleitoral
+        description: "True in even years, when Brazil holds general or municipal elections."
+
+      - name: periodo_comparavel
+        description: "True when the month is not later than the month of the latest expense competence, to compare the same period across years."
+
+      - name: ingestion_date
+        description: "Latest ingestion date of the expenses, which define periodo_comparavel."

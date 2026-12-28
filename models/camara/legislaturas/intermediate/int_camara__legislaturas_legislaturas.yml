@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: int_camara__legislaturas_legislaturas
+    description: "Intermediate model for the legislatures: from the 49th to the latest one of stg_camara__legislaturas_ids, one row per legislature. Dates come from the source when it has the legislature and are calculated otherwise."
+    columns:
+      - name: sk_legislatura
+        description: "Surrogate key of the legislature, generated from id_legislatura with dbt_utils.generate_surrogate_key."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: id_legislatura
+        description: "Legislature number."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: data_inicio
+        description: "Start date of the legislature."
+        data_tests:
+          - not_null
+
+      - name: data_fim
+        description: "End date of the legislature."
+        data_tests:
+          - not_null
+
+      - name: ingestion_date
+        description: "Latest ingestion date of the legislatures."

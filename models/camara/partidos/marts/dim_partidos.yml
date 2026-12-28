@@ -37,5 +37,8 @@ models:
       - name: url_logo
         description: "Party logo URL."
 
+      - name: federacao
+        description: "Name of the party federation the party belongs to. Null when it is in none."
+
       - name: ingestion_date
         description: "Date the record was ingested into the raw layer."
