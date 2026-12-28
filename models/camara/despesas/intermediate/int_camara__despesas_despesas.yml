@@ -1,0 +1,112 @@
+version: 2
+
+models:
+  - name: int_camara__despesas_despesas
+    description: "Intermediate model for the expenses of stg_camara__deputados_despesas with the surrogate keys of the dimensions, one row per expense."
+    columns:
+      - name: sk_despesa
+        description: "Surrogate key of the expense, generated from the deputy or account name, competence, quota, document, installment, date, document amount and a row number for identical rows."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: sk_data
+        description: "Surrogate key of the document date. Null when the date is missing."
+        data_tests:
+          - relationships:
+              to: ref('int_camara__comum_calendario')
+              field: sk_data
+
+      - name: data_documento
+        description: "Document issue date. Null when missing or invalid."
+
+      - name: sk_deputado
+        description: "Surrogate key of the deputy. Null for leadership accounts and for deputies who are not in the dimension."
+        data_tests:
+          - relationships:
+              to: ref('int_camara__deputados_deputados')
+              field: sk_deputado
+
+      - name: id_deputado
+        description: "Deputy identifier. Null for leadership accounts."
+
+      - name: sk_partido
+        description: "Surrogate key of the party informed in the expense. Null when the expense has no party."
+        data_tests:
+          - relationships:
+              to: ref('int_camara__partidos_partidos')
+              field: sk_partido
+
+      - name: id_partido
+        description: "Party identifier in the Chamber API."
+
+      - name: sigla_partido
+        description: "Party acronym informed in the expense."
+
+      - name: sk_uf
+        description: "Surrogate key of the state. Null when the expense has no state or has NA."
+        data_tests:
+          - relationships:
+              to: ref('int_camara__comum_ufs')
+              field: sk_uf
+
+      - name: sigla_uf
+        description: "State abbreviation informed in the expense."
+
+      - name: sk_legislatura
+        description: "Surrogate key of the legislature."
+        data_tests:
+          - relationships:
+              to: ref('int_camara__legislaturas_legislaturas')
+              field: sk_legislatura
+
+      - name: id_legislatura
+        description: "Legislature number."
+
+      - name: sk_tipo_despesa
+        description: "Surrogate key of the expense type."
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('int_camara__despesas_tipos_despesa')
+              field: sk_tipo_despesa
+
+      - name: cod_sub_cota
+        description: "Code of the quota the expense belongs to."
+        data_tests:
+          - not_null
+
+      - name: ano
+        description: "Year of the expense competence."
+        data_tests:
+          - not_null
+
+      - name: mes
+        description: "Month of the expense competence."
+        data_tests:
+          - not_null
+
+      - name: cod_documento
+        description: "Document code in the source (degenerate dimension)."
+
+      - name: cnpj_cpf_fornecedor
+        description: "Supplier CNPJ or CPF, digits only (degenerate dimension)."
+
+      - name: valor_documento
+        description: "Document amount. Negative for reversals."
+
+      - name: valor_glosa
+        description: "Disallowed amount."
+
+      - name: valor_liquido
+        description: "Net amount with the sign of valor_documento, except for the types 40 and 996, which have the opposite sign, as the Chamber published them before 2026-12-24. The absolute value is the one of the source."
+        data_tests:
+          - not_null
+
+      - name: valor_liquido_fonte
+        description: "Net amount exactly as the Chamber publishes it. Since the ingestion of 2026-12-24 it comes negative for most expenses with a positive document amount."
+        data_tests:
+          - not_null
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."

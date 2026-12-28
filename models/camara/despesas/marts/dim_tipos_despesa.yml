@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: dim_tipos_despesa
+    description: "Expense type dimension, built from int_camara__despesas_tipos_despesa, one row per quota code."
+    columns:
+      - name: sk_tipo_despesa
+        description: "Surrogate key of the expense type, generated from cod_sub_cota with dbt_utils.generate_surrogate_key."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: cod_sub_cota
+        description: "Code of the quota the expense belongs to."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: descricao
+        description: "Description of the expense type, as in the source."
+        data_tests:
+          - not_null
+
+      - name: passagem_aerea
+        description: "True for the air ticket types, whose description starts with PASSAGEM AÉREA."
+        data_tests:
+          - not_null
+
+      - name: ingestion_date
+        description: "Latest ingestion date of the expenses of the type."
