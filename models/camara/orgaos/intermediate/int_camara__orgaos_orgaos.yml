@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: int_camara__orgaos_orgaos
+    description: "Intermediate model for the bodies: stg_camara__orgaos_ids plus the bodies that only appear in stg_camara__deputados_orgaos or stg_camara__orgaos_membros, one row per body."
+    columns:
+      - name: sk_orgao
+        description: "Surrogate key of the body, generated from id_orgao with dbt_utils.generate_surrogate_key."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: id_orgao
+        description: "Body identifier in the Chamber API."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: sigla
+        description: "Body acronym."
+
+      - name: nome
+        description: "Body name."
+
+      - name: tipo_orgao
+        description: "Body type. Null for the bodies that are only known from memberships."
+
+      - name: comissao_mp
+        description: "True for the committees of provisional measures, by the type or, without it, by the MPV acronym."
+        data_tests:
+          - not_null
+
+      - name: ingestion_date
+        description: "Ingestion date of the record the body comes from."
