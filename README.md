@@ -20,6 +20,7 @@ source .venv/bin/activate
 
 ```bash
 pip install -r requirements.txt
+dbt deps
 ```
 
 ### 3. Load the environment variables
@@ -133,6 +134,7 @@ To see locally what a branch would build:
 
 ```bash
 git worktree add .base origin/develop
+dbt deps --project-dir .base
 dbt parse --target dev --project-dir .base --profiles-dir "$PWD"
 dbt ls --select state:modified+ --state .base/target --resource-type model test
 git worktree remove --force .base
