@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: int_camara__deputados_deputados
+    description: "Intermediate model for the deputies (stg_camara__deputados_ids), current state, one row per deputy. The age bracket is calculated on the ingestion date."
+    columns:
+      - name: sk_deputado
+        description: "Surrogate key of the deputy, generated from id_deputado with dbt_utils.generate_surrogate_key."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: id_deputado
+        description: "Deputy identifier in the Chamber API."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: nome_parlamentar
+        description: "Electoral name in the latest status (ultimoStatus.nomeEleitoral)."
+        data_tests:
+          - not_null
+
+      - name: sexo
+        description: "Sex of the deputy."
+        data_tests:
+          - accepted_values:
+              values: ["M", "F"]
+
+      - name: escolaridade
+        description: "Education level as informed by the source. Null when not informed."
+
+      - name: faixa_etaria
+        description: "Age bracket on the ingestion date."
+        data_tests:
+          - accepted_values:
+              values: ["Até 29", "30 a 39", "40 a 49", "50 a 59", "60 a 69", "70 ou mais"]
+
+      - name: situacao_atual
+        description: "Situation in the latest status (ultimoStatus.situacao)."
+        data_tests:
+          - accepted_values:
+              values: ["Exercício", "Suplência", "Licença", "Vacância", "Suspenso"]
+
+      - name: url_foto
+        description: "Photo URL in the latest status."
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."
