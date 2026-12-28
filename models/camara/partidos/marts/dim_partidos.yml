@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: dim_partido
+  - name: dim_partidos
     description: "Party dimension of the Chamber, built from int_camara__partidos_partidos, one row per party."
     columns:
       - name: sk_partido
