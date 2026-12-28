@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: int_camara__partidos_partidos
-    description: "Intermediate model for the Chamber parties: selected columns of stg_camara__partidos_ids with the surrogate key sk_partido, one row per party."
+    description: "Intermediate model for the Chamber parties: selected columns of stg_camara__partidos_ids with the surrogate key sk_partido and the federation of the party from stg_camara__blocos_partidos and stg_camara__blocos_ids, one row per party."
     columns:
       - name: sk_partido
         description: "Surrogate key of the party, generated from id_partido with dbt_utils.generate_surrogate_key."
@@ -36,6 +36,9 @@ models:
 
       - name: url_logo
         description: "Party logo URL."
+
+      - name: federacao
+        description: "Name of the party federation the party belongs to. Null when it is in none."
 
       - name: ingestion_date
         description: "Date the record was ingested into the raw layer."

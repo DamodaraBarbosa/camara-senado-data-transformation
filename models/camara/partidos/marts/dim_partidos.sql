@@ -15,6 +15,7 @@ with
             , lider_nome
             , lider_url_foto
             , url_logo
+            , federacao
             , ingestion_date
         from int_camara__partidos_partidos
     )
