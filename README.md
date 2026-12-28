@@ -52,6 +52,7 @@ You should see a success message showing that the connection to Athena works.
 │       │   ├── staging/
 │       │   ├── intermediate/
 │       │   └── marts/
+│       ├── comum/                       → Dimensions shared by all subjects (no staging)
 │       └── deputados/ ... (11 subjects, same structure)
 ├── catalog/raw_tables.json              → Manifest of the raw tables (copy from the ingestion repo)
 ├── scripts/                             → check_sources.py, infer_columns.py
@@ -241,16 +242,15 @@ The rules for each layer are in `.claude/rules/`.
 
 ## 🗄️ Database/Schema Configuration
 
-Each model can be materialized in a different database with:
+Each layer is written to its own database, set in `dbt_project.yml` (never with `config()` in a model):
 
-```sql
-{{ config(
-    schema='dataplatform-camara-dev-db-intermediate',
-    materialized='table'
-) }}
+| Layer | Database on `dev` and `prod` | Database on `ci` |
+|-------|------------------------------|------------------|
+| staging and seeds | `dataplatform-camara-<env>-db-staging` | `dataplatform-camara-dev-db-ci-pr-<number>` |
+| intermediate | `dataplatform-camara-<env>-db-intermediate` | same as above |
+| marts | `dataplatform-camara-<env>-db-marts` | same as above |
 
-SELECT * FROM ...
-```
+`macros/generate_schema_name.sql` replaces the `-staging` suffix of the target schema with the layer.
 
 ---
 
@@ -275,8 +275,8 @@ SELECT * FROM ...
 ## 🤝 Next Steps
 
 1. Create the `stg_*` models for the remaining subjects (one PR per subject)
-2. Configure `+schema` for intermediate and marts once there are models
+2. Build the intermediate and marts models of the dimensional model
 
 ---
 
-**Last updated**: 2026-12-23
+**Last updated**: 2026-12-28

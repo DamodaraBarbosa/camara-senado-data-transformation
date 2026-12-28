@@ -11,8 +11,10 @@ paths:
 
 ## Names and location
 - `dim_<entities>` for dimensions and `fact_<events>` for facts, with the entity in Portuguese and in the plural: `dim_partidos`, `fact_votos`.
+- `bridge_<entities>_<entities>` for many-to-many links between two dimensions: `bridge_deputados_profissoes`. It follows the same rules as facts.
 - In `models/camara/<subject>/marts/`.
-- The database is `dataplatform-camara-{env}-db-marts`. `+schema` is not configured in `dbt_project.yml` yet: do not work around it with `config()` in the model.
+- The database is `dataplatform-camara-{env}-db-marts`, set by `+schema: marts` for each subject in `dbt_project.yml`: a new subject folder needs the entry there, never `config()` in the model. On the `ci` target every layer goes to the pull request database.
+- Dimensions that belong to no single subject (calendar, state) go in `models/camara/comum/`, and `comum` is their `<subject>`.
 
 ## Formatting
 - Same as staging (`staging-sql.md`): lowercase, 4 spaces, one field per line with leading commas, no `config()`, one newline at the end.
