@@ -108,7 +108,9 @@ Every target reads the prod raw, which keeps one almost complete snapshot per we
 dbt build --select stg_camara__<subject>_<name> --vars '{raw_sample_days: 0}'
 ```
 
-If the ingestion stops for longer than that window, the dev tables come out empty. A push to `develop` builds only what changed since the last successful deploy; `main` and the weekly schedule build everything.
+If the ingestion stops for longer than that window, the dev tables come out empty. A push to `develop` or `main` builds only what changed since the last successful deploy of that branch, reading unchanged parents from the same environment; the weekly schedule builds everything.
+
+A merge to `main` therefore does not reload unchanged models, and a change that dbt does not detect (see below) only reaches prod on the next schedule. If the weekly run fails, re-run it: a later merge does not rebuild what it left behind.
 
 ---
 
