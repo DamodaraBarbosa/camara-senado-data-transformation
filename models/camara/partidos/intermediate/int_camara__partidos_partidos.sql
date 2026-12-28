@@ -32,5 +32,20 @@ with
         from stg_camara__partidos_ids
     )
 
+    , int_camara__partidos_partidos as (
+        select
+            sk_partido
+            , id_partido
+            , sigla
+            , nome
+            , id_legislatura_status
+            , status_situacao
+            , lider_nome
+            , lider_url_foto
+            , url_logo
+            , ingestion_date
+        from partidos_with_sk
+    )
+
 select *
-from partidos_with_sk
+from int_camara__partidos_partidos
