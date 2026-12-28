@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: dim_profissoes
+    description: "Profession and occupation dimension, built from int_camara__deputados_profissoes, one row per title and type."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "titulo"
+            - "tipo"
+    columns:
+      - name: sk_profissao
+        description: "Surrogate key, generated from the lowercase title and the type with dbt_utils.generate_surrogate_key."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: titulo
+        description: "Title of the profession or occupation."
+        data_tests:
+          - not_null
+
+      - name: tipo
+        description: "Whether the title is a profession or an occupation."
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ["Profissão", "Ocupação"]
+
+      - name: ingestion_date
+        description: "Latest ingestion date of the records with the title."
