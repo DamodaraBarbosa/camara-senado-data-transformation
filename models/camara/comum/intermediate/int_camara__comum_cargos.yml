@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: int_camara__comum_cargos
+    description: "Intermediate model for the positions: distinct titles of the board, leaderships, bodies, fronts and groups (stg_camara__legislaturas_mesa, stg_camara__legislaturas_lideres, stg_camara__deputados_orgaos, stg_camara__orgaos_membros, stg_camara__frentes_membros and stg_camara__grupos_membros), one row per title and context."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "titulo"
+            - "contexto"
+    columns:
+      - name: sk_cargo
+        description: "Surrogate key of the position, generated from the lowercase title and the context with dbt_utils.generate_surrogate_key."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: titulo
+        description: "Title of the position."
+        data_tests:
+          - not_null
+
+      - name: contexto
+        description: "Where the position exists."
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ["Mesa", "Liderança", "Órgão", "Frente", "Grupo"]
+
+      - name: e_presidencia
+        description: "True when the title is Presidente (vice-presidents are not included)."
+        data_tests:
+          - not_null
+
+      - name: ingestion_date
+        description: "Latest ingestion date of the records with the title."

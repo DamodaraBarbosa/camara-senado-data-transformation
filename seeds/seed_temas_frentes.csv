@@ -1,0 +1,286 @@
+palavra,tema,prioridade
+saude,Saúde,1
+neurodivers,Saúde,1
+cancer,Saúde,1
+doenca,Saúde,1
+hepatite,Saúde,1
+hospital,Saúde,1
+hospitai,Saúde,1
+tuberculose,Saúde,1
+oftalmolog,Saúde,1
+optometr,Saúde,1
+nicotina,Saúde,1
+santas,Saúde,1
+medic,Saúde,1
+enfermagem,Saúde,1
+farma,Saúde,1
+odontolog,Saúde,1
+psicolog,Saúde,1
+nutri,Saúde,1
+endemia,Saúde,1
+transplante,Saúde,1
+diabete,Saúde,1
+autis,Saúde,1
+obesidade,Saúde,1
+vacina,Saúde,1
+integrativa,Saúde,1
+doacao,Saúde,1
+alzheimer,Saúde,1
+fibromialgia,Saúde,1
+hemofilia,Saúde,1
+aids,Saúde,1
+sangue,Saúde,1
+educac,Educação,2
+ensino,Educação,2
+universidade,Educação,2
+escola,Educação,2
+leitura,Educação,2
+livro,Educação,2
+estudant,Educação,2
+institutos,Educação,2
+alfabetiz,Educação,2
+creche,Educação,2
+professor,Educação,2
+magisterio,Educação,2
+ambient,Meio Ambiente,3
+sustentav,Meio Ambiente,3
+clima,Meio Ambiente,3
+amazonia,Meio Ambiente,3
+florest,Meio Ambiente,3
+cerrado,Meio Ambiente,3
+caatinga,Meio Ambiente,3
+pantanal,Meio Ambiente,3
+bioma,Meio Ambiente,3
+residuo,Meio Ambiente,3
+recicla,Meio Ambiente,3
+saneamento,Meio Ambiente,3
+hidric,Meio Ambiente,3
+agua,Meio Ambiente,3
+rios,Meio Ambiente,3
+animai,Meio Ambiente,3
+animal,Meio Ambiente,3
+fauna,Meio Ambiente,3
+oceano,Meio Ambiente,3
+carbono,Meio Ambiente,3
+mata,Meio Ambiente,3
+agro,Agropecuária,4
+agricul,Agropecuária,4
+pecuaria,Agropecuária,4
+rural,Agropecuária,4
+pesca,Agropecuária,4
+aquicultura,Agropecuária,4
+leite,Agropecuária,4
+ovino,Agropecuária,4
+cafe,Agropecuária,4
+silvicultura,Agropecuária,4
+produtores,Agropecuária,4
+suinocultura,Agropecuária,4
+ovinocaprino,Agropecuária,4
+bovinocultura,Agropecuária,4
+erva-mate,Agropecuária,4
+rodeio,Agropecuária,4
+vaquejada,Agropecuária,4
+fundiaria,Agropecuária,4
+cacau,Agropecuária,4
+fruticultura,Agropecuária,4
+apicultura,Agropecuária,4
+vitivinic,Agropecuária,4
+cooperativ,Agropecuária,4
+frencoop,Agropecuária,4
+alimentar,Agropecuária,4
+seguranca,Segurança Pública,5
+policia,Segurança Pública,5
+policiais,Segurança Pública,5
+drogas,Segurança Pública,5
+armas,Segurança Pública,5
+guardas,Segurança Pública,5
+bombeiro,Segurança Pública,5
+militar,Segurança Pública,5
+forcas,Segurança Pública,5
+prisiona,Segurança Pública,5
+penitenci,Segurança Pública,5
+violencia,Segurança Pública,5
+crime,Segurança Pública,5
+criminal,Segurança Pública,5
+trafico,Segurança Pública,5
+pirataria,Segurança Pública,5
+contrabando,Segurança Pública,5
+transporte,Infraestrutura e Transporte,6
+rodovia,Infraestrutura e Transporte,6
+ferrovia,Infraestrutura e Transporte,6
+ferrovi,Infraestrutura e Transporte,6
+porto,Infraestrutura e Transporte,6
+aeroporto,Infraestrutura e Transporte,6
+taxista,Infraestrutura e Transporte,6
+motorista,Infraestrutura e Transporte,6
+ciclomobilidade,Infraestrutura e Transporte,6
+correios,Infraestrutura e Transporte,6
+aviacao,Infraestrutura e Transporte,6
+aeronaut,Infraestrutura e Transporte,6
+navegacao,Infraestrutura e Transporte,6
+hidrovia,Infraestrutura e Transporte,6
+logistica,Infraestrutura e Transporte,6
+duplicac,Infraestrutura e Transporte,6
+br-,Infraestrutura e Transporte,6
+obras,Infraestrutura e Transporte,6
+construcao,Infraestrutura e Transporte,6
+habitacao,Infraestrutura e Transporte,6
+mobilidade,Infraestrutura e Transporte,6
+transito,Infraestrutura e Transporte,6
+infraestrutura,Infraestrutura e Transporte,6
+urban,Infraestrutura e Transporte,6
+pavimentac,Infraestrutura e Transporte,6
+energia,Energia e Mineração,7
+energetic,Energia e Mineração,7
+eletric,Energia e Mineração,7
+eletrosul,Energia e Mineração,7
+eletrobras,Energia e Mineração,7
+eletronorte,Energia e Mineração,7
+etanol,Energia e Mineração,7
+petroleo,Energia e Mineração,7
+gas\b,Energia e Mineração,7
+combusti,Energia e Mineração,7
+biodiesel,Energia e Mineração,7
+biocombusti,Energia e Mineração,7
+mineracao,Energia e Mineração,7
+mineral,Energia e Mineração,7
+carvao,Energia e Mineração,7
+hidreletric,Energia e Mineração,7
+usina,Energia e Mineração,7
+petrobras,Energia e Mineração,7
+nuclear,Energia e Mineração,7
+hidrogenio,Energia e Mineração,7
+solar,Energia e Mineração,7
+eolic,Energia e Mineração,7
+ciencia,Ciência e Tecnologia,8
+tecnolog,Ciência e Tecnologia,8
+inovac,Ciência e Tecnologia,8
+pesquisa,Ciência e Tecnologia,8
+informatica,Ciência e Tecnologia,8
+digital,Ciência e Tecnologia,8
+internet,Ciência e Tecnologia,8
+telecomunic,Ciência e Tecnologia,8
+radiodifus,Ciência e Tecnologia,8
+comunicac,Ciência e Tecnologia,8
+ciber,Ciência e Tecnologia,8
+inteligencia,Ciência e Tecnologia,8
+espacial,Ciência e Tecnologia,8
+cultur,"Cultura, Esporte e Turismo",9
+capoeira,"Cultura, Esporte e Turismo",9
+hotelaria,"Cultura, Esporte e Turismo",9
+esport,"Cultura, Esporte e Turismo",9
+futebol,"Cultura, Esporte e Turismo",9
+turismo,"Cultura, Esporte e Turismo",9
+patrimonio,"Cultura, Esporte e Turismo",9
+artes,"Cultura, Esporte e Turismo",9
+artista,"Cultura, Esporte e Turismo",9
+museu,"Cultura, Esporte e Turismo",9
+musica,"Cultura, Esporte e Turismo",9
+audiovisual,"Cultura, Esporte e Turismo",9
+cinema,"Cultura, Esporte e Turismo",9
+jogos,"Cultura, Esporte e Turismo",9
+lazer,"Cultura, Esporte e Turismo",9
+desport,"Cultura, Esporte e Turismo",9
+direitos,Direitos Humanos e Cidadania,10
+humanos,Direitos Humanos e Cidadania,10
+mulher,Direitos Humanos e Cidadania,10
+crianca,Direitos Humanos e Cidadania,10
+adolescente,Direitos Humanos e Cidadania,10
+juventude,Direitos Humanos e Cidadania,10
+idoso,Direitos Humanos e Cidadania,10
+deficiencia,Direitos Humanos e Cidadania,10
+indigena,Direitos Humanos e Cidadania,10
+pedofilia,Direitos Humanos e Cidadania,10
+quilombo,Direitos Humanos e Cidadania,10
+migrante,Direitos Humanos e Cidadania,10
+povos,Direitos Humanos e Cidadania,10
+comunidades,Direitos Humanos e Cidadania,10
+racial,Direitos Humanos e Cidadania,10
+igualdade,Direitos Humanos e Cidadania,10
+lgbt,Direitos Humanos e Cidadania,10
+refugiad,Direitos Humanos e Cidadania,10
+inclusao,Direitos Humanos e Cidadania,10
+assistencia,Direitos Humanos e Cidadania,10
+adocao,Direitos Humanos e Cidadania,10
+consumidor,Direitos Humanos e Cidadania,10
+liberdade,Direitos Humanos e Cidadania,10
+tutelar,Direitos Humanos e Cidadania,10
+religio,Religião e Família,11
+crista,Religião e Família,11
+catolic,Religião e Família,11
+evangelic,Religião e Família,11
+familia,Religião e Família,11
+vida,Religião e Família,11
+aborto,Religião e Família,11
+trabalh,Trabalho e Previdência,12
+previdencia,Trabalho e Previdência,12
+aposentad,Trabalho e Previdência,12
+pensionist,Trabalho e Previdência,12
+sindica,Trabalho e Previdência,12
+emprego,Trabalho e Previdência,12
+profissional,Trabalho e Previdência,12
+profissionais,Trabalho e Previdência,12
+categoria,Trabalho e Previdência,12
+servidor,Trabalho e Previdência,12
+agentes,Trabalho e Previdência,12
+comerciario,Trabalho e Previdência,12
+contabil,Trabalho e Previdência,12
+despachante,Trabalho e Previdência,12
+industria,Economia e Indústria,13
+comercio,Economia e Indústria,13
+econom,Economia e Indústria,13
+empreendedor,Economia e Indústria,13
+empresa,Economia e Indústria,13
+micro,Economia e Indústria,13
+tribut,Economia e Indústria,13
+fiscal,Economia e Indústria,13
+financ,Economia e Indústria,13
+mercado,Economia e Indústria,13
+competitiv,Economia e Indústria,13
+producao,Economia e Indústria,13
+produtiva,Economia e Indústria,13
+setor,Economia e Indústria,13
+textil,Economia e Indústria,13
+calcad,Economia e Indústria,13
+coureiro,Economia e Indústria,13
+imobiliario,Economia e Indústria,13
+seguro,Economia e Indústria,13
+exporta,Economia e Indústria,13
+investimento,Economia e Indústria,13
+credito,Economia e Indústria,13
+reforma,Administração Pública e Justiça,14
+justica,Administração Pública e Justiça,14
+advocacia,Administração Pública e Justiça,14
+judici,Administração Pública e Justiça,14
+advogad,Administração Pública e Justiça,14
+defensor,Administração Pública e Justiça,14
+desburocratiz,Administração Pública e Justiça,14
+legislativ,Administração Pública e Justiça,14
+corrupcao,Administração Pública e Justiça,14
+municip,Administração Pública e Justiça,14
+prefeito,Administração Pública e Justiça,14
+vereador,Administração Pública e Justiça,14
+federativ,Administração Pública e Justiça,14
+pacto,Administração Pública e Justiça,14
+gestao,Administração Pública e Justiça,14
+publico,Administração Pública e Justiça,14
+publica,Administração Pública e Justiça,14
+servico,Administração Pública e Justiça,14
+estado,Administração Pública e Justiça,14
+soberania,Administração Pública e Justiça,14
+eleitoral,Administração Pública e Justiça,14
+democracia,Administração Pública e Justiça,14
+congresso,Administração Pública e Justiça,14
+regiao,Desenvolvimento Regional,15
+regional,Desenvolvimento Regional,15
+nordeste,Desenvolvimento Regional,15
+norte,Desenvolvimento Regional,15
+sudeste,Desenvolvimento Regional,15
+semiarido,Desenvolvimento Regional,15
+semi-arido,Desenvolvimento Regional,15
+centro-oeste,Desenvolvimento Regional,15
+fluminense,Desenvolvimento Regional,15
+vale,Desenvolvimento Regional,15
+francisco,Desenvolvimento Regional,15
+fronteira,Desenvolvimento Regional,15
+desenvolvimento,Desenvolvimento Regional,15

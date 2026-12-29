@@ -1,0 +1,105 @@
+version: 2
+
+models:
+  - name: int_camara__legislaturas_cargos
+    description: "Intermediate model for the positions of the legislature: board (stg_camara__legislaturas_mesa) and leaderships (stg_camara__legislaturas_lideres), one row per deputy, context, title, caucus and start date."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_deputado"
+            - "contexto"
+            - "titulo"
+            - "bancada_tipo"
+            - "bancada_nome"
+            - "data_inicio"
+    columns:
+      - name: sk_cargo_legislatura
+        description: "Surrogate key, generated from id_deputado, context, lowercase title, caucus type and name and start date."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: sk_deputado
+        description: "Surrogate key of the deputy. Null when the deputy is not in the dimension."
+        data_tests:
+          - relationships:
+              to: ref('int_camara__deputados_deputados')
+              field: sk_deputado
+
+      - name: id_deputado
+        description: "Deputy identifier in the Chamber API."
+        data_tests:
+          - not_null
+
+      - name: sk_legislatura
+        description: "Surrogate key of the legislature."
+        data_tests:
+          - relationships:
+              to: ref('int_camara__legislaturas_legislaturas')
+              field: sk_legislatura
+
+      - name: id_legislatura
+        description: "Legislature number."
+        data_tests:
+          - not_null
+
+      - name: sk_cargo
+        description: "Surrogate key of the position."
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('int_camara__comum_cargos')
+              field: sk_cargo
+
+      - name: titulo
+        description: "Title of the position, as in the dimension."
+        data_tests:
+          - not_null
+
+      - name: contexto
+        description: "Board (Mesa) or leadership (Liderança)."
+        data_tests:
+          - accepted_values:
+              values: ["Mesa", "Liderança"]
+
+      - name: sk_partido
+        description: "Surrogate key of the party. Null when the party is not found."
+        data_tests:
+          - relationships:
+              to: ref('int_camara__partidos_partidos')
+              field: sk_partido
+
+      - name: id_partido
+        description: "Party identifier in the Chamber API."
+
+      - name: sigla_partido
+        description: "Party acronym informed by the source."
+
+      - name: sk_data_inicio
+        description: "Surrogate key of the start date."
+        data_tests:
+          - relationships:
+              to: ref('int_camara__comum_calendario')
+              field: sk_data
+
+      - name: data_inicio
+        description: "Start date in the position."
+
+      - name: sk_data_fim
+        description: "Surrogate key of the end date. Null while the position is held."
+        data_tests:
+          - relationships:
+              to: ref('int_camara__comum_calendario')
+              field: sk_data
+
+      - name: data_fim
+        description: "End date in the position. Null while the position is held."
+
+      - name: bancada_tipo
+        description: "Type of the caucus led. Null for the board."
+
+      - name: bancada_nome
+        description: "Name of the caucus led. Null for the board."
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."
