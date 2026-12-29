@@ -1,0 +1,100 @@
+version: 2
+
+models:
+  - name: int_camara__votacoes_votos
+    description: "Intermediate model for the individual votes (stg_camara__votacoes_votos), with the orientations of party and government, one row per voting and deputy."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_votacao"
+            - "id_deputado"
+    columns:
+      - name: sk_voto
+        description: "Surrogate key of the vote, generated from id_votacao and id_deputado with dbt_utils.generate_surrogate_key."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: sk_votacao
+        description: "Surrogate key of the voting."
+        data_tests:
+          - relationships:
+              to: ref('int_camara__votacoes_votacoes')
+              field: sk_votacao
+
+      - name: id_votacao
+        description: "Voting identifier in the Chamber API."
+        data_tests:
+          - not_null
+
+      - name: sk_data
+        description: "Surrogate key of the voting date."
+        data_tests:
+          - relationships:
+              to: ref('int_camara__comum_calendario')
+              field: sk_data
+
+      - name: data
+        description: "Voting date."
+
+      - name: sk_deputado
+        description: "Surrogate key of the deputy. Null when the deputy is not in the dimension."
+        data_tests:
+          - relationships:
+              to: ref('int_camara__deputados_deputados')
+              field: sk_deputado
+
+      - name: id_deputado
+        description: "Deputy identifier in the Chamber API."
+        data_tests:
+          - not_null
+
+      - name: sk_partido
+        description: "Surrogate key of the party at the vote."
+        data_tests:
+          - relationships:
+              to: ref('int_camara__partidos_partidos')
+              field: sk_partido
+
+      - name: id_partido
+        description: "Party identifier in the Chamber API."
+
+      - name: sigla_partido
+        description: "Party acronym at the vote."
+
+      - name: sk_uf
+        description: "Surrogate key of the state."
+        data_tests:
+          - relationships:
+              to: ref('int_camara__comum_ufs')
+              field: sk_uf
+
+      - name: sigla_uf
+        description: "State acronym at the vote."
+
+      - name: voto
+        description: "Vote cast. Artigo 17 is the president, who does not vote. Null when the source informs none."
+        data_tests:
+          - accepted_values:
+              values: ["Sim", "Não", "Obstrução", "Abstenção", "Artigo 17"]
+
+      - name: orientacao_partido
+        description: "Orientation of the party, its federation or its block. Null when none is found."
+        data_tests:
+          - accepted_values:
+              values: ["Sim", "Não", "Obstrução", "Liberado"]
+
+      - name: orientacao_governo
+        description: "Orientation of the government."
+        data_tests:
+          - accepted_values:
+              values: ["Sim", "Não", "Obstrução", "Liberado"]
+
+      - name: seguiu_partido
+        description: "True when the vote equals a Sim, Não or Obstrução orientation of the party. Null without such orientation or vote."
+
+      - name: seguiu_governo
+        description: "True when the vote equals a Sim, Não or Obstrução orientation of the government. Null without such orientation or vote."
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."
