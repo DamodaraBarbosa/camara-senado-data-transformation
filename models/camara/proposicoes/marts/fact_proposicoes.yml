@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: fact_proposicoes
+    description: "Fact of the propositions, built from int_camara__proposicoes_apresentacoes, one row per proposition."
+    columns:
+      - name: sk_proposicao
+        description: "Surrogate key of the proposition."
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              to: ref('dim_proposicoes')
+              field: sk_proposicao
+
+      - name: id_proposicao
+        description: "Proposition identifier in the Chamber API."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: sk_data
+        description: "Surrogate key of the presentation date."
+        data_tests:
+          - relationships:
+              to: ref('dim_calendario')
+              field: sk_data
+
+      - name: data_apresentacao
+        description: "Date the proposition was presented."
+
+      - name: sk_orgao
+        description: "Surrogate key of the body of the latest status."
+        data_tests:
+          - relationships:
+              to: ref('dim_orgaos')
+              field: sk_orgao
+
+      - name: id_orgao
+        description: "Body identifier in the Chamber API. Null when the source informs no status."
+
+      - name: sk_legislatura
+        description: "Surrogate key of the legislature of the presentation date."
+        data_tests:
+          - relationships:
+              to: ref('dim_legislaturas')
+              field: sk_legislatura
+
+      - name: id_legislatura
+        description: "Legislature number."
+
+      - name: qtd
+        description: "Always 1, to count propositions."
+        data_tests:
+          - not_null
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."
