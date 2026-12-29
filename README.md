@@ -114,6 +114,23 @@ A merge to `main` therefore does not reload unchanged models, and a change that 
 
 ---
 
+## 🐳 Image run by Airflow
+
+The last task of the ingestion DAGs (`run_dbt_build`, in `camara-senado-data-ingestion`) runs `dbt build` on ECS Fargate with the image of this repository's `Dockerfile`.
+
+- The `deploy` job publishes it to ECR (`dataplatform-dbt-<env>`, tags `latest` and the commit) after `dbt build` passes: `develop` → dev, `main` → prod.
+- The target, bucket and workgroup come from the ECS task definition (`environments/<env>/dbt.tf` in `camara-senado-data-infra`).
+- A new top-level folder that dbt needs must be added to both `Dockerfile` and `.dockerignore`.
+
+To check the image locally, without AWS access:
+
+```bash
+docker build -t dbt-camara .
+docker run --rm -e DEV_BUCKET=dataplatform-camara-dev-db dbt-camara dbt parse
+```
+
+---
+
 ## 🔁 CI on pull requests
 
 Pull requests to `develop` run the `build` job, which builds only what changed:

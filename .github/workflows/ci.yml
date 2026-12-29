@@ -160,3 +160,15 @@ jobs:
             echo "STATE_DIR=$RUNNER_TEMP/base/target" >> "$GITHUB_ENV"
           fi
       - run: dbt build ${STATE_DIR:+--select state:modified+ --defer --state "$STATE_DIR"}
+      # Image run by the last task of the ingestion DAGs (Airflow, on ECS). Published only after
+      # the build passed, so the weekly run never gets a version that failed here
+      - name: Log in to ECR
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - name: Publish the dbt image
+        env:
+          IMAGE: ${{ steps.ecr.outputs.registry }}/dataplatform-dbt-${{ github.ref_name == 'main' && 'prod' || 'dev' }}
+        run: |
+          docker build -t "$IMAGE:latest" -t "$IMAGE:${GITHUB_SHA::8}" .
+          docker push "$IMAGE:${GITHUB_SHA::8}"
+          docker push "$IMAGE:latest"
