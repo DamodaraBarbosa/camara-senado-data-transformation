@@ -1,0 +1,28 @@
+version: 2
+
+seeds:
+  - name: seed_bancadas
+    description: "Parties of the caucuses that orient votes under a name other than the party acronym, maintained by hand. Blocks have their names cut by the source: only the parties readable in the name are listed."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "sigla_bancada"
+            - "sigla_partido"
+    columns:
+      - name: sigla_bancada
+        description: "Caucus name, as in the orientations."
+        data_tests:
+          - not_null
+
+      - name: sigla_partido
+        description: "Party of the caucus."
+        data_tests:
+          - not_null
+
+      - name: prioridade
+        description: "1 alias of a party, 2 federation, 3 block: the lowest wins."
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: [1, 2, 3]
+              quote: false

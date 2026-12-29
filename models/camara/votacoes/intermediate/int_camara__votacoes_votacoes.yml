@@ -1,0 +1,91 @@
+version: 2
+
+models:
+  - name: int_camara__votacoes_votacoes
+    description: "Intermediate model for the votings (stg_camara__votacoes_ids), with the government orientation, one row per voting."
+    columns:
+      - name: sk_votacao
+        description: "Surrogate key of the voting, generated from id_votacao with dbt_utils.generate_surrogate_key."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: id_votacao
+        description: "Voting identifier in the Chamber API."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: sk_data
+        description: "Surrogate key of the voting date."
+        data_tests:
+          - relationships:
+              to: ref('int_camara__comum_calendario')
+              field: sk_data
+
+      - name: data
+        description: "Voting date."
+
+      - name: sk_orgao
+        description: "Surrogate key of the body that voted."
+        data_tests:
+          - relationships:
+              to: ref('int_camara__orgaos_orgaos')
+              field: sk_orgao
+
+      - name: id_orgao
+        description: "Body identifier in the Chamber API."
+
+      - name: sk_proposicao
+        description: "Surrogate key of the proposition. Null when the proposition of the voting id is not in the dimension."
+        data_tests:
+          - relationships:
+              to: ref('int_camara__proposicoes_proposicoes')
+              field: sk_proposicao
+
+      - name: id_proposicao
+        description: "Proposition identifier, from the start of the voting id. Null when not in the dimension."
+
+      - name: sk_legislatura
+        description: "Surrogate key of the legislature."
+        data_tests:
+          - relationships:
+              to: ref('int_camara__legislaturas_legislaturas')
+              field: sk_legislatura
+
+      - name: id_legislatura
+        description: "Legislature number."
+
+      - name: plenario
+        description: "True when voted in the plenary (PLEN)."
+        data_tests:
+          - not_null
+
+      - name: nominal
+        description: "True when there are individual votes."
+        data_tests:
+          - not_null
+
+      - name: aprovada
+        description: "Whether it passed. Null when the source informs no result."
+
+      - name: votos_sim
+        description: "Votes in favor. Zero when the source informs no count."
+
+      - name: votos_nao
+        description: "Votes against. Zero when the source informs no count."
+
+      - name: votos_outros
+        description: "Other votes. Zero when the source informs no count."
+
+      - name: orientacao_governo
+        description: "Orientation of the government. Null without orientation."
+        data_tests:
+          - accepted_values:
+              values: ["Sim", "Não", "Obstrução", "Liberado"]
+
+      - name: governo_venceu
+        description: "True when the result follows a Sim or Não orientation of the government. Null without such orientation or result."
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."

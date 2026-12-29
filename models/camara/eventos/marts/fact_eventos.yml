@@ -1,0 +1,85 @@
+version: 2
+
+models:
+  - name: fact_eventos
+    description: "Fact of the events, built from int_camara__eventos_eventos, one row per event and body."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_evento"
+            - "id_orgao"
+    columns:
+      - name: sk_evento_orgao
+        description: "Surrogate key, generated from id_evento and id_orgao with dbt_utils.generate_surrogate_key."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: id_evento
+        description: "Event identifier in the Chamber API. Count distinct values to count events."
+        data_tests:
+          - not_null
+
+      - name: sk_data
+        description: "Surrogate key of the start date."
+        data_tests:
+          - relationships:
+              to: ref('dim_calendario')
+              field: sk_data
+
+      - name: data
+        description: "Start date."
+
+      - name: sk_horario
+        description: "Surrogate key of the start time."
+        data_tests:
+          - relationships:
+              to: ref('dim_horarios')
+              field: sk_horario
+
+      - name: hora
+        description: "Start time as HH:MM."
+
+      - name: sk_orgao
+        description: "Surrogate key of the body."
+        data_tests:
+          - relationships:
+              to: ref('dim_orgaos')
+              field: sk_orgao
+
+      - name: id_orgao
+        description: "Body identifier in the Chamber API."
+
+      - name: sk_tipo_evento
+        description: "Surrogate key of the event type."
+        data_tests:
+          - relationships:
+              to: ref('dim_tipos_evento')
+              field: sk_tipo_evento
+
+      - name: tipo_evento
+        description: "Event type, as in the dimension."
+
+      - name: sk_legislatura
+        description: "Surrogate key of the legislature of the start date."
+        data_tests:
+          - relationships:
+              to: ref('dim_legislaturas')
+              field: sk_legislatura
+
+      - name: id_legislatura
+        description: "Legislature number."
+
+      - name: situacao
+        description: "Status of the event."
+
+      - name: local
+        description: "Room or place in the Chamber or, without it, the external place."
+
+      - name: cancelado
+        description: "True when the status is Cancelada."
+        data_tests:
+          - not_null
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."
