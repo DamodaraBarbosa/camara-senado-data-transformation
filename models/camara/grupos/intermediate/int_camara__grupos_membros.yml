@@ -1,0 +1,102 @@
+version: 2
+
+models:
+  - name: int_camara__grupos_membros
+    description: "Intermediate model for the deputies in the parliamentary groups, unpacked from stg_camara__grupos_membros, one row per deputy, group, title and start date."
+    data_tests:
+      - unique_combination:
+          columns:
+            - "id_deputado"
+            - "id_grupo"
+            - "titulo"
+            - "data_inicio"
+    columns:
+      - name: sk_membro_grupo
+        description: "Surrogate key, generated from id_deputado, id_grupo, title and start date."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: sk_deputado
+        description: "Surrogate key of the deputy. Null when the deputy is not in the dimension."
+        data_tests:
+          - relationships:
+              to: ref('int_camara__deputados_deputados')
+              field: sk_deputado
+
+      - name: id_deputado
+        description: "Deputy identifier in the Chamber API."
+        data_tests:
+          - not_null
+
+      - name: sk_grupo
+        description: "Surrogate key of the grupo."
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('int_camara__grupos_grupos')
+              field: sk_grupo
+
+      - name: id_grupo
+        description: "Grupo identifier in the Chamber API."
+        data_tests:
+          - not_null
+
+      - name: sk_legislatura
+        description: "Surrogate key of the legislature."
+        data_tests:
+          - relationships:
+              to: ref('int_camara__legislaturas_legislaturas')
+              field: sk_legislatura
+
+      - name: id_legislatura
+        description: "Legislature number."
+
+      - name: sk_cargo
+        description: "Surrogate key of the position."
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('int_camara__comum_cargos')
+              field: sk_cargo
+
+      - name: titulo
+        description: "Title of the position, as in the dimension."
+        data_tests:
+          - not_null
+
+      - name: sk_partido
+        description: "Surrogate key of the party. Null when the party is not found."
+        data_tests:
+          - relationships:
+              to: ref('int_camara__partidos_partidos')
+              field: sk_partido
+
+      - name: id_partido
+        description: "Party identifier in the Chamber API."
+
+      - name: sigla_partido
+        description: "Current party of the deputy, only for the legislature of the latest status of the deputy: the source informs no party."
+
+      - name: sk_data_inicio
+        description: "Surrogate key of the start date."
+        data_tests:
+          - relationships:
+              to: ref('int_camara__comum_calendario')
+              field: sk_data
+
+      - name: data_inicio
+        description: "Start date in the position."
+
+      - name: sk_data_fim
+        description: "Surrogate key of the end date. Null while the position is held."
+        data_tests:
+          - relationships:
+              to: ref('int_camara__comum_calendario')
+              field: sk_data
+
+      - name: data_fim
+        description: "End date in the position. Null while the position is held."
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."

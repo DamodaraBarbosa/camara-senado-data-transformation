@@ -1,0 +1,35 @@
+version: 2
+
+seeds:
+  - name: seed_grupos
+    description: "Country or bloc, region and type of each parliamentary group, maintained by hand."
+    columns:
+      - name: id_grupo
+        description: "Group identifier in the Chamber API."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: nome
+        description: "Group name, to help the review."
+        data_tests:
+          - not_null
+
+      - name: pais_bloco
+        description: "Country, bloc or subject of the group."
+        data_tests:
+          - not_null
+
+      - name: regiao
+        description: "World region."
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ["África", "América do Sul", "América do Norte", "América Central e Caribe", "Europa", "Ásia", "Oriente Médio", "Oceania", "Multirregional"]
+
+      - name: tipo
+        description: "Country, bloc or region, or thematic group."
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ["País", "Bloco ou região", "Temático"]
