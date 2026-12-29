@@ -1,0 +1,48 @@
+sigla_bancada,sigla_partido,prioridade
+Solidaried,SOLIDARIEDADE,1
+Republican,REPUBLICANOS,1
+Podemos,PODE,1
+Fdr PSOL-REDE,PSOL,2
+Fdr PSOL-REDE,REDE,2
+Fdr PT-PCdoB-PV,PT,2
+Fdr PT-PCdoB-PV,PCdoB,2
+Fdr PT-PCdoB-PV,PV,2
+Fdr PSDB-CIDADAN,PSDB,2
+Fdr PSDB-CIDADAN,CIDADANIA,2
+Fdr PSDB-CIDADANIA,PSDB,2
+Fdr PSDB-CIDADANIA,CIDADANIA,2
+Bl UniPpFdrPsdbCid...,UNIÃO,3
+Bl UniPpFdrPsdbCid...,PP,3
+Bl UniPpFdrPsdbCid...,PSDB,3
+Bl UniPpFdrPsdbCid...,CIDADANIA,3
+Bl MdbPsdRepPode,MDB,3
+Bl MdbPsdRepPode,PSD,3
+Bl MdbPsdRepPode,REPUBLICANOS,3
+Bl MdbPsdRepPode,PODE,3
+Bl MdbPsdRepPodePsc,MDB,3
+Bl MdbPsdRepPodePsc,PSD,3
+Bl MdbPsdRepPodePsc,REPUBLICANOS,3
+Bl MdbPsdRepPodePsc,PODE,3
+Bl MdbPsdRepPodePsc,PSC,3
+Bl AvanSolidPrd...,AVANTE,3
+Bl AvanSolidPrd...,SOLIDARIEDADE,3
+Bl AvanSolidPrd...,PRD,3
+Bl UniPpPsd...,UNIÃO,3
+Bl UniPpPsd...,PP,3
+Bl UniPpPsd...,PSD,3
+Bl PlFdrPtUniPp...,PL,3
+Bl PlFdrPtUniPp...,PT,3
+Bl PlFdrPtUniPp...,PCdoB,3
+Bl PlFdrPtUniPp...,PV,3
+Bl PlFdrPtUniPp...,UNIÃO,3
+Bl PlFdrPtUniPp...,PP,3
+Bl PlFdrPTUniPp...,PL,3
+Bl PlFdrPTUniPp...,PT,3
+Bl PlFdrPTUniPp...,PCdoB,3
+Bl PlFdrPTUniPp...,PV,3
+Bl PlFdrPTUniPp...,UNIÃO,3
+Bl PlFdrPTUniPp...,PP,3
+Bl PlUniPpPsd...,PL,3
+Bl PlUniPpPsd...,UNIÃO,3
+Bl PlUniPpPsd...,PP,3
+Bl PlUniPpPsd...,PSD,3
