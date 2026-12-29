@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: dim_grupos
+    description: "Parliamentary group dimension, built from int_camara__grupos_grupos, one row per group."
+    columns:
+      - name: sk_grupo
+        description: "Surrogate key of the group, generated from id_grupo with dbt_utils.generate_surrogate_key."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: id_grupo
+        description: "Group identifier in the Chamber API."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: nome
+        description: "Group name."
+        data_tests:
+          - not_null
+
+      - name: pais_bloco
+        description: "Country, bloc or subject of the group; the name itself for a group not yet in the seed."
+        data_tests:
+          - not_null
+
+      - name: regiao
+        description: "World region. Null for a group not yet in the seed."
+        data_tests:
+          - accepted_values:
+              values: ["África", "América do Sul", "América do Norte", "América Central e Caribe", "Europa", "Ásia", "Oriente Médio", "Oceania", "Multirregional"]
+
+      - name: tipo
+        description: "Country, bloc or region, or thematic group. Null for a group not yet in the seed."
+        data_tests:
+          - accepted_values:
+              values: ["País", "Bloco ou região", "Temático"]
+
+      - name: decada_criacao
+        description: "First year of the decade the group was created in. Null when the year is not informed."
+
+      - name: ativo
+        description: "True when the group is active."
+        data_tests:
+          - not_null
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."

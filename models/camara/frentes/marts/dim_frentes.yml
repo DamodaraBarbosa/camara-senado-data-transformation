@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: dim_frentes
+    description: "Front dimension, built from int_camara__frentes_frentes, one row per front."
+    columns:
+      - name: sk_frente
+        description: "Surrogate key of the front, generated from id_frente with dbt_utils.generate_surrogate_key."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: id_frente
+        description: "Front identifier in the Chamber API."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: titulo
+        description: "Title of the front."
+        data_tests:
+          - not_null
+
+      - name: tema
+        description: "Theme classified by the keywords in the title; Outros when none matches."
+        data_tests:
+          - not_null
+
+      - name: mista
+        description: "True when the title says the front is mixed (Chamber and Senate)."
+        data_tests:
+          - not_null
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."

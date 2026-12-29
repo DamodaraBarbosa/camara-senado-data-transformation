@@ -1,0 +1,119 @@
+id_grupo,nome,pais_bloco,regiao,tipo
+1,Brasil/África,África,África,Bloco ou região
+2,Brasil/África do Sul,África do Sul,África,País
+3,Brasil/Albânia,Albânia,Europa,País
+4,Brasil/Alemanha,Alemanha,Europa,País
+5,Brasil/Angola,Angola,África,País
+6,Brasil/Argélia,Argélia,África,País
+7,Brasil/Argentina,Argentina,América do Sul,País
+8,Brasil/Argentina/Uruguai/Paraguai,Argentina/Uruguai/Paraguai,América do Sul,Bloco ou região
+9,Brasil/Armênia,Armênia,Ásia,País
+10,Brasil/Austrália,Austrália,Oceania,País
+11,Brasil/Áustria,Áustria,Europa,País
+12,Brasil/República do Azerbaijão,República do Azerbaijão,Ásia,País
+13,Brasil/Belarus,Belarus,Europa,País
+14,Brasil/Bélgica,Bélgica,Europa,País
+15,Brasil/Bolívia,Bolívia,América do Sul,País
+16,Brasil/BRICS,BRICS,Multirregional,Bloco ou região
+17,Brasil/Bulgária,Bulgária,Europa,País
+18,Brasil/Cabo Verde,Cabo Verde,África,País
+19,Brasil/Camarões,Camarões,África,País
+20,Brasil/Canadá,Canadá,América do Norte,País
+21,Brasil/Catar,Catar,Oriente Médio,País
+22,Brasil/Chile,Chile,América do Sul,País
+23,Brasil/China,China,Ásia,País
+24,Brasil/Chipre,Chipre,Europa,País
+25,Brasil/Colômbia,Colômbia,América do Sul,País
+26,Brasil/Coréia do Sul,Coréia do Sul,Ásia,País
+27,Brasil/Coveite (Kuwait),Coveite (Kuwait),Oriente Médio,País
+28,Brasil/Croácia,Croácia,Europa,País
+29,Brasil/Cuba,Cuba,América Central e Caribe,País
+30,Brasil/Egito,Egito,África,País
+31,Brasil/Emirados Árabes,Emirados Árabes,Oriente Médio,País
+32,Brasil/Equador,Equador,América do Sul,País
+33,Brasil/Espanha,Espanha,Europa,País
+34,Brasil/Estados Unidos,Estados Unidos,América do Norte,País
+35,Brasil/Finlândia,Finlândia,Europa,País
+36,Brasil/França,França,Europa,País
+37,Brasil/Grécia,Grécia,Europa,País
+38,Brasil/Guiana,Guiana,América do Sul,País
+39,Brasil/Hungria,Hungria,Europa,País
+40,Brasil/Índia,Índia,Ásia,País
+41,Brasil/Indonésia,Indonésia,Ásia,País
+42,Brasil/Irã,Irã,Oriente Médio,País
+43,Brasil/Iraque,Iraque,Oriente Médio,País
+44,Brasil/Israel,Israel,Oriente Médio,País
+45,Brasil/Itália,Itália,Europa,País
+46,Brasil/Líbano,Líbano,Oriente Médio,País
+47,Brasil/Jamaica,Jamaica,América Central e Caribe,País
+48,Brasil/Japão,Japão,Ásia,País
+49,Brasil/Líbia,Líbia,África,País
+50,Brasil/Malásia,Malásia,Ásia,País
+51,Brasil/Marrocos,Marrocos,África,País
+52,Brasil/Luxemburgo,Luxemburgo,Europa,País
+53,Brasil/México,México,América do Norte,País
+54,Brasil/Letônia e Estônia,Letônia e Estônia,Europa,País
+55,Brasil/Moçambique,Moçambique,África,País
+56,Brasil/República do Paquistão,República do Paquistão,Ásia,País
+57,Brasil/Paraguai,Paraguai,América do Sul,País
+58,Brasil/Nepal,Nepal,Ásia,País
+59,Brasil/Nigéria,Nigéria,África,País
+60,Brasil/Nova Zelândia,Nova Zelândia,Oceania,País
+61,Brasil/Países Árabes,Países Árabes,Oriente Médio,Bloco ou região
+62,Brasil/Panamá,Panamá,América Central e Caribe,País
+63,Brasil/Países Caribenhos,Países Caribenhos,América Central e Caribe,Bloco ou região
+64,Brasil/Peru,Peru,América do Sul,País
+65,Brasil/Polônia,Polônia,Europa,País
+66,Brasil/Portugal,Portugal,Europa,País
+67,Brasil/República das Filipinas,República das Filipinas,Ásia,País
+68,Brasil/Reino da Tailândia,Reino da Tailândia,Ásia,País
+69,Brasil/Reino dos Países Baixos (Holanda),Reino dos Países Baixos (Holanda),Europa,País
+70,Brasil/Reino Unido (Grã-Bretanha),Reino Unido (Grã-Bretanha),Europa,País
+71,Brasil/Coréia do Norte (República Democrática da Coréia),Coréia do Norte (República Democrática da Coréia),Ásia,País
+72,Brasil/República Eslovaca,República Eslovaca,Europa,País
+73,Brasil/República Tcheca,República Tcheca,Europa,País
+74,Brasil/Rússia,Rússia,Europa,País
+75,Brasil/Romênia,Romênia,Europa,País
+76,Brasil/Senegal,Senegal,África,País
+77,Brasil/Síria,Síria,Oriente Médio,País
+78,Brasil/Suécia,Suécia,Europa,País
+79,Brasil/Suíça,Suíça,Europa,País
+80,Brasil/Timor Leste,Timor Leste,Ásia,País
+81,Brasil/Tunísia,Tunísia,África,País
+82,Brasil/Turquia,Turquia,Oriente Médio,País
+83,Brasil/Ucrânia,Ucrânia,Europa,País
+84,Brasil/União Européia,União Européia,Europa,Bloco ou região
+87,Brasil/Uruguai,Uruguai,América do Sul,País
+88,Brasil/Venezuela,Venezuela,América do Sul,País
+89,Brasil/Vietnã,Vietnã,Ásia,País
+90,Língua Francesa,Língua Francesa,Multirregional,Temático
+91,Brasil/Jordânia,Jordânia,Oriente Médio,País
+92,Brasil/Países da América Central,Países da América Central,América Central e Caribe,Bloco ou região
+93,Brasil/Costa Rica,Costa Rica,América Central e Caribe,País
+94,Brasil/República Dominicana,República Dominicana,América Central e Caribe,País
+95,Brasil/Quênia,Quênia,África,País
+96,Brasil/Mongólia,Mongólia,Ásia,País
+97,Franco-Brasileiro,França,Europa,País
+98,União Interparlamentar,União Interparlamentar,Multirregional,Temático
+99,Associação Interparlamentar de Turismo,Associação Interparlamentar de Turismo,Multirregional,Temático
+100,Parlatino (Parlamento Latino-Americano),Parlatino,Multirregional,Bloco ou região
+103,Brasil/Cazaquistão,Cazaquistão,Ásia,País
+106,Brasil/Eslovênia,Eslovênia,Europa,País
+107,Brasil/Namíbia,Namíbia,África,País
+108,Brasil/Geórgia,Geórgia,Ásia,País
+109,Brasil/OCDE,OCDE,Multirregional,Bloco ou região
+111,Brasil/República da Costa do Marfim,República da Costa do Marfim,África,País
+112,Brasil/Malawi,Malawi,África,País
+117,Brasil/Bahrein,Bahrein,Oriente Médio,País
+120,Brasil/República da Irlanda,República da Irlanda,Europa,País
+121,Brasil/Dinamarca,Dinamarca,Europa,País
+123,Brasil/Malta,Malta,Europa,País
+124,Brasil/Associação de Nações do Sudeste Asiático (ASEAN),Associação de Nações do Sudeste Asiático (ASEAN),Ásia,Bloco ou região
+125,Brasil/Sri Lanka,Sri Lanka,Ásia,País
+126,interparlamentar,interparlamentar,Multirregional,Temático
+128,Turismo,Turismo,Multirregional,Temático
+129,Brasil/República Gabonesa,República Gabonesa,África,País
+130,Brasil/União Africana,União Africana,África,Bloco ou região
+131,Internacional do Café,Internacional do Café,Multirregional,Temático
+132,Brasil/Vaticano,Vaticano,Europa,País
+133,Brasil/República Democrática do Congo,República Democrática do Congo,África,País

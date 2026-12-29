@@ -1,0 +1,21 @@
+version: 2
+
+seeds:
+  - name: seed_temas_frentes
+    description: "Keywords that classify the theme of a front by its title, maintained by hand: the source sends no keywords."
+    columns:
+      - name: palavra
+        description: "Start of a word of the title, lowercase and without accents."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: tema
+        description: "Theme of the front."
+        data_tests:
+          - not_null
+
+      - name: prioridade
+        description: "When a title matches more than one theme, the lowest priority wins."
+        data_tests:
+          - not_null

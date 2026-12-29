@@ -1,0 +1,76 @@
+version: 2
+
+models:
+  - name: fact_membros_frentes
+    description: "Factless fact of the members of the fronts, built from int_camara__frentes_membros, one row per deputy, front and title."
+    columns:
+      - name: sk_membro_frente
+        description: "Surrogate key, generated from id_deputado, id_frente, title and, without deputy id, the name."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: sk_deputado
+        description: "Surrogate key of the deputy. Null without deputy id or when the deputy is not in the dimension."
+        data_tests:
+          - relationships:
+              to: ref('dim_deputados')
+              field: sk_deputado
+
+      - name: id_deputado
+        description: "Deputy identifier. Null for the coordinators informed only by name."
+
+      - name: sk_frente
+        description: "Surrogate key of the frente."
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_frentes')
+              field: sk_frente
+
+      - name: id_frente
+        description: "Frente identifier in the Chamber API."
+        data_tests:
+          - not_null
+
+      - name: sk_legislatura
+        description: "Surrogate key of the legislature."
+        data_tests:
+          - relationships:
+              to: ref('dim_legislaturas')
+              field: sk_legislatura
+
+      - name: id_legislatura
+        description: "Legislature number."
+
+      - name: sk_cargo
+        description: "Surrogate key of the position."
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_cargos')
+              field: sk_cargo
+
+      - name: titulo
+        description: "Title of the position, as in the dimension."
+        data_tests:
+          - not_null
+
+      - name: sk_partido
+        description: "Surrogate key of the party. Null when the party is not found."
+        data_tests:
+          - relationships:
+              to: ref('dim_partidos')
+              field: sk_partido
+
+      - name: id_partido
+        description: "Party identifier in the Chamber API."
+
+      - name: sigla_partido
+        description: "Current party of the deputy, only for the legislature of the latest status of the deputy: the source informs no party."
+
+      - name: nome_sem_id
+        description: "Name informed by the source when there is no deputy id; it may be a senator or more than one person."
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."
