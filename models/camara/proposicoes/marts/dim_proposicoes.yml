@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: dim_proposicoes
+    description: "Proposition dimension, built from int_camara__proposicoes_proposicoes, one row per proposition."
+    columns:
+      - name: sk_proposicao
+        description: "Surrogate key of the proposition, generated from id_proposicao with dbt_utils.generate_surrogate_key."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: id_proposicao
+        description: "Proposition identifier in the Chamber API."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: sigla_tipo
+        description: "Acronym of the type, such as PL, PEC or REQ."
+        data_tests:
+          - not_null
+
+      - name: descricao_tipo
+        description: "Description of the type."
+
+      - name: numero
+        description: "Proposition number."
+
+      - name: ano
+        description: "Proposition year."
+
+      - name: ementa
+        description: "Summary of the proposition."
+
+      - name: situacao_atual
+        description: "Latest status. Null when the source informs none."
+
+      - name: regime_tramitacao
+        description: "Processing regime of the latest status. Null when the source informs none."
+
+      - name: virou_lei
+        description: "True when the status is Transformado em Norma Jurídica."
+        data_tests:
+          - not_null
+
+      - name: sem_relator
+        description: "True when the latest status informs no rapporteur."
+        data_tests:
+          - not_null
+
+      - name: ingestion_date
+        description: "Date the record was ingested into the raw layer."

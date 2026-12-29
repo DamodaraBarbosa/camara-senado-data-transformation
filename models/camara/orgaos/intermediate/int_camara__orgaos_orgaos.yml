@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: int_camara__orgaos_orgaos
-    description: "Intermediate model for the bodies: stg_camara__orgaos_ids plus the bodies that only appear in stg_camara__eventos_orgaos, stg_camara__deputados_orgaos or stg_camara__orgaos_membros, one row per body."
+    description: "Intermediate model for the bodies: stg_camara__orgaos_ids plus the bodies that only appear in stg_camara__eventos_orgaos, stg_camara__deputados_orgaos, stg_camara__orgaos_membros or the status of stg_camara__proposicoes_ids, one row per body."
     columns:
       - name: sk_orgao
         description: "Surrogate key of the body, generated from id_orgao with dbt_utils.generate_surrogate_key."
