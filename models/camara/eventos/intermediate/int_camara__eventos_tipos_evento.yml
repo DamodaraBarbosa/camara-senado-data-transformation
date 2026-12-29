@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: int_camara__eventos_tipos_evento
+    description: "Intermediate model for the event types (stg_camara__eventos_ids), one row per type."
+    columns:
+      - name: sk_tipo_evento
+        description: "Surrogate key of the type, generated from descricao with dbt_utils.generate_surrogate_key."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: descricao
+        description: "Event type."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: sessao_plenario
+        description: "True for the plenary sessions (types starting with Sessão) and Comissão Geral."
+        data_tests:
+          - not_null
+
+      - name: ingestion_date
+        description: "Latest ingestion date of the events of the type."

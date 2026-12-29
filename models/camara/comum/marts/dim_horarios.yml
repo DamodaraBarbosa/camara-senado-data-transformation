@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: dim_horarios
+    description: "Time of day dimension, built from int_camara__comum_horarios, one row per minute."
+    columns:
+      - name: sk_horario
+        description: "Surrogate key of the time, generated from hora with dbt_utils.generate_surrogate_key."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: hora
+        description: "Time as HH:MM."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: turno
+        description: "Manhã from 05:00, Tarde from 12:00 and Noite from 18:00."
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ["Manhã", "Tarde", "Noite"]
+
+      - name: ingestion_date
+        description: "Latest ingestion date of the events."
