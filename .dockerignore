@@ -1,0 +1,11 @@
+# Only what the Dockerfile copies: .env and profiles.yml must never reach the image
+*
+!requirements.txt
+!profiles.yml.example
+!dbt_project.yml
+!packages.yml
+!package-lock.yml
+!macros/
+!models/
+!seeds/
+!tests/
